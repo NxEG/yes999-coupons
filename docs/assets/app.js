@@ -2,10 +2,11 @@
 var d=document,root=d.documentElement,CODE='YES999';
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* theme */
-try{var t=localStorage.getItem('theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+function tc(v){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',v==='dark'?'#121110':'#fffdf7')}
+try{var t=localStorage.getItem('theme');if(t){root.setAttribute('data-theme',t);tc(t)}}catch(e){}
 d.addEventListener('click',function(e){
  var tg=e.target.closest('[data-theme-toggle]');
- if(tg){var n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(x){}tg.setAttribute('aria-pressed',n==='light')}
+ if(tg){var n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);tc(n);try{localStorage.setItem('theme',n)}catch(x){}tg.setAttribute('aria-pressed',n==='light')}
  var b=e.target.closest('[data-copy]');
  if(b){copy(b)}
  var bg=e.target.closest('[data-burger]');
