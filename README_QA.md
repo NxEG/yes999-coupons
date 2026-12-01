@@ -1,0 +1,5 @@
+# YES999 QA package v2 (nothing pushed or public)
+Counts: 33 articles, 46 URLs, every article 600+ words (wc.py: 0 under 600). /about/ 162 words, /methodology/ 172 words.
+Lighthouse mobile (local build): home 98/100/100/100, article 100/100/100/100, /contact/ 98/100/100/100, /blog/ 100/100/100/100 (perf/a11y/best-practices/SEO).
+Changes: P1.1 double "<" fixed in build.py, no "<<" in docs. P1.2 calculator renders empty in HTML ("—", no 500, no "(%)"), filled client-side only. P1.3 code-location wording now says cart (السلة) and uses conditional wording in how-to articles. P2.4 titles all <=60 chars incl. " | YES999" (home shortened). P2.5 BlogPosting has image og.png, isPartOf WebSite, author/publisher by @id. P2.6 /about/ and /methodology/ expanded; /privacy/ names Web3Forms. P2.7 404 title "الصفحة غير موجودة | YES999". P2.8 base URL only in data/site.json. P2.9 one Organization (with logo-512.png) + WebSite on home; others reference by @id.
+Re-gate fix: removed superlative from home title, og:title and hub titles; no "أفضل كود" left in docs. Open before go-live: UAE cart labels unchecked, YES999 untested, Web3Forms test submission, user go-ahead.
