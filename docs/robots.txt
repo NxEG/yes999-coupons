@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ahmedashour3020.github.io/yes999-coupons/sitemap.xml
+Sitemap: https://nxeg.github.io/yes999-coupons/sitemap.xml
