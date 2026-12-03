@@ -5,8 +5,11 @@ date: 2026-12-01
 mod: 2026-12-01
 cluster: howto
 store: both
-raw: 1
+flat: 1
 crumb: كود خصم نون للمرة الأولى
+schema: Article
+raw: 1
+crumbschema: كود خصم نون للمرة الأولى
 ---
 
 <p class="meta">شرح الاستخدام · آخر تحديث <bdi>1 ديسمبر 2026</bdi></p><figure class="hero-img"><img src="{{B}}/assets/posts/noon-new-customer-code.webp" srcset="{{B}}/assets/posts/noon-new-customer-code-600.webp 600w, {{B}}/assets/posts/noon-new-customer-code.webp 1200w" sizes="(min-width:900px) 800px, 100vw" width="1200" height="630" alt="YES999 كود خصم نون للعميل الجديد: قسيمة وعلامة استفهام عن أول طلب" fetchpriority="high" decoding="async"></figure><p>إن كان هذا أول طلب لك في نون فالسؤال مفهوم: هل يقبل المتجر الكود من حساب جديد، أم أنه للعملاء الحاليين فقط؟ الجواب الصريح أننا لا نعرف. نكتب لك هنا ما قالته نون نفسها عن حدود استخدام الأكواد، ثم كيف تعرف الجواب في سلتك خلال دقيقة.</p><div class="cta-inline"><p><strong>ما تحققنا منه وما لم نتحقق منه</strong><br><strong>قرأنا في 1 ديسمبر 2026:</strong> صفحات المساعدة العامة لنون عن الأكواد والعروض. <strong>لم نتحقق من:</strong> هل يقبل YES999 العميل الجديد، وما شروطه الحالية، وهل تختلف النتيجة بين السعودية والإمارات، وما يحدث في نمشي. لم نجرب الكود في سلة جديدة.</p></div><div class="codecard"><div class="cc-t"><span class="cc-k">كود الخصم</span><bdi class="code cc-code">YES999</bdi><span class="cc-d">آخر تحديث: <bdi>1 ديسمبر 2026</bdi></span><span class="cc-h">الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.</span></div><button class="btn lg" data-copy type="button">انسخ الكود</button></div>

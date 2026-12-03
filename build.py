@@ -30,39 +30,65 @@ def stamp(path,title,desc,body):
     return DATES[path]['d']
 def jl(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 LOGO='<svg viewBox="0 0 32 32" fill="none" stroke="var(--pr)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="2"/><rect x="6" y="6" width="20" height="20" rx="2" transform="rotate(45 16 16)"/><path d="M12 16.5l3 3 5.5-6"/></svg>'
-def page(path,title,desc,body,schema=(),og='website',extra_head=''):
+ARM={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر',12:'ديسمبر'}
+def ard(iso):
+    y,m,d=iso.split('-');return f'{int(d)} {ARM[int(m)]} {y}'
+PM=json.load(open('data/posts_meta.json',encoding='utf-8'))
+PG=json.load(open('data/pages_meta.json',encoding='utf-8'))
+def hero(slug,alt):
+    return f'<figure class="hero-img"><img src="{B}/assets/posts/{slug}.webp" srcset="{B}/assets/posts/{slug}-600.webp 600w, {B}/assets/posts/{slug}.webp 1200w" sizes="(min-width:900px) 800px, 100vw" width="1200" height="630" alt="{E(alt)}" fetchpriority="high" decoding="async"></figure>'
+def codecard(ds):
+    return f'<div class="codecard"><div class="cc-t"><span class="cc-k">كود الخصم</span><bdi class="code cc-code">YES999</bdi><span class="cc-d">آخر تحديث: <bdi>{ds}</bdi></span><span class="cc-h">الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.</span></div><button class="btn lg" data-copy type="button">انسخ الكود</button></div>'
+def postcard(slug,eager=False):
+    m=PM.get(slug,{})
+    img=f'<img src="{B}/assets/posts/{slug}-600.webp" srcset="{B}/assets/posts/{slug}-600.webp 600w, {B}/assets/posts/{slug}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(m.get("card_alt",m.get("alt","")))}"'+(' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"')+'>'
+    t=E(TITLES[slug])
+    return f'<article class="pc"><a class="pc-i" href="{B}/blog/{slug}/">{img}</a><div class="pc-b"><h3><a href="{B}/blog/{slug}/">{t}</a></h3><p>{E(m.get("blurb",""))}</p></div></article>'
+def pcgrid(slugs,eager_first=False):
+    return '<div class="pcg">'+''.join(postcard(x,eager_first and i==0) for i,x in enumerate(slugs))+'</div>'
+def faqschema(inner):
+    def plain(x):return html.unescape(re.sub(r'<[^>]+>','',x)).strip()
+    fs=[(plain(a),plain(b)) for a,b in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',inner,re.S)]
+    if not fs:return None
+    return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in fs]}
+def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imgalt=None,sbar=None):
     canon=url(path)
     sch=''.join(jl(x) for x in schema)
+    sb=('' if sbar=='none' else (sbar.replace('{{B}}',B) if sbar else f'<a class="btn ghost" href="{B}/#stores">اختر المتجر</a>'))
+    ogi=img or (B+'/assets/og.png')
+    ogx=f'<meta property="og:image" content="{ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+    if imgalt:ogx+=f'<meta property="og:image:alt" content="{E(imgalt)}"><meta property="og:image:type" content="image/jpeg">'
     nav=''.join(f'<a href="{B}{h}">{t}</a>' for h,t in NAV)
-    h=f'''<!doctype html><html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    h=f'''<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="ar" href="{canon}"><link rel="alternate" hreflang="x-default" href="{canon}">
-<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#06130f">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#fffdf7">
 <meta property="og:type" content="{og}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="YES999">
-<meta property="og:image" content="{B}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{B}/assets/og.png"><link rel="icon" href="{B}/assets/favicon.svg" type="image/svg+xml">
-<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
-<link rel="preload" href="{B}/assets/fonts/cairo-700-900-ar.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{B}/assets/fonts/ibmplexsansarabic-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+{ogx}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ogi}"><link rel="icon" href="{B}/assets/favicon.svg" type="image/svg+xml">
+<script>try{{var t=localStorage.getItem('theme');if(t){{document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#121110':'#fffdf7')}}}}catch(e){{}}</script>
+<link rel="preload" href="{B}/assets/fonts/tajawal-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{B}/assets/fonts/tajawal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{B}/assets/fonts.css"><link rel="stylesheet" href="{B}/assets/style.css">{extra_head}{sch}</head><body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="hd"><div class="w"><a class="logo" href="{B}/" aria-label="YES999 الرئيسية">{LOGO}<span>YES<b>999</b></span></a>
 <nav class="nav" id="nav" aria-label="القائمة الرئيسية">{nav}</nav>
 <div style="display:flex;gap:8px"><button class="ibtn" data-theme-toggle aria-label="تبديل الوضع الفاتح والداكن" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="ibtn burger" data-burger aria-expanded="false" aria-controls="nav" aria-label="القائمة" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
 <main id="main">{body}</main>
-<div class="sbar" id="sbar"><span><bdi class="code">YES999</bdi></span><button class="btn" data-copy type="button">انسخ الكود</button></div>
+<div class="sbar" id="sbar"><span><bdi class="code">YES999</bdi></span><button class="btn" data-copy type="button">انسخ الكود</button>{sb}</div>
 <footer class="ft"><div class="w"><div class="ftg"><div class="ftb"><a class="logo" href="{B}/" aria-label="YES999">{LOGO}<span>YES<b>999</b></span></a><p>دليل مستقل لاستخدام كود الخصم YES999 في نون ونمشي بالسعودية والإمارات. غير تابع لنون أو نمشي.</p></div>
-<nav aria-label="المتاجر"><h2>المتاجر</h2><a href="{B}/noon-sa/">نون السعودية</a><a href="{B}/noon-ae/">نون الإمارات</a><a href="{B}/namshi-sa/">نمشي السعودية</a><a href="{B}/namshi-ae/">نمشي الإمارات</a></nav>
-<nav aria-label="الأدلة"><h2>الأدلة</h2><a href="{B}/how-to-use/">طريقة الاستخدام</a><a href="{B}/blog/">المدونة</a><a href="{B}/faq/">الأسئلة الشائعة</a><a href="{B}/methodology/">منهجيتنا</a></nav>
+<nav aria-label="المتاجر"><h2>المتاجر</h2><a href="{B}/noon-sa/">نون السعودية</a><a href="{B}/noon-ae/">نون الإمارات</a><a href="{B}/namshi-sa/">نمشي السعودية</a><a href="{B}/namshi-ae/">نمشي الإمارات</a><a href="{B}/saudi-arabia-coupons/">كوبون السعودية</a><a href="{B}/uae-coupons/">كوبون الإمارات</a><a href="{B}/noon/">أدلة نون</a><a href="{B}/namshi/">أدلة نمشي</a></nav>
+<nav aria-label="الأدلة"><h2>الأدلة</h2><a href="{B}/how-to-use/">طريقة الاستخدام</a><a href="{B}/best-discount-code/">أفضل كود خصم</a><a href="{B}/working-discount-code/">كود خصم شغال</a><a href="{B}/coupon/">كوبون خصم</a><a href="{B}/blog/">المدونة</a><a href="{B}/faq/">الأسئلة الشائعة</a><a href="{B}/methodology/">منهجيتنا</a></nav>
 <nav aria-label="عن الموقع"><h2>عن الموقع</h2><a href="{B}/about/">من نحن</a><a href="{B}/disclosure/">الإفصاح</a><a href="{B}/privacy/">الخصوصية</a><a href="{B}/contact/">اتصل بنا</a></nav></div>
-<p class="ftn">قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث: {UP}</p></div></footer>
+<p class="ftn">قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث: <bdi>{ard(UP)}</bdi></p></div></footer>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="{B}/assets/app.js" defer></script></body></html>'''
     d=os.path.join('docs',path.strip('/'));os.makedirs(d,exist_ok=True)
     h=h.replace('__WEB3FORMS_KEY__',S.get('web3forms_key','__WEB3FORMS_KEY__'))
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(h)
     stamp(path,title,desc,body)
-def crumbs(items):
+def crumbs(items,last=None):
     h='<nav class="crumbs w" aria-label="breadcrumb">'+' › '.join(f'<a href="{B}{p}">{E(t)}</a>' if p else E(t) for p,t in items)+'</nav>'
-    s={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"item":url(p) if p else None} for i,(p,t) in enumerate(items)]}
+    n=len(items)
+    s={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":((last or t) if i==n-1 else t),"item":url(p) if p else None} for i,(p,t) in enumerate(items)]}
     for e in s['itemListElement']:
         if e['item'] is None:del e['item']
     return h,s
@@ -129,65 +155,71 @@ arts=[]
 for f in sorted(glob.glob('content/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;arts.append(m)
 arts.sort(key=lambda a:a['date'],reverse=True)
+TITLES={a['slug']:a.get('seo',a['title']) for a in arts}
 urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
 for a in arts:
     p=f"/blog/{a['slug']}/";urls.append(p);st=a.get('store','both')
-    cr=[('/','الرئيسية'),('/blog/','المدونة'),(None,a['title'])] if a.get('raw')!='1' else [('/','الرئيسية'),(None,a.get('crumb',a['title']))]
-    bc,bs=crumbs(cr)
+    cl=a.get('crumb',a['title'])
+    cr=[('/','الرئيسية'),(None,cl)] if a.get('flat')=='1' else [('/','الرئيسية'),('/blog/','المدونة'),(None,cl)]
+    bc,bs=crumbs(cr,a.get('crumbschema',a['title']))
     sch=[bs,{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"ar","mainEntityOfPage":url(p),"image":[B+"/assets/og.png"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
     if a.get('raw')=='1':
+        fs=faqschema(a['b'])
+        if fs:sch.append(fs)
+        pm=PM.get(a['slug'],{})
+        if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
+        if a.get('schema'):sch[1]['@type']=a['schema']
+        if a.get('h1'):sch[1]['headline']=a['h1']
         h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}</article>'''
-        page(p,a['title']+' | YES999',a['desc'],h,sch,'article');continue
+        page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'));continue
     body,fl,toc=md(a['b'],st)
     fh=''
     if fl:
         fh,fs=faqs(fl);sch.append(fs)
-    tc='<div class="toc"><strong>محتوى المقال</strong><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></div>' if len(toc)>3 else ''
+    tc='<details class="toc"><summary>محتوى المقال</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
     rel=[x for x in arts if x['cluster']==a['cluster'] and x['slug']!=a['slug']][:3]
-    rl='<h2>مقالات ذات صلة</h2><ul>'+''.join(f"<li><a href=\"{B}/blog/{x['slug']}/\">{E(x['title'])}</a></li>" for x in rel)+'</ul>' if rel else ''
-    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث {a.get('mod',a['date'])}</p>{tc}{body}{cta(st)}{fh}{rl}
+    rl='<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in rel]) if rel else ''
+    mdte=a.get('mod',a['date']);pm=PM.get(a['slug'],{})
+    if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
+    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث <bdi>{ard(mdte)}</bdi></p>{hero(a['slug'],pm.get('alt',''))}{codecard(ard(mdte))}{tc}{body}{cta(st)}{fh}{rl}
 <p class="disc-line">إفصاح: قد نحصل على عمولة عند الشراء عبر روابطنا دون تكلفة إضافية عليك. الأسعار والعروض تتغير باستمرار، تحقق دائماً من السعر النهائي في صفحة المتجر قبل الدفع.</p></article>'''
-    page(p,a['title']+' | YES999',a['desc'],h,sch,'article')
+    page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'))
 urls+=['/best-discount-code/','/working-discount-code/','/coupon/','/noon/','/namshi/','/saudi-arabia-coupons/','/uae-coupons/']
 if '/blog/noon-new-customer-code/' in urls:
     urls.remove('/blog/noon-new-customer-code/');urls.append('/blog/noon-new-customer-code/')
 # blog index
-items=''.join(f"<div class='card'><h2><a href=\"{B}/blog/{a['slug']}/\">{E(a['title'])}</a></h2><p class='meta'>{CL[a['cluster']]}</p><p>{E(a['desc'])}</p></div>" for a in arts)
+items=pcgrid([a['slug'] for a in arts],True)
 bc,bs=crumbs([('/','الرئيسية'),(None,'المدونة')])
-il={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(f"/blog/{a['slug']}/")} for i,a in enumerate(arts)]}
-page('/blog/','مدونة كود الخصم: أدلة وأسعار وعروض نون ونمشي | YES999','أدلة عملية عن كيفية التوفير في نون ونمشي بالسعودية والإمارات، مع أسعار محدّثة ونصائح للاستفادة من كود الخصم.',f'{bc}<div class="page" style="max-width:1100px"><h1>مدونة التوفير في نون ونمشي</h1><div class="grid">{items}</div></div>',[bs,il])
-# hubs
-for k,(t,store,cn,link,sn) in HUBS.items():
-    p=f'/{k}/';bc,bs=crumbs([('/','الرئيسية'),(None,t)])
-    rel=[a for a in arts if a.get('store') in(store,'both')][:6]
-    rl=''.join(f"<li><a href=\"{B}/blog/{a['slug']}/\">{E(a['title'])}</a></li>" for a in rel)
-    fq=[(f'كيف أستخدم كود YES999 في {sn}؟','افتح سلة الشراء، ثم أدخل الكود في خانة كود الخصم أو القسيمة قبل الدفع، وتأكد من ظهور الخصم في الإجمالي النهائي.'),
-        ('هل الكود يعمل على كل المنتجات؟','تختلف شروط كل كود حسب المتجر والفئة والعرض. راجع شروط الكود في السلة وتحقق من السعر النهائي قبل إتمام الطلب.'),
-        ('هل يمكن جمعه مع خصم المتجر؟','يعتمد ذلك على شروط العرض وقت الشراء. تعرض لك السلة النتيجة: إن قُبل الكود مع خصم الموقع فسينخفض الإجمالي، وإن لم يُقبل فتقرأ سبب الرفض.')]
-    fh,fs=faqs(fq)
-    h=f'''{bc}<div class="wrap"><h1>{t}: كيف تستخدمه في {cn}</h1><p>صفحة مخصصة لمن يبحث عن <strong>{t}</strong> وطريقة تطبيقه خطوة بخطوة على طلبات {sn}.</p>
-{cta(store)}<p>{store_links(store)}</p>
-<h2>طريقة التطبيق</h2><ol class="steps"><li>أضف المنتج إلى السلة من {sn}.</li><li>انتقل إلى السلة وابحث عن خانة كود الخصم أو القسيمة.</li><li>الصق YES999 واضغط تطبيق.</li><li>راجع الإجمالي النهائي قبل التأكيد.</li></ol>
-<h2>مقالات مفيدة</h2><ul>{rl}</ul>{fh}</div>'''
-    page(p,f'{t} | كود خصم YES999',f'{t}: طريقة استخدام الكود YES999 في {sn} خطوة بخطوة، مع نصائح لتتأكد من الخصم قبل الدفع.',h,[bs,fs])
+il={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(f"/blog/{a['slug']}/")} for i,a in enumerate([x for x in arts if x.get('flat')!='1'])]}
+page('/blog/','مدونة كود الخصم: أدلة وأسعار وعروض نون ونمشي | YES999','أدلة عملية عن كيفية التوفير في نون ونمشي بالسعودية والإمارات، مع أسعار محدّثة ونصائح للاستفادة من كود الخصم.',f'{bc}<div class="page" style="max-width:1100px"><h1>مدونة التوفير في نون ونمشي</h1>{items}</div>',[bs,il],sbar='none')
 # static pages
-def static(path,title,desc,inner,wrap='page',crumb=None):
+def static(path,title,desc,inner,wrap='page',crumb=None,h1=None,sbar=None):
     inner=inner.replace('{{B}}',B)
     bc,bs=crumbs([('/','الرئيسية'),(None,crumb or title)])
+    h1=h1 or title
     if wrap=='post':
-        page(path,title+' | YES999',desc,f'{bc}<article class="post"><h1>{title}</h1>{inner}</article>',[bs])
+        pm=PG.get(path,{});d0=pm.get('date',UP);cov=B+pm.get('img','/assets/og.png')
+        sch=[bs,{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"datePublished":d0,"dateModified":d0,"inLanguage":"ar","mainEntityOfPage":url(path),"image":[cov],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+        fsa=faqschema(inner)
+        if fsa:sch.append(fsa)
+        page(path,title+' | YES999',desc,f'{bc}<article class="post"><h1>{title}</h1>{inner}</article>',sch,'article',img=cov,imgalt=pm.get('alt'))
+    elif wrap=='hub':
+        fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
+        page(path,title+('' if title.endswith('YES999') else ' | YES999'),desc,f'{bc}<div class="wrap store"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
     else:
-        page(path,title+' | YES999',desc,f'{bc}<div class="page"><h1>{title}</h1>{inner}</div>',[bs])
+        fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
+        page(path,title+' | YES999',desc,f'{bc}<div class="page"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
 for row in json.load(open('data/static.json',encoding='utf-8')):
-    static(row[0],row[1],row[2],row[3],row[4] if len(row)>4 else 'page',row[5] if len(row)>5 else None)
+    static(row[0],row[1],row[2],row[3],row[4] if len(row)>4 else 'page',row[5] if len(row)>5 else None,
+           row[6] if len(row)>6 else None,row[7] if len(row)>7 else None)
 # home
+HM=json.load(open('data/home_meta.json',encoding='utf-8'))
 home=open('data/home.html',encoding='utf-8').read()
-cards=''.join(f"<a href=\"{B}/blog/{a['slug']}/\"><span class=\"n\">{i+1:02d}</span><span class=\"t\">{E(a['title'])}</span><span class=\"c\">{CL[a['cluster']]}</span></a>" for i,a in enumerate(arts[:7]))
+cards=pcgrid(HM['cards'])
 hf=json.load(open('data/home_faq.json',encoding='utf-8'));fs=faqs([tuple(x) for x in hf])[1]
 fh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in hf)+'</div>'
-home=open('data/home.html',encoding='utf-8').read()
-home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO)
-page('/','كود خصم YES999 لنون ونمشي | السعودية والإمارات','كود خصم لنون ونمشي في السعودية والإمارات: كود YES999 مع شرح الاستخدام، حاسبة التوفير وأدلة وأسعار محدّثة. تحقق من الخصم قبل الدفع.',home,[ORG,WS,fs])
+home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(UP)).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO)
+page('/',HM['title'],HM['desc'],home,[ORG,WS,fs],sbar='none')
 open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(u)}</loc><lastmod>{DATES.get(u,{}).get("d",UP)}</lastmod></url>' for u in urls)+'</urlset>')
 open('docs/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}/sitemap.xml\n')
 json.dump(DATES,open(DATE_FILE,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
