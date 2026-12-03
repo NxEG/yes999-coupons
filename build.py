@@ -11,6 +11,23 @@ HUBS={
 'namshi-ae':('كود خصم نمشي الإمارات','namshi','الإمارات','https://www.namshi.com/uae-ar/','نمشي الإمارات'),
 }
 def url(p):return B+p
+DATE_FILE='data/page_dates.json'
+try: DATES=json.load(open(DATE_FILE,encoding='utf-8'))
+except Exception: DATES={}
+import datetime,hashlib
+TODAY=datetime.date.today().isoformat()
+def stamp(path,title,desc,body):
+    """Remember the date a page's own content last changed, so sitemap lastmod
+    only moves when the page really changes (the global footer date is excluded)."""
+    h=hashlib.sha256((title+'\n'+desc+'\n'+body).encode('utf-8')).hexdigest()
+    rec=DATES.get(path)
+    if not rec:
+        DATES[path]={'h':h,'d':TODAY}
+    elif not rec.get('h'):
+        rec['h']=h
+    elif rec['h']!=h:
+        rec['h']=h; rec['d']=TODAY
+    return DATES[path]['d']
 def jl(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
 LOGO='<svg viewBox="0 0 32 32" fill="none" stroke="var(--pr)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="6" width="20" height="20" rx="2"/><rect x="6" y="6" width="20" height="20" rx="2" transform="rotate(45 16 16)"/><path d="M12 16.5l3 3 5.5-6"/></svg>'
 def page(path,title,desc,body,schema=(),og='website',extra_head=''):
@@ -42,6 +59,7 @@ def page(path,title,desc,body,schema=(),og='website',extra_head=''):
     d=os.path.join('docs',path.strip('/'));os.makedirs(d,exist_ok=True)
     h=h.replace('__WEB3FORMS_KEY__',S.get('web3forms_key','__WEB3FORMS_KEY__'))
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(h)
+    stamp(path,title,desc,body)
 def crumbs(items):
     h='<nav class="crumbs w" aria-label="breadcrumb">'+' › '.join(f'<a href="{B}{p}">{E(t)}</a>' if p else E(t) for p,t in items)+'</nav>'
     s={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":t,"item":url(p) if p else None} for i,(p,t) in enumerate(items)]}
@@ -160,7 +178,8 @@ fh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p>
 home=open('data/home.html',encoding='utf-8').read()
 home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO)
 page('/','كود خصم YES999 لنون ونمشي | السعودية والإمارات','كود خصم لنون ونمشي في السعودية والإمارات: كود YES999 مع شرح الاستخدام، حاسبة التوفير وأدلة وأسعار محدّثة. تحقق من الخصم قبل الدفع.',home,[ORG,WS,fs])
-open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(u)}</loc><lastmod>{UP}</lastmod></url>' for u in urls)+'</urlset>')
+open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(u)}</loc><lastmod>{DATES.get(u,{}).get("d",UP)}</lastmod></url>' for u in urls)+'</urlset>')
 open('docs/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}/sitemap.xml\n')
+json.dump(DATES,open(DATE_FILE,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
 open('docs/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة غير موجودة | YES999</title><meta name="robots" content="noindex"><body style="font-family:sans-serif;text-align:center;padding:60px"><h1>الصفحة غير موجودة</h1><p><a href="'+B+'/">العودة للرئيسية</a></p></body></html>')
 print(len(arts),'articles',len(urls),'urls')
