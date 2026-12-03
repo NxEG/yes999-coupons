@@ -182,4 +182,6 @@ open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlse
 open('docs/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}/sitemap.xml\n')
 json.dump(DATES,open(DATE_FILE,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
 open('docs/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة غير موجودة | YES999</title><meta name="robots" content="noindex"><body style="font-family:sans-serif;text-align:center;padding:60px"><h1>الصفحة غير موجودة</h1><p><a href="'+B+'/">العودة للرئيسية</a></p></body></html>')
+# files that must survive a rebuild (search-console verification, etc.)
+if os.path.isdir('static'):shutil.copytree('static','docs',dirs_exist_ok=True)
 print(len(arts),'articles',len(urls),'urls')
