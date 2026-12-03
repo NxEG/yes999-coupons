@@ -132,18 +132,25 @@ arts.sort(key=lambda a:a['date'],reverse=True)
 urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
 for a in arts:
     p=f"/blog/{a['slug']}/";urls.append(p);st=a.get('store','both')
-    body,fl,toc=md(a['b'],st)
-    bc,bs=crumbs([('/','الرئيسية'),('/blog/','المدونة'),(None,a['title'])])
+    cr=[('/','الرئيسية'),('/blog/','المدونة'),(None,a['title'])] if a.get('raw')!='1' else [('/','الرئيسية'),(None,a.get('crumb',a['title']))]
+    bc,bs=crumbs(cr)
     sch=[bs,{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"ar","mainEntityOfPage":url(p),"image":[B+"/assets/og.png"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+    if a.get('raw')=='1':
+        h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}</article>'''
+        page(p,a['title']+' | YES999',a['desc'],h,sch,'article');continue
+    body,fl,toc=md(a['b'],st)
     fh=''
     if fl:
         fh,fs=faqs(fl);sch.append(fs)
     tc='<div class="toc"><strong>محتوى المقال</strong><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></div>' if len(toc)>3 else ''
     rel=[x for x in arts if x['cluster']==a['cluster'] and x['slug']!=a['slug']][:3]
     rl='<h2>مقالات ذات صلة</h2><ul>'+''.join(f"<li><a href=\"{B}/blog/{x['slug']}/\">{E(x['title'])}</a></li>" for x in rel)+'</ul>' if rel else ''
-    h=f'''{bc}<article class="post"><h1>{E(a['title'])}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث {a.get('mod',a['date'])}</p>{tc}{body}{cta(st)}{fh}{rl}
+    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث {a.get('mod',a['date'])}</p>{tc}{body}{cta(st)}{fh}{rl}
 <p class="disc-line">إفصاح: قد نحصل على عمولة عند الشراء عبر روابطنا دون تكلفة إضافية عليك. الأسعار والعروض تتغير باستمرار، تحقق دائماً من السعر النهائي في صفحة المتجر قبل الدفع.</p></article>'''
     page(p,a['title']+' | YES999',a['desc'],h,sch,'article')
+urls+=['/best-discount-code/','/working-discount-code/','/coupon/','/noon/','/namshi/','/saudi-arabia-coupons/','/uae-coupons/']
+if '/blog/noon-new-customer-code/' in urls:
+    urls.remove('/blog/noon-new-customer-code/');urls.append('/blog/noon-new-customer-code/')
 # blog index
 items=''.join(f"<div class='card'><h2><a href=\"{B}/blog/{a['slug']}/\">{E(a['title'])}</a></h2><p class='meta'>{CL[a['cluster']]}</p><p>{E(a['desc'])}</p></div>" for a in arts)
 bc,bs=crumbs([('/','الرئيسية'),(None,'المدونة')])
@@ -164,12 +171,15 @@ for k,(t,store,cn,link,sn) in HUBS.items():
 <h2>مقالات مفيدة</h2><ul>{rl}</ul>{fh}</div>'''
     page(p,f'{t} | كود خصم YES999',f'{t}: طريقة استخدام الكود YES999 في {sn} خطوة بخطوة، مع نصائح لتتأكد من الخصم قبل الدفع.',h,[bs,fs])
 # static pages
-def static(path,title,desc,inner):
+def static(path,title,desc,inner,wrap='page',crumb=None):
     inner=inner.replace('{{B}}',B)
-    bc,bs=crumbs([('/','الرئيسية'),(None,title)])
-    page(path,title+' | YES999',desc,f'{bc}<div class="page"><h1>{title}</h1>{inner}</div>',[bs])
-for path,title,desc,inner in json.load(open('data/static.json',encoding='utf-8')):
-    static(path,title,desc,inner)
+    bc,bs=crumbs([('/','الرئيسية'),(None,crumb or title)])
+    if wrap=='post':
+        page(path,title+' | YES999',desc,f'{bc}<article class="post"><h1>{title}</h1>{inner}</article>',[bs])
+    else:
+        page(path,title+' | YES999',desc,f'{bc}<div class="page"><h1>{title}</h1>{inner}</div>',[bs])
+for row in json.load(open('data/static.json',encoding='utf-8')):
+    static(row[0],row[1],row[2],row[3],row[4] if len(row)>4 else 'page',row[5] if len(row)>5 else None)
 # home
 home=open('data/home.html',encoding='utf-8').read()
 cards=''.join(f"<a href=\"{B}/blog/{a['slug']}/\"><span class=\"n\">{i+1:02d}</span><span class=\"t\">{E(a['title'])}</span><span class=\"c\">{CL[a['cluster']]}</span></a>" for i,a in enumerate(arts[:7]))
