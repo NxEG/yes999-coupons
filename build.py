@@ -142,7 +142,7 @@ def md(txt,st):
 def inline(t):
     t=E(t)
     t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
-    t=re.sub(r'\[(.+?)\]\((.+?)\)',lambda m:f'<a href="{(m.group(2) if m.group(2).startswith("http") else B+m.group(2))}"'+(' rel="sponsored nofollow noopener" target="_blank"' if m.group(2).startswith('http') else '')+f'>{m.group(1)}</a>',t)
+    t=re.sub(r'\[(.+?)\]\((.+?)\)',lambda m:f'<a href="{(m.group(2) if m.group(2).startswith("http") else B+m.group(2))}"'+(' rel="nofollow noopener" target="_blank"' if m.group(2).startswith('http') else '')+f'>{m.group(1)}</a>',t)
     return t
 def parse(f):
     raw=open(f,encoding='utf-8').read();hd,body=raw.split('\n---\n',1);m={}
