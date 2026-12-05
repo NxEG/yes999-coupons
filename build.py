@@ -190,7 +190,7 @@ if '/blog/noon-new-customer-code/' in urls:
 # blog index
 items=pcgrid([a['slug'] for a in arts],True)
 bc,bs=crumbs([('/','الرئيسية'),(None,'المدونة')])
-il={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(f"/blog/{a['slug']}/")} for i,a in enumerate([x for x in arts if x.get('flat')!='1'])]}
+il={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(f"/blog/{a['slug']}/")} for i,a in enumerate(arts)]}
 page('/blog/','مدونة كود الخصم: أدلة وأسعار وعروض نون ونمشي | YES999','أدلة عملية عن كيفية التوفير في نون ونمشي بالسعودية والإمارات، مع أسعار محدّثة ونصائح للاستفادة من كود الخصم.',f'{bc}<div class="page" style="max-width:1100px"><h1>مدونة التوفير في نون ونمشي</h1>{items}</div>',[bs,il],sbar='none')
 # static pages
 def static(path,title,desc,inner,wrap='page',crumb=None,h1=None,sbar=None):
