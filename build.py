@@ -16,13 +16,13 @@ try: DATES=json.load(open(DATE_FILE,encoding='utf-8'))
 except Exception: DATES={}
 import datetime,hashlib
 TODAY=datetime.date.today().isoformat()
-def stamp(path,title,desc,body):
+def stamp(path,title,desc,body,default=None):
     """Remember the date a page's own content last changed, so sitemap lastmod
     only moves when the page really changes (the global footer date is excluded)."""
     h=hashlib.sha256((title+'\n'+desc+'\n'+body).encode('utf-8')).hexdigest()
     rec=DATES.get(path)
     if not rec:
-        DATES[path]={'h':h,'d':TODAY}
+        DATES[path]={'h':h,'d':default or TODAY}
     elif not rec.get('h'):
         rec['h']=h
     elif rec['h']!=h:
@@ -51,7 +51,7 @@ def faqschema(inner):
     fs=[(plain(a),plain(b)) for a,b in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',inner,re.S)]
     if not fs:return None
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in fs]}
-def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imgalt=None,sbar=None):
+def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imgalt=None,sbar=None,stampkey=None,stampdate=None):
     canon=url(path)
     sch=''.join(jl(x) for x in schema)
     sb=('' if sbar=='none' else (sbar.replace('{{B}}',B) if sbar else f'<a class="btn ghost" href="{B}/#stores">اختر المتجر</a>'))
@@ -84,7 +84,7 @@ def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imga
     d=os.path.join('docs',path.strip('/'));os.makedirs(d,exist_ok=True)
     h=h.replace('__WEB3FORMS_KEY__',S.get('web3forms_key','__WEB3FORMS_KEY__'))
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(h)
-    stamp(path,title,desc,body)
+    stamp(path,title,desc,stampkey if stampkey is not None else body,stampdate)
 def crumbs(items,last=None):
     h='<nav class="crumbs w" aria-label="breadcrumb">'+' › '.join(f'<a href="{B}{p}">{E(t)}</a>' if p else E(t) for p,t in items)+'</nav>'
     n=len(items)
@@ -171,7 +171,7 @@ for a in arts:
         if a.get('schema'):sch[1]['@type']=a['schema']
         if a.get('h1'):sch[1]['headline']=a['h1']
         h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}</article>'''
-        page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'));continue
+        page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
     body,fl,toc=md(a['b'],st)
     fh=''
     if fl:
@@ -183,7 +183,7 @@ for a in arts:
     if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
     h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث <bdi>{ard(mdte)}</bdi></p>{hero(a['slug'],pm.get('alt',''))}{codecard(ard(mdte))}{tc}{body}{cta(st)}{fh}{rl}
 <p class="disc-line">إفصاح: قد نحصل على عمولة عند الشراء عبر روابطنا دون تكلفة إضافية عليك. الأسعار والعروض تتغير باستمرار، تحقق دائماً من السعر النهائي في صفحة المتجر قبل الدفع.</p></article>'''
-    page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'))
+    page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']))
 urls+=['/best-discount-code/','/working-discount-code/','/coupon/','/noon/','/namshi/','/saudi-arabia-coupons/','/uae-coupons/']
 if '/blog/noon-new-customer-code/' in urls:
     urls.remove('/blog/noon-new-customer-code/');urls.append('/blog/noon-new-customer-code/')
