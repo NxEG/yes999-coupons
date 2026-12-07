@@ -13,7 +13,7 @@
 },
 "/blog/": {
 "d": "2026-12-07",
-"h": "9c65ac7cce404c125cfbc89628ca90ea8ce6da6e52e641cfd2c9af8f9de1e3e8"
+"h": "a5a6e4e10881f015b60e735592332cd6fcb473d37eccf2558e94cf3489e2e282"
 },
 "/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-03",
@@ -49,15 +49,19 @@
 },
 "/blog/namshi-cash-on-delivery-fees/": {
 "d": "2026-12-07",
-"h": "756dd0403c2223eb6b790499835514a38c87350cbcab8300a5b833d3cc7f342c"
+"h": "460f8ce369675a9964a60f8d1827db96fba26542b5eabfd089ce1e5afc56c8b7"
 },
 "/blog/namshi-cashback-how-it-works/": {
 "d": "2026-12-07",
-"h": "b7f1c0e5a1589dd073a1dc6a9144b1d7250f2169a62b666e3cc27dab295b3680"
+"h": "8d91fe64c007dcc88398b31f3f54f92040b08ac281b8c99ba414d101d56cac6a"
+},
+"/blog/namshi-credit-after-return/": {
+"d": "2026-12-07",
+"h": "27d4f7fe3e8409f85bc3d8b2e59778fc153e0fae0b801a4c348e17562ecc0f0f"
 },
 "/blog/namshi-first-order-coupon-terms/": {
 "d": "2026-12-07",
-"h": "141942b8e2e172d303e5875e082bb5e260ea8e4077dd51c33380441f94a65f03"
+"h": "d9c8c691b0f471440be1079af08163fbd91b5db597a0e9137acd7bdb630bfb90"
 },
 "/blog/namshi-kids-clothing-guide/": {
 "d": "2026-12-03",
@@ -69,7 +73,7 @@
 },
 "/blog/namshi-payment-methods/": {
 "d": "2026-12-07",
-"h": "f3ad6b70c2ff3cc01500dff15dbb4be4999c5d01b892f2bb22cf7e73a1e1d038"
+"h": "5972ed4e6ff6f407e21fbcff27c8f50a9d1e3761f1df78991634db3568a84740"
 },
 "/blog/namshi-returns-exchange-tips/": {
 "d": "2026-12-03",
@@ -97,11 +101,11 @@
 },
 "/blog/noon-cash-on-delivery/": {
 "d": "2026-12-07",
-"h": "64a58c6810e3b31f199b8e94d7d9e527c95890847c2f7af29a706491081fd4b4"
+"h": "f0f8dd99b4e20c41189113234fc67c3b31ddd25557344ac4feb435b655ca1a2a"
 },
 "/blog/noon-coupon-cashback-credits/": {
 "d": "2026-12-07",
-"h": "7e996a94950d70a500c306474f02477649307a6a3da95cf25d78d7b8b199f5d6"
+"h": "467ca1bf4d6254bd5e6514ea6c5a7b52e2532ac4db6e2d550ea1254996613b0b"
 },
 "/blog/noon-electronics-buying-guide/": {
 "d": "2026-12-03",
@@ -138,6 +142,10 @@
 "/blog/noon-orders-delivery-returns-tips/": {
 "d": "2026-12-03",
 "h": "04e67ed66a67dff74b3ee813fea2c23b46239473f54e364d871d939e9ba53181"
+},
+"/blog/noon-refunds-where-money-goes/": {
+"d": "2026-12-07",
+"h": "bece4a6d7f5a637af58450c4bad74285753fb77dd9efa6b17ed8e8a49635df7a"
 },
 "/blog/noon-seller-types-explained/": {
 "d": "2026-12-03",
