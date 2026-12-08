@@ -250,5 +250,17 @@
   "blurb": "متى يرجع كرصيد، وهل ينتهي، وكيف تطلب تحويله إلى بنكك",
   "card_alt": "رصيد نمشي بعد الإرجاع: بطاقة رصيد وصندوق إرجاع وبطاقة بنكية",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-order-tracking-statuses": {
+  "alt": "YES999 تتبع الطلب في نون: شاحنة وخريطة وحالة طلب",
+  "blurb": "معنى كل حالة، ونافذة الخزانة خمسة أيام",
+  "card_alt": "تتبع الطلب في نون: شاحنة وخريطة وحالة طلب",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-priority-delivery-fees": {
+  "alt": "YES999 رسوم التوصيل السريع في نمشي: شاحنة وتقويم وفاتورة",
+  "blurb": "نفس اليوم واليوم التالي: الجدول والخطوات",
+  "card_alt": "رسوم التوصيل السريع في نمشي: شاحنة وتقويم وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }

@@ -12,8 +12,8 @@
 "h": "d0167391d8f04e925d870dd716e4f26925445fdc3367b4464775922f5158e07a"
 },
 "/blog/": {
-"d": "2026-12-07",
-"h": "a5a6e4e10881f015b60e735592332cd6fcb473d37eccf2558e94cf3489e2e282"
+"d": "2026-12-08",
+"h": "91b1c3a4d9a8b8417fef97f5f35d443452192063fd99414766e95b52bc161c5e"
 },
 "/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-01",
@@ -74,6 +74,10 @@
 "/blog/namshi-payment-methods/": {
 "d": "2026-12-07",
 "h": "3f9829834010df9b911be9ac7f641ff752c2f20c12cf8e1b690436b40478b4ee"
+},
+"/blog/namshi-priority-delivery-fees/": {
+"d": "2026-12-08",
+"h": "6d3e6631373a8a5b2fda1208aff5c9c3501a0bbb4c99b2e3b5a6e1fd1bbd754d"
 },
 "/blog/namshi-returns-exchange-tips/": {
 "d": "2026-12-01",
@@ -138,6 +142,10 @@
 "/blog/noon-new-customer-code/": {
 "d": "2026-12-01",
 "h": "948c8673da0570577f779a33e5083a924055ba69a819669c0ec3bf1dcd23332b"
+},
+"/blog/noon-order-tracking-statuses/": {
+"d": "2026-12-08",
+"h": "39fa2e78225635231fcc51d0425a92d1df5737ca784915c1ad3345b1fbe6f676"
 },
 "/blog/noon-orders-delivery-returns-tips/": {
 "d": "2026-12-01",
