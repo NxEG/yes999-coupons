@@ -262,5 +262,17 @@
   "blurb": "نفس اليوم واليوم التالي: الجدول والخطوات",
   "card_alt": "رسوم التوصيل السريع في نمشي: شاحنة وتقويم وفاتورة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-global-shipping-fees": {
+  "alt": "YES999 الشحن الدولي في نمشي: شاحنة ووسم عالمي وفاتورة",
+  "blurb": "الرسم ومتى يصبح مجاناً، والتتبع بشريطين",
+  "card_alt": "الشحن الدولي في نمشي: شاحنة ووسم عالمي وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-global-store-import-fees": {
+  "alt": "YES999 المتجر العالمي في نون: واجهة متجر وفاتورة استيراد",
+  "blurb": "أربعة بنود في التكلفة، ورسوم استيراد، وإلغاء قبل الشحن",
+  "card_alt": "المتجر العالمي في نون: واجهة متجر وفاتورة استيراد",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
