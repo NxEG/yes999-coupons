@@ -59,5 +59,19 @@ if(cp){var cs=d.getElementById('c-s'),cx=d.getElementById('c-x'),bg2=d.getElemen
 /* contact form */
 var cf=d.getElementById('cf');
 if(cf){cf.addEventListener('submit',function(e){e.preventDefault();var s=d.getElementById('cf-s'),bt=cf.querySelector('button');bt.disabled=true;s.textContent='جار الإرسال...';
- fetch(cf.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)}).then(function(r){return r.json()}).then(function(j){if(j.success){s.textContent='وصلت رسالتك. شكرا لك.';cf.reset()}else{s.textContent='تعذر الإرسال، حاول لاحقا.'}bt.disabled=false}).catch(function(){s.textContent='تعذر الإرسال، حاول لاحقا.';bt.disabled=false})})}
+ fetch(cf.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)}).then(function(r){return r.json()}).then(function(j){if(j.success){s.textContent='وصلت رسالتك. شكرا لك.';cf.reset()}else{s.textContent='تعذر الإرسال، حاول لاحقا.'}bt.disabled=false}).catch(function(){s.textContent='تعذر الإرسال، حاول لاحقا.';bt.disabled=false})})}/* "the code today" date follows the visitor's clock, in Saudi time */
+(function(){
+ var els=d.querySelectorAll('[data-ct-date]');if(!els.length)return;
+ var en=root.lang==='en';
+ function fmt(dt){
+  try{
+   return new Intl.DateTimeFormat(en?'en-GB':'ar-EG-u-nu-latn',{timeZone:'Asia/Riyadh',day:'numeric',month:'long',year:'numeric'}).format(dt);
+  }catch(e){
+   try{return new Intl.DateTimeFormat(en?'en-GB':'ar-EG',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(dt)}catch(x){return null}
+  }
+ }
+ var now=fmt(new Date());
+ if(now){for(var i=0;i<els.length;i++)els[i].textContent=now}
+})();
+
 })();

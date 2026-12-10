@@ -92,8 +92,8 @@ TODAY=__import__('datetime').datetime.now().strftime('%Y-%m-%d')
 STORE_PATHS={'/','/noon-sa/','/noon-ae/','/namshi-sa/','/namshi-ae/'}
 def codetoday(lang='ar'):
     if lang=='en':
-        return f'<div class="codetoday"><span class="ct-k">The YES999 code today</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">Copy code</button><span class="ct-d">Paste it in the coupon field in your cart; the terms show before you pay · <bdi>{ard_en(TODAY)}</bdi></span></div>'
-    return f'<div class="codetoday"><span class="ct-k">كود YES999 النهاردة</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">انسخ الكود</button><span class="ct-d">الصقه في خانة القسيمة بالسلة، والشروط تظهر لك قبل الدفع · <bdi>{ard(TODAY)}</bdi></span></div>'
+        return f'<div class="codetoday"><span class="ct-k">The YES999 code today</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">Copy code</button><span class="ct-d">Paste it in the coupon field in your cart; the terms show before you pay · <bdi class="ct-date" data-ct-date>{ard_en(TODAY)}</bdi></span></div>'
+    return f'<div class="codetoday"><span class="ct-k">كود YES999 النهاردة</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">انسخ الكود</button><span class="ct-d">الصقه في خانة القسيمة بالسلة، والشروط تظهر لك قبل الدفع · <bdi class="ct-date" data-ct-date>{ard(TODAY)}</bdi></span></div>'
 ENM={1:'January',2:'February',3:'March',4:'April',5:'May',6:'June',7:'July',8:'August',9:'September',10:'October',11:'November',12:'December'}
 def ard_en(iso):
     y,m,d=iso.split('-');return f'{int(d)} {ENM[int(m)]} {y}'
