@@ -1,5 +1,8 @@
 (function(){
 var d=document,root=d.documentElement,CODE='YES999';
+var EN=root.lang==='en';
+var S_={copied:['تم نسخ الكود','Copied'],longpress:['اضغط مطولاً لنسخ الكود: ','Long-press to copy: '],copyfail:['تعذر النسخ','Could not copy'],enterp:['اكتب سعر المنتج لنحسب لك الإجمالي','Enter the item price to see the total'],save:['توفير ','You save '],oforig:[' عن السعر الأصلي',' off the original price'],enterd:['اكتب نسبتي الخصم لترى الإجمالي','Enter both discounts to see the total'],openstore:['افتح ','Open ']};
+function T(k){return S_[k][EN?1:0]}
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* theme */
 function tc(v){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',v==='dark'?'#121110':'#fffdf7')}
@@ -14,7 +17,7 @@ d.addEventListener('click',function(e){
 });
 function copy(b){
  var label=b.getAttribute('data-label')||b.textContent;if(!b.hasAttribute('data-label'))b.setAttribute('data-label',label);
- function done(ok){b.textContent=ok?'تم نسخ الكود':'اضغط مطولاً لنسخ الكود: '+CODE;var l=d.getElementById('live');if(l)l.textContent=ok?'تم نسخ الكود':'تعذر النسخ';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=label},2200)}
+ function done(ok){b.textContent=ok?T('copied'):T('longpress')+CODE;var l=d.getElementById('live');if(l)l.textContent=ok?T('copied'):T('copyfail');clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=label},2200)}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODE).then(function(){done(true)},function(){fb()})}else fb();
  function fb(){var x=d.createElement('textarea');x.value=CODE;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';d.body.appendChild(x);x.select();var ok=false;try{ok=d.execCommand('copy')}catch(e){}d.body.removeChild(x);done(ok)}
 }
@@ -38,7 +41,7 @@ if(pk){var st='noon',cn='sa';
  function up(){pk.querySelectorAll('[data-store]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.store===st)});
   pk.querySelectorAll('[data-country]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.country===cn)});
   pk.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.panel!==st});
-  var g=d.getElementById('pick-go');g.href=L[st][cn];g.textContent='افتح '+N[st]+' '+C[cn];
+  var g=d.getElementById('pick-go');g.href=L[st][cn];g.textContent=T('openstore')+N[st]+' '+C[cn];
   var gp=d.getElementById('pick-guide');gp.href=gp.dataset.base+st+'-'+cn+'/';}
  pk.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.store){st=b.dataset.store;up()}if(b.dataset.country){cn=b.dataset.country;up()}});up()}
 /* calculator */
@@ -51,7 +54,7 @@ if(cp){var cs=d.getElementById('c-s'),cx=d.getElementById('c-x'),bg2=d.getElemen
  [cs,cx].forEach(function(e){var sp=e.parentNode.querySelector('span');if(sp&&sp.textContent.indexOf('%')<0)sp.textContent+=' (%)'});
  function calc(){var p=num(cp),s=cl(num(cs)),x=cl(num(cx));var a=p*(1-s/100),t=a*(1-x/100);
   if(!p){l0.textContent=l1.textContent=l2.textContent=bg2.textContent='\u2014';cur=null}else{l0.textContent=f(p);l1.textContent=f(a);l2.textContent=f(t);tween(t)}var br=d.getElementById('c-bar');if(br)br.style.width=(p?Math.max(4,Math.round(t/p*100)):100)+'%';
-  sv.textContent=!p?'اكتب سعر المنتج لنحسب لك الإجمالي':(s||x)?'توفير '+f(p-t)+' عن السعر الأصلي':'اكتب نسبتي الخصم لترى الإجمالي'}
+  sv.textContent=!p?T('enterp'):(s||x)?T('save')+f(p-t)+T('oforig'):T('enterd')}
  [cp,cs,cx].forEach(function(e){e.addEventListener('input',calc)});calc()}
 /* contact form */
 var cf=d.getElementById('cf');

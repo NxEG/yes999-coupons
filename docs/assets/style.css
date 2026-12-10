@@ -350,3 +350,4 @@ body{font-feature-settings:"kern";letter-spacing:0}
 [data-theme=light] .strip .sb{border:2px solid #111;background:#fff}
 [data-theme=light] .strip i{background:#111}
 .skip:hover,.skip:focus{color:var(--acx)}
+.wrap.store h2{margin-block:var(--sp6) var(--sp2)}.wrap.store h3{margin-block:var(--sp3) var(--sp1)}

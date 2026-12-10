@@ -51,49 +51,107 @@ def faqschema(inner):
     fs=[(plain(a),plain(b)) for a,b in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',inner,re.S)]
     if not fs:return None
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in fs]}
-def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imgalt=None,sbar=None,stampkey=None,stampdate=None):
+EN_PREFIX='/en'
+UI={
+ 'ar':{
+  'nav':[('/','الرئيسية'),('/noon-sa/','نون السعودية'),('/noon-ae/','نون الإمارات'),('/namshi-sa/','نمشي السعودية'),('/namshi-ae/','نمشي الإمارات'),('/blog/','المدونة')],
+  'skip':'انتقل إلى المحتوى','theme':'تبديل الوضع الفاتح والداكن','menu':'القائمة','navaria':'القائمة الرئيسية',
+  'logoaria':'YES999 الرئيسية','copy':'انسخ الكود','home':'الرئيسية','bcrumb':'breadcrumb',
+  'blurb':'دليل مستقل لاستخدام كود الخصم YES999 في نون ونمشي بالسعودية والإمارات. غير تابع لنون أو نمشي.',
+  'fs':'المتاجر','fg':'الأدلة','fa':'عن الموقع',
+  'fl':[('/noon-sa/','نون السعودية'),('/noon-ae/','نون الإمارات'),('/namshi-sa/','نمشي السعودية'),('/namshi-ae/','نمشي الإمارات'),('/saudi-arabia-coupons/','كوبون السعودية'),('/uae-coupons/','كوبون الإمارات'),('/noon/','أدلة نون'),('/namshi/','أدلة نمشي')],
+  'gl':[('/how-to-use/','طريقة الاستخدام'),('/best-discount-code/','أفضل كود خصم'),('/working-discount-code/','كود خصم شغال'),('/coupon/','كوبون خصم'),('/blog/','المدونة'),('/faq/','الأسئلة الشائعة'),('/methodology/','منهجيتنا')],
+  'al':[('/about/','من نحن'),('/disclosure/','الإفصاح'),('/privacy/','الخصوصية'),('/contact/','اتصل بنا')],
+  'ftn':'قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث: ',
+  'cc_k':'كود الخصم','cc_d':'آخر تحديث: ','cc_h':'الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.',
+  'cta_p':'<strong>كود الخصم <bdi class="code">YES999</bdi></strong><br>الصقه في خانة القسيمة في السلة قبل الدفع، وقارن الإجمالي قبل التأكيد.',
+  'store_n':'نون السعودية','store_nu':'نون الإمارات','store_m':'نمشي السعودية','store_mu':'نمشي الإمارات',
+  'shop':'تسوق من ','faqh':'أسئلة شائعة','rel':'مقالات ذات صلة','meta':'آخر تحديث','toc':'محتوى المقال',
+  'disc':'إفصاح: قد نحصل على عمولة عند الشراء عبر روابطنا دون تكلفة إضافية عليك. الأسعار والعروض تتغير باستمرار، تحقق دائماً من السعر النهائي في صفحة المتجر قبل الدفع.',
+  'switch':'English','switcharia':'Read this page in English','sbar_store':'اختر المتجر','og':'ar_AR','lang':'ar','dir':'rtl',
+ },
+ 'en':{
+  'nav':[('/','Home'),('/noon-sa/','Noon Saudi Arabia'),('/noon-ae/','Noon UAE'),('/namshi-sa/','Namshi Saudi Arabia'),('/namshi-ae/','Namshi UAE'),('/blog/','Guides')],
+  'skip':'Skip to content','theme':'Toggle light and dark mode','menu':'Menu','navaria':'Main menu',
+  'logoaria':'YES999 home','copy':'Copy code','home':'Home','bcrumb':'breadcrumb',
+  'blurb':'An independent guide to using the YES999 discount code on Noon and Namshi in Saudi Arabia and the UAE. Not affiliated with Noon or Namshi.',
+  'fs':'Stores','fg':'Guides','fa':'About',
+  'fl':[('/noon-sa/','Noon Saudi Arabia'),('/noon-ae/','Noon UAE'),('/namshi-sa/','Namshi Saudi Arabia'),('/namshi-ae/','Namshi UAE'),('/saudi-arabia-coupons/','Saudi Arabia coupons'),('/uae-coupons/','UAE coupons'),('/noon/','Noon guides'),('/namshi/','Namshi guides')],
+  'gl':[('/how-to-use/','How to use the code'),('/best-discount-code/','Best discount code'),('/working-discount-code/','A code that works'),('/coupon/','Coupon or promo code'),('/blog/','All guides'),('/faq/','FAQ'),('/methodology/','Our method')],
+  'al':[('/about/','About'),('/disclosure/','Affiliate disclosure'),('/privacy/','Privacy'),('/contact/','Contact')],
+  'ftn':'We may earn a commission on purchases made through our links, at no extra cost to you. Last updated: ',
+  'cc_k':'Discount code','cc_d':'Last updated: ','cc_h':'Paste it in the coupon field in your cart, then compare your basket total before paying.',
+  'cta_p':'<strong>Discount code <bdi class="code">YES999</bdi></strong><br>Paste it in the coupon field in your cart before checkout, and compare the total before confirming.',
+  'store_n':'Noon Saudi Arabia','store_nu':'Noon UAE','store_m':'Namshi Saudi Arabia','store_mu':'Namshi UAE',
+  'shop':'Shop ','faqh':'Frequently asked questions','rel':'Related guides','meta':'Last updated','toc':'Contents',
+  'disc':'Disclosure: we may earn a commission when you buy through our links, at no extra cost to you. Prices and offers change constantly, so always check the final price on the store page before paying.',
+  'switch':'عربي','switcharia':'اقرأ هذه الصفحة بالعربية','sbar_store':'Choose store','og':'en_US','lang':'en','dir':'ltr',
+ },
+}
+ENM={1:'January',2:'February',3:'March',4:'April',5:'May',6:'June',7:'July',8:'August',9:'September',10:'October',11:'November',12:'December'}
+def ard_en(iso):
+    y,m,d=iso.split('-');return f'{int(d)} {ENM[int(m)]} {y}'
+def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imgalt=None,sbar=None,stampkey=None,stampdate=None,lang='ar',ar_path=None):
+    U=UI[lang]
     canon=url(path)
+    ap=ar_path if ar_path else path
+    ar_u=url(ap)
+    en_u=url(EN_PREFIX+ap) if (lang=='en' or ap in EN_EXISTS) else None
+    if lang=='en': alt=f'<link rel="alternate" hreflang="ar" href="{ar_u}"><link rel="alternate" hreflang="en" href="{canon}"><link rel="alternate" hreflang="x-default" href="{ar_u}">'
+    elif en_u: alt=f'<link rel="alternate" hreflang="ar" href="{canon}"><link rel="alternate" hreflang="en" href="{en_u}"><link rel="alternate" hreflang="x-default" href="{canon}">'
+    else: alt=f'<link rel="alternate" hreflang="ar" href="{canon}"><link rel="alternate" hreflang="x-default" href="{canon}">'
+    sw=''
+    if lang=='en': sw=f'<a class="ibtn lang" href="{ar_u}" hreflang="ar" lang="ar" aria-label="{E(U["switcharia"])}">{U["switch"]}</a>'
+    elif en_u: sw=f'<a class="ibtn lang" href="{en_u}" hreflang="en" lang="en" aria-label="{E(U["switcharia"])}">{U["switch"]}</a>'
     sch=''.join(jl(x) for x in schema)
-    sb=('' if sbar=='none' else (sbar.replace('{{B}}',B) if sbar else f'<a class="btn ghost" href="{B}/#stores">اختر المتجر</a>'))
+    pre=EN_PREFIX if lang=='en' else ''
+    sb=('' if sbar=='none' else (sbar.replace('{{B}}',B).replace('{{P}}',pre) if sbar else f'<a class="btn ghost" href="{B}{pre}/#stores">{U["sbar_store"]}</a>'))
     ogi=img or (B+'/assets/og.png')
     ogx=f'<meta property="og:image" content="{ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
     if imgalt:ogx+=f'<meta property="og:image:alt" content="{E(imgalt)}"><meta property="og:image:type" content="image/jpeg">'
-    nav=''.join(f'<a href="{B}{h}">{t}</a>' for h,t in NAV)
-    h=f'''<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    def keep(items):
+        return [(h,t) for h,t in items if lang!='en' or h in EN_EXISTS]
+    nav=''.join(f'<a href="{B}{pre}{h}">{t}</a>' for h,t in keep(U['nav']))
+    def fg(items):return ''.join(f'<a href="{B}{pre}{h}">{t}</a>' for h,t in keep(items))
+    def fcol(label,items):
+        x=fg(items)
+        return f'<nav aria-label="{E(label)}"><h2>{label}</h2>{x}</nav>' if x else ''
+    ft_cols=fcol(U['fs'],U['fl'])+fcol(U['fg'],U['gl'])+fcol(U['fa'],U['al'])
+    dt=ard_en if lang=='en' else ard
+    h=f'''<!doctype html><html lang="{U['lang']}" dir="{U['dir']}" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="ar" href="{canon}"><link rel="alternate" hreflang="x-default" href="{canon}">
+{alt}
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#fffdf7">
-<meta property="og:type" content="{og}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="YES999">
+<meta property="og:type" content="{og}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:locale" content="{U['og']}"><meta property="og:site_name" content="YES999">
 {ogx}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ogi}"><link rel="icon" href="{B}/assets/favicon.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem('theme');if(t){{document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#121110':'#fffdf7')}}}}catch(e){{}}</script>
 <link rel="preload" href="{B}/assets/fonts/tajawal-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{B}/assets/fonts/tajawal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{B}/assets/fonts.css"><link rel="stylesheet" href="{B}/assets/style.css">{extra_head}{sch}</head><body>
-<a class="skip" href="#main">انتقل إلى المحتوى</a>
-<header class="hd"><div class="w"><a class="logo" href="{B}/" aria-label="YES999 الرئيسية">{LOGO}<span>YES<b>999</b></span></a>
-<nav class="nav" id="nav" aria-label="القائمة الرئيسية">{nav}</nav>
-<div style="display:flex;gap:8px"><button class="ibtn" data-theme-toggle aria-label="تبديل الوضع الفاتح والداكن" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="ibtn burger" data-burger aria-expanded="false" aria-controls="nav" aria-label="القائمة" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<a class="skip" href="#main">{U['skip']}</a>
+<header class="hd"><div class="w"><a class="logo" href="{B}{pre}/" aria-label="{E(U['logoaria'])}">{LOGO}<span>YES<b>999</b></span></a>
+<nav class="nav" id="nav" aria-label="{E(U['navaria'])}">{nav}</nav>
+<div style="display:flex;gap:8px">{sw}<button class="ibtn" data-theme-toggle aria-label="{E(U['theme'])}" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="ibtn burger" data-burger aria-expanded="false" aria-controls="nav" aria-label="{E(U['menu'])}" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
 <main id="main">{body}</main>
-<div class="sbar" id="sbar"><span><bdi class="code">YES999</bdi></span><button class="btn" data-copy type="button">انسخ الكود</button>{sb}</div>
-<footer class="ft"><div class="w"><div class="ftg"><div class="ftb"><a class="logo" href="{B}/" aria-label="YES999">{LOGO}<span>YES<b>999</b></span></a><p>دليل مستقل لاستخدام كود الخصم YES999 في نون ونمشي بالسعودية والإمارات. غير تابع لنون أو نمشي.</p></div>
-<nav aria-label="المتاجر"><h2>المتاجر</h2><a href="{B}/noon-sa/">نون السعودية</a><a href="{B}/noon-ae/">نون الإمارات</a><a href="{B}/namshi-sa/">نمشي السعودية</a><a href="{B}/namshi-ae/">نمشي الإمارات</a><a href="{B}/saudi-arabia-coupons/">كوبون السعودية</a><a href="{B}/uae-coupons/">كوبون الإمارات</a><a href="{B}/noon/">أدلة نون</a><a href="{B}/namshi/">أدلة نمشي</a></nav>
-<nav aria-label="الأدلة"><h2>الأدلة</h2><a href="{B}/how-to-use/">طريقة الاستخدام</a><a href="{B}/best-discount-code/">أفضل كود خصم</a><a href="{B}/working-discount-code/">كود خصم شغال</a><a href="{B}/coupon/">كوبون خصم</a><a href="{B}/blog/">المدونة</a><a href="{B}/faq/">الأسئلة الشائعة</a><a href="{B}/methodology/">منهجيتنا</a></nav>
-<nav aria-label="عن الموقع"><h2>عن الموقع</h2><a href="{B}/about/">من نحن</a><a href="{B}/disclosure/">الإفصاح</a><a href="{B}/privacy/">الخصوصية</a><a href="{B}/contact/">اتصل بنا</a></nav></div>
-<p class="ftn">قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث: <bdi>{ard(UP)}</bdi></p></div></footer>
+<div class="sbar" id="sbar"><span><bdi class="code">YES999</bdi></span><button class="btn" data-copy type="button">{U['copy']}</button>{sb}</div>
+<footer class="ft"><div class="w"><div class="ftg"><div class="ftb"><a class="logo" href="{B}{pre}/" aria-label="YES999">{LOGO}<span>YES<b>999</b></span></a><p>{U['blurb']}</p></div>
+{ft_cols}</div>
+<p class="ftn">{U['ftn']}<bdi>{dt(UP)}</bdi></p></div></footer>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="{B}/assets/app.js" defer></script></body></html>'''
     d=os.path.join('docs',path.strip('/'));os.makedirs(d,exist_ok=True)
     h=h.replace('__WEB3FORMS_KEY__',S.get('web3forms_key','__WEB3FORMS_KEY__'))
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(h)
     stamp(path,title,desc,stampkey if stampkey is not None else body,stampdate)
-def crumbs(items,last=None):
-    h='<nav class="crumbs w" aria-label="breadcrumb">'+' › '.join(f'<a href="{B}{p}">{E(t)}</a>' if p else E(t) for p,t in items)+'</nav>'
+def crumbs(items,last=None,lang='ar'):
+    U=UI[lang]
+    h=f'<nav class="crumbs w" aria-label="{U["bcrumb"]}">'+' › '.join(f'<a href="{B}{p}">{E(t)}</a>' if p else E(t) for p,t in items)+'</nav>'
     n=len(items)
     s={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":((last or t) if i==n-1 else t),"item":url(p) if p else None} for i,(p,t) in enumerate(items)]}
     for e in s['itemListElement']:
         if e['item'] is None:del e['item']
     return h,s
-def faqs(fs):
-    h='<h2>أسئلة شائعة</h2>'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in fs)
+def faqs(fs,lang='ar'):
+    h=f'<h2>{UI[lang]["faqh"]}</h2>'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in fs)
     s={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in fs]}
     return h,s
 ORG_ID=B+"/#org";WS_ID=B+"/#website"
@@ -156,6 +214,13 @@ for f in sorted(glob.glob('content/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;arts.append(m)
 arts.sort(key=lambda a:a['date'],reverse=True)
 TITLES={a['slug']:a.get('seo',a['title']) for a in arts}
+EN_EXISTS=set(['/'])
+EN_STATIC=json.load(open('content/en/pages.json',encoding='utf-8')) if os.path.exists('content/en/pages.json') else []
+for r in EN_STATIC: EN_EXISTS.add(r['path'])
+EN_ARTS=[]
+for f in sorted(glob.glob('content/en/articles/*.md')):
+    m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;EN_ARTS.append(m);EN_EXISTS.add('/blog/'+m['slug']+'/')
+EN_ARTS.sort(key=lambda a:a['date'],reverse=True)
 urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
 for a in arts:
     p=f"/blog/{a['slug']}/";urls.append(p);st=a.get('store','both')
@@ -220,6 +285,53 @@ hf=json.load(open('data/home_faq.json',encoding='utf-8'));fs=faqs([tuple(x) for 
 fh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in hf)+'</div>'
 home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(UP)).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO)
 page('/',HM['title'],HM['desc'],home,[ORG,WS,fs],sbar='none')
+# ---------- English pages ----------
+def codecard_en(ds):
+    U=UI['en']
+    return f'<div class="codecard"><div class="cc-t"><span class="cc-k">{U["cc_k"]}</span><bdi class="code cc-code">YES999</bdi><span class="cc-d">{U["cc_d"]}<bdi>{ds}</bdi></span><span class="cc-h">{U["cc_h"]}</span></div><button class="btn lg" data-copy type="button">{U["copy"]}</button></div>'
+def cta_en():
+    U=UI['en']
+    return f'<div class="cta-inline"><p>{U["cta_p"]}</p><button class="btn" data-copy type="button">{U["copy"]}</button></div>'
+def static_en(r):
+    p=EN_PREFIX+r['path'];wrap=r.get('wrap','page')
+    inner=r['body'].replace('{{B}}',B)
+    bc,bs=crumbs([('/','Home'),(None,r.get('crumb',r['title']))],lang='en')
+    h1=r.get('h1',r['title']);fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
+    if wrap=='hub':
+        page(p,r['title'],r['desc'],f'{bc}<div class="wrap store"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=r.get('sbar'),lang='en',ar_path=r['path'])
+    else:
+        page(p,r['title'],r['desc'],f'{bc}<div class="page"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=r.get('sbar','none'),lang='en',ar_path=r['path'])
+EN_URLS=[]
+for r in EN_STATIC:
+    static_en(r);EN_URLS.append(EN_PREFIX+r['path'])
+for a in EN_ARTS:
+    p=EN_PREFIX+f"/blog/{a['slug']}/";EN_URLS.append(p)
+    dc=ard_en(a.get('mod',a['date']))
+    body,fl,toc=md(a['b'],a.get('store','both'))
+    fh=''
+    if fl: fh,_=faqs(fl,lang='en')
+    tc=f'<details class="toc"><summary>{UI["en"]["toc"]}</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
+    sch=[{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"en","mainEntityOfPage":url(p),"image":[B+f"/assets/posts/{a['slug']}.jpg"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+    if fl:
+        fs2=faqs(fl,lang='en')[1];sch.append(fs2)
+    bc,bs=crumbs([('/','Home'),('/blog/','Guides'),(None,a.get('crumb',a['title']))],lang='en')
+    rel=[x for x in EN_ARTS if x.get('cluster')==a.get('cluster') and x['slug']!=a['slug']][:3]
+    rl=''
+    if rel:
+        rl=f'<h2>{UI["en"]["rel"]}</h2><ul>'+''.join(f'<li><a href="{B}{EN_PREFIX}/blog/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel)+'</ul>'
+    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">Guides · {UI["en"]["meta"]} <bdi>{dc}</bdi></p>{hero(a['slug'],a.get('alt',''))}{codecard_en(dc)}{tc}{body}{cta_en()}{fh}{rl}
+<p class="disc-line">{UI["en"]["disc"]}</p></article>'''
+    page(p,a['title'],a['desc'],h,sch,'article',img=B+f"/assets/posts/{a['slug']}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=a.get('mod',a['date']))
+if os.path.exists('data/home_en.html'):
+    HE=json.load(open('data/home_en_meta.json',encoding='utf-8'))
+    hb=open('data/home_en.html',encoding='utf-8').read()
+    hf=json.load(open('data/home_en_faq.json',encoding='utf-8'))
+    fhh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q,x in hf)+'</div>'
+    fsch=faqs(hf,lang='en')[1]
+    hb=hb.replace('{{B}}',B).replace('{{FAQ}}',fhh).replace('{{ARD}}',ard_en(UP)).replace('{{LOGO}}',LOGO).replace('{{N}}',str(len(arts)))
+    page(EN_PREFIX+'/',HE['title'],HE['desc'],hb,[ORG,WS,fsch],sbar='none',lang='en',ar_path='/')
+    EN_URLS.append(EN_PREFIX+'/')
+urls+=EN_URLS
 open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(u)}</loc><lastmod>{DATES.get(u,{}).get("d",UP)}</lastmod></url>' for u in urls)+'</urlset>')
 open('docs/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}/sitemap.xml\n')
 json.dump(DATES,open(DATE_FILE,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
