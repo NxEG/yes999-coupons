@@ -88,6 +88,12 @@ UI={
   'switch':'عربي','switcharia':'اقرأ هذه الصفحة بالعربية','sbar_store':'Choose store','og':'en_US','lang':'en','dir':'ltr',
  },
 }
+TODAY=__import__('datetime').datetime.now().strftime('%Y-%m-%d')
+STORE_PATHS={'/','/noon-sa/','/noon-ae/','/namshi-sa/','/namshi-ae/'}
+def codetoday(lang='ar'):
+    if lang=='en':
+        return f'<div class="codetoday"><span class="ct-k">The YES999 code today</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">Copy code</button><span class="ct-d">Paste it in the coupon field in your cart; the terms show before you pay · <bdi>{ard_en(TODAY)}</bdi></span></div>'
+    return f'<div class="codetoday"><span class="ct-k">كود YES999 النهاردة</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">انسخ الكود</button><span class="ct-d">الصقه في خانة القسيمة بالسلة، والشروط تظهر لك قبل الدفع · <bdi>{ard(TODAY)}</bdi></span></div>'
 ENM={1:'January',2:'February',3:'March',4:'April',5:'May',6:'June',7:'July',8:'August',9:'September',10:'October',11:'November',12:'December'}
 def ard_en(iso):
     y,m,d=iso.split('-');return f'{int(d)} {ENM[int(m)]} {y}'
@@ -270,7 +276,8 @@ def static(path,title,desc,inner,wrap='page',crumb=None,h1=None,sbar=None):
         page(path,title+' | YES999',desc,f'{bc}<article class="post"><h1>{title}</h1>{inner}</article>',sch,'article',img=cov,imgalt=pm.get('alt'))
     elif wrap=='hub':
         fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
-        page(path,title+('' if title.endswith('YES999') else ' | YES999'),desc,f'{bc}<div class="wrap store"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
+        ct=codetoday() if path in STORE_PATHS else ''
+        page(path,title+('' if title.endswith('YES999') else ' | YES999'),desc,f'{bc}<div class="wrap store">{ct}<h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
     else:
         fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
         page(path,title+' | YES999',desc,f'{bc}<div class="page"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
@@ -283,7 +290,7 @@ home=open('data/home.html',encoding='utf-8').read()
 cards=pcgrid(HM['cards'])
 hf=json.load(open('data/home_faq.json',encoding='utf-8'));fs=faqs([tuple(x) for x in hf])[1]
 fh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in hf)+'</div>'
-home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(UP)).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO)
+home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(TODAY)).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO).replace('{{CODETODAY}}',codetoday())
 page('/',HM['title'],HM['desc'],home,[ORG,WS,fs],sbar='none')
 # ---------- English pages ----------
 def codecard_en(ds):
@@ -298,7 +305,8 @@ def static_en(r):
     bc,bs=crumbs([('/','Home'),(None,r.get('crumb',r['title']))],lang='en')
     h1=r.get('h1',r['title']);fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
     if wrap=='hub':
-        page(p,r['title'],r['desc'],f'{bc}<div class="wrap store"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=r.get('sbar'),lang='en',ar_path=r['path'])
+        ct=codetoday('en') if r['path'] in STORE_PATHS else ''
+        page(p,r['title'],r['desc'],f'{bc}<div class="wrap store">{ct}<h1>{E(h1)}</h1>{inner}</div>',sch,sbar=r.get('sbar'),lang='en',ar_path=r['path'])
     else:
         page(p,r['title'],r['desc'],f'{bc}<div class="page"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=r.get('sbar','none'),lang='en',ar_path=r['path'])
 EN_URLS=[]
@@ -328,7 +336,7 @@ if os.path.exists('data/home_en.html'):
     hf=json.load(open('data/home_en_faq.json',encoding='utf-8'))
     fhh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q,x in hf)+'</div>'
     fsch=faqs(hf,lang='en')[1]
-    hb=hb.replace('{{B}}',B).replace('{{FAQ}}',fhh).replace('{{ARD}}',ard_en(UP)).replace('{{LOGO}}',LOGO).replace('{{N}}',str(len(arts)))
+    hb=hb.replace('{{B}}',B).replace('{{FAQ}}',fhh).replace('{{ARD}}',ard_en(TODAY)).replace('{{LOGO}}',LOGO).replace('{{N}}',str(len(arts))).replace('{{CODETODAY}}',codetoday('en'))
     page(EN_PREFIX+'/',HE['title'],HE['desc'],hb,[ORG,WS,fsch],sbar='none',lang='en',ar_path='/')
     EN_URLS.append(EN_PREFIX+'/')
 urls+=EN_URLS

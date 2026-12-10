@@ -351,3 +351,8 @@ body{font-feature-settings:"kern";letter-spacing:0}
 [data-theme=light] .strip i{background:#111}
 .skip:hover,.skip:focus{color:var(--acx)}
 .wrap.store h2{margin-block:var(--sp6) var(--sp2)}.wrap.store h3{margin-block:var(--sp3) var(--sp1)}
+.codetoday{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp2);margin-block:var(--sp3);padding:var(--sp2) var(--sp3);border:1px solid var(--line);border-inline-start:6px solid var(--ac);border-radius:var(--r2);background:var(--s1)}
+.codetoday .ct-k{font:700 var(--fs1)/1.3 var(--f-t);color:var(--mu)}
+.codetoday .ct-code{font:900 var(--fs3)/1 var(--f-d);letter-spacing:.06em}
+.codetoday .ct-d{font-size:var(--fs0);color:var(--mu);flex:1 1 240px}
+.codetoday .btn{flex:0 0 auto}
