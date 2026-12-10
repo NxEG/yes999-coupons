@@ -58,8 +58,8 @@ if(cp){var cs=d.getElementById('c-s'),cx=d.getElementById('c-x'),bg2=d.getElemen
  [cp,cs,cx].forEach(function(e){e.addEventListener('input',calc)});calc()}
 /* contact form */
 var cf=d.getElementById('cf');
-if(cf){cf.addEventListener('submit',function(e){e.preventDefault();var s=d.getElementById('cf-s'),bt=cf.querySelector('button');bt.disabled=true;s.textContent='جار الإرسال...';
- fetch(cf.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)}).then(function(r){return r.json()}).then(function(j){if(j.success){s.textContent='وصلت رسالتك. شكرا لك.';cf.reset()}else{s.textContent='تعذر الإرسال، حاول لاحقا.'}bt.disabled=false}).catch(function(){s.textContent='تعذر الإرسال، حاول لاحقا.';bt.disabled=false})})}/* "the code today" date follows the visitor's clock, in Saudi time */
+if(cf){var cfEN=d.documentElement.lang==='en',cfSend=cfEN?'Sending...':'جار الإرسال...',cfOK=cfEN?'Your message arrived. Thank you.':'وصلت رسالتك. شكرا لك.',cfBad=cfEN?'Could not send. Please try again later.':'تعذر الإرسال، حاول لاحقا.';cf.addEventListener('submit',function(e){e.preventDefault();var s=d.getElementById('cf-s'),bt=cf.querySelector('button');bt.disabled=true;s.textContent=cfSend;
+ fetch(cf.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(cf)}).then(function(r){return r.json()}).then(function(j){if(j.success){s.textContent=cfOK;cf.reset()}else{s.textContent=cfBad}bt.disabled=false}).catch(function(){s.textContent=cfBad;bt.disabled=false})})}/* "the code today" date follows the visitor's clock, in Saudi time */
 (function(){
  var els=d.querySelectorAll('[data-ct-date]');if(!els.length)return;
  var en=root.lang==='en';
