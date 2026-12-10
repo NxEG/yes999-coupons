@@ -274,5 +274,17 @@
   "blurb": "أربعة بنود في التكلفة، ورسوم استيراد، وإلغاء قبل الشحن",
   "card_alt": "المتجر العالمي في نون: واجهة متجر وفاتورة استيراد",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-gift-card-how-to-use": {
+  "alt": "YES999 بطاقة هدايا نمشي: بطاقة هدية ووسم سعر وسلة",
+  "blurb": "التحويل إلى رصيد، والاستخدام على أكثر من طلب",
+  "card_alt": "بطاقة هدايا نمشي: بطاقة هدية ووسم سعر وسلة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-tamper-proof-seal": {
+  "alt": "YES999 ختم السلامة في نون: ملصق على صندوق وعلامة تحقق",
+  "blurb": "افحص الختم قبل الاستلام، ولا تكسره قبل أن تقرر",
+  "card_alt": "ختم السلامة في نون: ملصق على صندوق وعلامة تحقق",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
