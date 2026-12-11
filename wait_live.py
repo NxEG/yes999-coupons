@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
-"""After a push: wait until GitHub Pages serves the new build, and record any
-non-200 window in between. Exit 1 if the site never serves the new build.
+"""After a push: wait until GitHub Pages serves the new build, and record every
+status code seen in between.
 
-Pages rebuilds after every push. This does not make the rebuild faster; it makes
-a publish that landed in a bad state loud instead of silent."""
-import re, sys, time, urllib.request
+Why: Pages rebuilds after every push, and during the rebuild a file can 404 for
+about two minutes, longer on a large push. A fetch that lands in that window is
+logged by Google as "could not fetch" and is not retried promptly. So a sitemap
+is never submitted or judged until this step has passed, and never sooner than
+10 minutes after the push that changed it.
+
+usage: python3 wait_live.py <short-commit> [timeout-seconds]
+exit 0 = live, exit 1 = never served the new build
+"""
+import hashlib, re, sys, time, urllib.error, urllib.request
 
 BASE = 'https://nxeg.github.io/yes999-coupons'
-local = re.findall(r'<loc>', open('docs/sitemap.xml', encoding='utf-8').read())
-want = len(local)
+PUSH_AT = time.time()
+local = open('docs/sitemap.xml', 'rb').read()
+want = hashlib.sha256(local).hexdigest()
+want_n = local.count(b'<loc>')
 commit = sys.argv[1] if len(sys.argv) > 1 else str(int(time.time()))
-deadline = time.time() + int(sys.argv[2] if len(sys.argv) > 2 else 300)
+deadline = PUSH_AT + int(sys.argv[2] if len(sys.argv) > 2 else 600)
 
 
-def status(url):
+def get(url):
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'yes999-publish-check'})
         with urllib.request.urlopen(req, timeout=20) as f:
@@ -25,18 +34,21 @@ def status(url):
 
 
 codes = []
-start = time.time()
 while time.time() < deadline:
-    s, body = status(f'{BASE}/sitemap.xml?c={commit}')
+    s, body = get(f'{BASE}/sitemap.xml?c={commit}')
     codes.append(s)
-    if s == 200 and body.count(b'<loc>') == want:
-        print(f'live after {time.time() - start:.0f}s, {want} urls, codes seen: {sorted(set(codes))}')
+    if s == 200 and hashlib.sha256(body).hexdigest() == want:
+        print(f'live after {time.time() - PUSH_AT:.0f}s, {want_n} urls, status codes seen: {sorted(set(codes))}')
         break
     time.sleep(3)
 else:
-    print(f'NOT live after {deadline - start:.0f}s, codes seen: {sorted(set(codes))}')
+    print(f'NOT live after {deadline - PUSH_AT:.0f}s, status codes seen: {sorted(set(codes))}')
     sys.exit(1)
 
-bad = [c for c in codes if c not in (200,)]
+bad = [c for c in codes if c != 200]
 if bad:
-    print(f'WARNING: non-200 responses during the window: {bad}')
+    print(f'WARNING: non-200 responses during the rebuild window: {bad}')
+else:
+    print('no non-200 responses during the rebuild window')
+safe = time.strftime('%H:%M', time.localtime(PUSH_AT + 600))
+print(f'sitemap may be submitted or judged from {safe} (10 minutes after this push), never before')

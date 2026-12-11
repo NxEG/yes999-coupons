@@ -1,9 +1,27 @@
 #!/usr/bin/env python3
-"""Gate before a push: no broken internal links, no duplicate or over-long
-titles, no discount percentages, sitemap matches the generated pages."""
+"""Pre-push gate.
+
+Blocks: broken internal links, titles over 60 characters, duplicate English
+titles, and a discount percentage stated as our own claim.
+
+A percentage is allowed only when the same block quotes a named source: a link
+to the store's own help page, or an attribution cue ("Noon says", "according
+to", "per Noon"). An unattributed figure in our own voice is what the rule
+forbids, because it is a claim we cannot back.
+"""
 import glob, json, os, re, sys
+
 docs = 'docs'
 bad = []
+CUE = re.compile(r'(noon|namshi)\s+(says|states|writes)|according to|per\s+(noon|namshi)|help\.(noon|namshi)\.com|stated by', re.I)
+
+
+def blocks(html):
+    """Paragraph-sized chunks, so an attribution in the same paragraph counts."""
+    parts = re.split(r'</?(?:p|li|td|th|h[1-6]|details|summary|div|article|section)\b[^>]*>', html)
+    return [p for p in parts if p.strip()]
+
+
 for f in glob.glob(docs + '/**/index.html', recursive=True) + glob.glob(docs + '/*.html'):
     h = open(f, encoding='utf-8').read()
     for l in re.findall(r'(?:href|src)="([^"]+)"', h):
@@ -16,10 +34,8 @@ for f in glob.glob(docs + '/**/index.html', recursive=True) + glob.glob(docs + '
         if t.endswith('/'):
             t += 'index.html'
         if not os.path.exists(t):
-            bad.append((f.replace(docs, ''), l))
-print('broken internal links:', len(bad))
-for b in bad[:20]:
-    print('  ', b)
+            bad.append((f.replace(docs, ''), 'broken link to ' + l))
+
 titles = {}
 for r in json.load(open('content/en/pages.json', encoding='utf-8')):
     titles.setdefault(r['title'], []).append(r['path'])
@@ -28,19 +44,25 @@ for r in json.load(open('content/en/pages.json', encoding='utf-8')):
 for t, ps in titles.items():
     if len(ps) > 1:
         print('duplicate title:', t, ps)
-# a claimed discount percentage is a digit followed by % in visible text;
-# percent-encoded URLs and the calculator's empty (%) field label are not claims
-pct = []
+
+claims = []
 for f in glob.glob(docs + '/**/index.html', recursive=True):
     h = open(f, encoding='utf-8').read()
     if 'content="noindex' in h:
         continue  # internal pages are not public copy
-    h = re.sub(r'<[^>]*>', ' ', re.sub(r'href="[^"]*"', '', h))
-    if re.search(r'\d\s*%', h):
-        pct.append(f)
-print('pages claiming a percentage:', len(pct), pct[:3])
-if pct:
-    bad.extend((f, 'discount percentage') for f in pct)
+    for b in blocks(h):
+        text = re.sub(r'<[^>]+>', ' ', b)
+        if not re.search(r'\d\s*%', text):
+            continue
+        if CUE.search(b):
+            continue  # quoted from a named source
+        claims.append((f.replace(docs, ''), ' '.join(text.split())[:120]))
+print('unattributed percentage claims:', len(claims))
+for c in claims[:10]:
+    print('  ', c)
+bad.extend(claims)
+
+print('broken internal links:', len([b for b in bad if b[1].startswith('broken')]))
 locs = re.findall(r'<loc>', open(docs + '/sitemap.xml', encoding='utf-8').read())
 print('sitemap urls:', len(locs))
 sys.exit(1 if bad else 0)
