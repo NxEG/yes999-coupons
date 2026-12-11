@@ -13,7 +13,10 @@ import glob, json, os, re, sys
 
 docs = 'docs'
 bad = []
-CUE = re.compile(r"(?:\b(?:noon|namshi)\b.*\b(?:says|states|policy|terms|page|according to|read)\b)|help\.(?:noon|namshi)\.com", re.I | re.S)
+MERCHANT = re.compile(r'(?:\b(?:noon|namshi)\b|نمشي|نون)', re.I)
+SOURCE = re.compile(r'(?:\b(?:says|states|policy|terms|page|according to|read)\b|سياسة|تقول|تشترط|تنشر|صفحة|قرأنا|دليل)', re.I)
+def attributed(block):
+    return bool(re.search(r'help\.(?:noon|namshi)\.com', block)) or (bool(MERCHANT.search(block)) and bool(SOURCE.search(block)))
 
 
 def blocks(html):
@@ -56,7 +59,7 @@ for f in glob.glob(docs + '/**/index.html', recursive=True):
         text = re.sub(r'<[^>]+>', ' ', b)
         if not re.search(r'\d\s*%', text):
             continue
-        if CUE.search(b):
+        if attributed(b):
             continue  # quoted from a named source
         claims.append((f.replace(docs, ''), ' '.join(text.split())[:120]))
 print('unattributed percentage claims:', len(claims))
