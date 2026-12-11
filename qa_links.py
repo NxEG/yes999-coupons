@@ -33,6 +33,8 @@ for t, ps in titles.items():
 pct = []
 for f in glob.glob(docs + '/**/index.html', recursive=True):
     h = open(f, encoding='utf-8').read()
+    if 'content="noindex' in h:
+        continue  # internal pages are not public copy
     h = re.sub(r'<[^>]*>', ' ', re.sub(r'href="[^"]*"', '', h))
     if re.search(r'\d\s*%', h):
         pct.append(f)
