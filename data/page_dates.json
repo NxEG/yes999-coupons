@@ -185,7 +185,7 @@
 },
 "/blog/offer-terms-minimum-order-max-discount/": {
 "d": "2026-12-11",
-"h": "7c8330cc9c6a42f98128ed575139fd22e8b7d4218a0eec0894302a112191ca96"
+"h": "2aab6d9e90b008154b7f9078090e12a7a3c084a3c1b41b398199294c230d47d8"
 },
 "/blog/smart-shopping-checklist/": {
 "d": "2026-12-01",
@@ -201,7 +201,7 @@
 },
 "/blog/unit-price-comparison/": {
 "d": "2026-12-11",
-"h": "cfc0b01040c01e28b827bc3d04ecaa603517a954eabed8fe43bd12bb46ffd482"
+"h": "61d7d6437568ec9a400180768f181dda617e40ae0db89fdd1743c3fbbab068fb"
 },
 "/blog/why-discount-code-not-working/": {
 "d": "2026-12-01",
@@ -319,6 +319,10 @@
 "d": "2026-12-11",
 "h": "45fe861d5eaac5225c18f2baced90d8b6e7a59ac01b7db3e20719ff2166ede2b"
 },
+"/namshi-first-order/": {
+"d": "2026-12-11",
+"h": "3bac5ca0e88a1960d2281ba00f2b4731ac009820b87dfd9de1a70222f9fb5cd8"
+},
 "/namshi-sa/": {
 "d": "2026-12-11",
 "h": "bd9b6d46781ebfb427583b967b6d0e33f51983768e6653b768e5184337b3e693"
@@ -330,6 +334,10 @@
 "/noon-ae/": {
 "d": "2026-12-11",
 "h": "ad331d154fd9350c58f0117fed5f68851c6e29d80d0e25e52670bd67757c34c5"
+},
+"/noon-first-order/": {
+"d": "2026-12-11",
+"h": "e607b2f1604f7f6f90e06a52a78d19e7ef0570bf3a5c59242cbbaf7438e90bc0"
 },
 "/noon-sa/": {
 "d": "2026-12-11",

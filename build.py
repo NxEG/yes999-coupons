@@ -284,6 +284,7 @@ def static(path,title,desc,inner,wrap='page',crumb=None,h1=None,sbar=None):
 for row in json.load(open('data/static.json',encoding='utf-8')):
     static(row[0],row[1],row[2],row[3],row[4] if len(row)>4 else 'page',row[5] if len(row)>5 else None,
            row[6] if len(row)>6 else None,row[7] if len(row)>7 else None)
+    if row[0] not in urls:urls.append(row[0])
 # home
 HM=json.load(open('data/home_meta.json',encoding='utf-8'))
 home=open('data/home.html',encoding='utf-8').read()
