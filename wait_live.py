@@ -18,6 +18,10 @@ PUSH_AT = time.time()
 local = open('docs/sitemap.xml', 'rb').read()
 want = hashlib.sha256(local).hexdigest()
 want_n = local.count(b'<loc>')
+# second sentinel: a content-only push leaves the sitemap byte-identical, so the
+# homepage has to be checked too or this returns "live" without waiting at all
+home_local = open('docs/index.html', 'rb').read()
+want_home = hashlib.sha256(home_local).hexdigest()
 commit = sys.argv[1] if len(sys.argv) > 1 else str(int(time.time()))
 deadline = PUSH_AT + int(sys.argv[2] if len(sys.argv) > 2 else 600)
 
@@ -37,7 +41,9 @@ codes = []
 while time.time() < deadline:
     s, body = get(f'{BASE}/sitemap.xml?c={commit}')
     codes.append(s)
-    if s == 200 and hashlib.sha256(body).hexdigest() == want:
+    hs, hbody = get(f'{BASE}/?c={commit}')
+    codes.append(hs)
+    if s == 200 and hashlib.sha256(body).hexdigest() == want and hs == 200 and hashlib.sha256(hbody).hexdigest() == want_home:
         print(f'live after {time.time() - PUSH_AT:.0f}s, {want_n} urls, status codes seen: {sorted(set(codes))}')
         break
     time.sleep(3)
