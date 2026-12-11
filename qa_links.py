@@ -13,11 +13,13 @@ import glob, json, os, re, sys
 
 docs = 'docs'
 bad = []
-CUE = re.compile(r'(noon|namshi)\s+(says|states|writes)|according to|per\s+(noon|namshi)|help\.(noon|namshi)\.com|stated by', re.I)
+CUE = re.compile(r"(?:\b(?:noon|namshi)\b.*\b(?:says|states|policy|terms|page|according to|read)\b)|help\.(?:noon|namshi)\.com", re.I | re.S)
 
 
 def blocks(html):
-    """Paragraph-sized chunks, so an attribution in the same paragraph counts."""
+    """Paragraph-sized chunks, so an attribution in the same paragraph counts.
+    Script and style contents are dropped first: a width:100% in CSS is not a claim."""
+    html = re.sub(r'<script\b.*?</script>|<style\b.*?</style>', ' ', html, flags=re.S | re.I)
     parts = re.split(r'</?(?:p|li|td|th|h[1-6]|details|summary|div|article|section)\b[^>]*>', html)
     return [p for p in parts if p.strip()]
 
