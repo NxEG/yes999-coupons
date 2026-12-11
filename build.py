@@ -60,7 +60,7 @@ UI={
   'blurb':'دليل مستقل لاستخدام كود الخصم YES999 في نون ونمشي بالسعودية والإمارات. غير تابع لنون أو نمشي.',
   'fs':'المتاجر','fg':'الأدلة','fa':'عن الموقع',
   'fl':[('/noon-sa/','نون السعودية'),('/noon-ae/','نون الإمارات'),('/namshi-sa/','نمشي السعودية'),('/namshi-ae/','نمشي الإمارات'),('/saudi-arabia-coupons/','كوبون السعودية'),('/uae-coupons/','كوبون الإمارات'),('/noon/','أدلة نون'),('/namshi/','أدلة نمشي')],
-  'gl':[('/how-to-use/','طريقة الاستخدام'),('/best-discount-code/','أفضل كود خصم'),('/working-discount-code/','كود خصم شغال'),('/coupon/','كوبون خصم'),('/blog/','المدونة'),('/faq/','الأسئلة الشائعة'),('/methodology/','منهجيتنا')],
+  'gl':[('/how-to-use/','طريقة الاستخدام'),('/best-discount-code/','أفضل كود خصم'),('/working-discount-code/','كود خصم شغال'),('/coupon/','كوبون خصم'),('/blog/','المدونة'),('/faq/','الأسئلة الشائعة'),('/methodology/','منهجيتنا'),('/noon-first-order/','كود أول طلب'),('/namshi-first-order/','كود أول طلب في نمشي'),('/namshi-sizes/','مقاسات نمشي'),('/namshi-size-chart/','جدول مقاسات نمشي')],
   'al':[('/about/','من نحن'),('/disclosure/','الإفصاح'),('/privacy/','الخصوصية'),('/contact/','اتصل بنا')],
   'ftn':'قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث: ',
   'cc_k':'كود الخصم','cc_d':'آخر تحديث: ','cc_h':'الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.',
@@ -77,7 +77,7 @@ UI={
   'blurb':'An independent guide to using the YES999 discount code on Noon and Namshi in Saudi Arabia and the UAE. Not affiliated with Noon or Namshi.',
   'fs':'Stores','fg':'Guides','fa':'About',
   'fl':[('/noon-sa/','Noon Saudi Arabia'),('/noon-ae/','Noon UAE'),('/namshi-sa/','Namshi Saudi Arabia'),('/namshi-ae/','Namshi UAE'),('/saudi-arabia-coupons/','Saudi Arabia coupons'),('/uae-coupons/','UAE coupons'),('/noon/','Noon guides'),('/namshi/','Namshi guides')],
-  'gl':[('/how-to-use/','How to use the code'),('/best-discount-code/','Best discount code'),('/working-discount-code/','A code that works'),('/coupon/','Coupon or promo code'),('/blog/','All guides'),('/faq/','FAQ'),('/methodology/','Our method')],
+  'gl':[('/how-to-use/','How to use the code'),('/best-discount-code/','Best discount code'),('/working-discount-code/','A code that works'),('/coupon/','Coupon or promo code'),('/blog/','All guides'),('/faq/','FAQ'),('/methodology/','Our method'),('/noon-first-order/','Noon first order'),('/namshi-first-order/','Namshi first order'),('/namshi-sizes/','Namshi sizes'),('/namshi-size-chart/','Namshi size chart')],
   'al':[('/about/','About'),('/disclosure/','Affiliate disclosure'),('/privacy/','Privacy'),('/contact/','Contact')],
   'ftn':'We may earn a commission on purchases made through our links, at no extra cost to you. Last updated: ',
   'cc_k':'Discount code','cc_d':'Last updated: ','cc_h':'Paste it in the coupon field in your cart, then compare your basket total before paying.',
@@ -291,6 +291,9 @@ home=open('data/home.html',encoding='utf-8').read()
 cards=pcgrid(HM['cards'])
 hf=json.load(open('data/home_faq.json',encoding='utf-8'));fs=faqs([tuple(x) for x in hf])[1]
 fh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in hf)+'</div>'
+ARLIST=''.join(f'<a href="{B}{r[0]}"><span class="t">{E(r[5] if len(r)>5 and r[5] else r[1])}</span><span class="c">صفحة</span></a>' for r in json.load(open('data/static.json',encoding='utf-8')) if r[0]!='/')
+ARLIST='<a href="'+B+'/blog/"><span class="t">كل المقالات والأدلة</span><span class="c">المدونة</span></a>'+ARLIST
+home=home.replace('{{ARLIST}}',ARLIST)
 home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(TODAY)).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO).replace('{{CODETODAY}}',codetoday())
 page('/',HM['title'],HM['desc'],home,[ORG,WS,fs],sbar='none')
 # ---------- English pages ----------
@@ -337,6 +340,8 @@ if os.path.exists('data/home_en.html'):
     hf=json.load(open('data/home_en_faq.json',encoding='utf-8'))
     fhh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q,x in hf)+'</div>'
     fsch=faqs(hf,lang='en')[1]
+    ENLIST=''.join(f'<a href="{B}/en{r["path"]}"><span class="t">{E(r.get("crumb",r["title"]))}</span><span class="c">Guide</span></a>' for r in EN_STATIC)
+    hb=hb.replace('{{ENLIST}}',ENLIST)
     hb=hb.replace('{{B}}',B).replace('{{FAQ}}',fhh).replace('{{ARD}}',ard_en(TODAY)).replace('{{LOGO}}',LOGO).replace('{{N}}',str(len(arts))).replace('{{CODETODAY}}',codetoday('en'))
     page(EN_PREFIX+'/',HE['title'],HE['desc'],hb,[ORG,WS,fsch],sbar='none',lang='en',ar_path='/')
     EN_URLS.append(EN_PREFIX+'/')
