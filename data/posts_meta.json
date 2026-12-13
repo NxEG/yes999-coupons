@@ -310,5 +310,17 @@
 "blurb": "قطعة قابلة للاستبدال أم بطاقة هدية؟ وكيف تحفظ حق الاستبدال",
 "card_alt": "شراء هدية دون معرفة المقاس: صندوق هدية وسهم استبدال",
 "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"reading-product-reviews": {
+"alt": "YES999 دليل قراءة تقييمات المنتج: نجمة وعدسة مكبرة وعلامة استفهام",
+"blurb": "أي جزء من التقييم يفيد وأي جزء يضللك",
+"card_alt": "قراءة تقييمات المنتج: نجمة وعدسة مكبرة",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"when-to-wait-or-buy": {
+"alt": "YES999 متى تنتظر ومتى تشتري: ساعة رملية وبطاقة سعر وسلة",
+"blurb": "قرار التوقيت قبل قرار الشراء",
+"card_alt": "تنتظر أم تشتري الآن: ساعة رملية وبطاقة سعر",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
 }
 }
