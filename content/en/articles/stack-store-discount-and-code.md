@@ -7,6 +7,7 @@ store: both
 crumb: Stacking a discount and a code
 alt: YES999 guide: whether two discounts can be applied to one order
 blurb: What the stores say, and how to test it
+img: stack-store-discount-and-code-en
 ---
 Stacking means two reductions on one order: the store's own discount and a code on top. It is the most common assumption shoppers make, and the one the stores most often refuse.
 

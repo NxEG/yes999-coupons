@@ -7,6 +7,7 @@ store: both
 crumb: Check the total before paying
 alt: YES999 guide: reading a checkout page line by line before confirming an order
 blurb: Seven lines to read before you confirm
+img: check-order-total-before-paying-en
 ---
 The number in your basket is not always the number you pay. The checkout page is where everything meets, and reading it line by line takes about a minute.
 

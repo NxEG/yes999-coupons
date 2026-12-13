@@ -7,6 +7,7 @@ store: both
 crumb: Noon or Namshi
 alt: YES999 comparison: choosing between two online stores for an order
 blurb: A practical split between the two stores
+img: noon-vs-namshi-en
 ---
 People ask which store is cheaper. The more useful question is which store fits the order in front of you, because the two are built around different catalogues.
 

@@ -7,6 +7,7 @@ store: both
 crumb: Why the code is rejected
 alt: YES999 guide: a rejected discount code at checkout, with a receipt and a question mark
 blurb: Nine causes, in the order worth checking
+img: why-discount-code-not-working-en
 ---
 Most people meet a discount code for the first time through a rejection message, and most rejections have an ordinary cause. Work down this list before you conclude anything about the code itself.
 

@@ -7,6 +7,7 @@ store: noon
 crumb: White Friday
 alt: YES999 guide: shopping a White Friday sale without impulse buying
 blurb: Decide before the sale starts, not during it
+img: noon-white-friday-guide-en
 ---
 Sale season rewards preparation and punishes improvisation. The people who do well in a White Friday sale are the ones who decided what they wanted before it began.
 

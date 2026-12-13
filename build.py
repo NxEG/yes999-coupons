@@ -320,11 +320,12 @@ for r in EN_STATIC:
 for a in EN_ARTS:
     p=EN_PREFIX+f"/blog/{a['slug']}/";EN_URLS.append(p)
     dc=ard_en(a.get('mod',a['date']))
+    imn=a.get('img',a['slug'])
     body,fl,toc=md(a['b'],a.get('store','both'))
     fh=''
     if fl: fh,_=faqs(fl,lang='en')
     tc=f'<details class="toc"><summary>{UI["en"]["toc"]}</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
-    sch=[{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"en","mainEntityOfPage":url(p),"image":[B+f"/assets/posts/{a['slug']}.jpg"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+    sch=[{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"en","mainEntityOfPage":url(p),"image":[B+f"/assets/posts/{imn}.jpg"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
     if fl:
         fs2=faqs(fl,lang='en')[1];sch.append(fs2)
     bc,bs=crumbs([('/','Home'),('/blog/','Guides'),(None,a.get('crumb',a['title']))],lang='en')
@@ -332,11 +333,11 @@ for a in EN_ARTS:
     rl=''
     if rel:
         rl=f'<h2>{UI["en"]["rel"]}</h2><ul>'+''.join(f'<li><a href="{B}{EN_PREFIX}/blog/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel)+'</ul>'
-    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">Guides · {UI["en"]["meta"]} <bdi>{dc}</bdi></p>{hero(a['slug'],a.get('alt',''))}{codecard_en(dc)}{tc}{body}{cta_en()}{fh}{rl}
+    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">Guides · {UI["en"]["meta"]} <bdi>{dc}</bdi></p>{hero(imn,a.get('alt',''))}{codecard_en(dc)}{tc}{body}{cta_en()}{fh}{rl}
 <p class="disc-line">{UI["en"]["disc"]}</p></article>'''
-    page(p,a['title'],a['desc'],h,sch,'article',img=B+f"/assets/posts/{a['slug']}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=a.get('mod',a['date']))
+    page(p,a['title'],a['desc'],h,sch,'article',img=B+f"/assets/posts/{imn}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=a.get('mod',a['date']))
 if EN_ARTS:
-    cards=''.join(f'<article class="pc"><a class="pc-i" href="{B}/en/blog/{a["slug"]}/"><img src="{B}/assets/posts/{a["slug"]}-600.webp" srcset="{B}/assets/posts/{a["slug"]}-600.webp 600w, {B}/assets/posts/{a["slug"]}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(a.get("alt",""))}" loading="lazy" decoding="async"></a><div class="pc-b"><h3><a href="{B}/en/blog/{a["slug"]}/">{E(a["title"])}</a></h3><p>{E(a.get("blurb",a["desc"]))}</p></div></article>' for a in EN_ARTS)
+    cards=''.join(f'<article class="pc"><a class="pc-i" href="{B}/en/blog/{a["slug"]}/"><img src="{B}/assets/posts/{a.get("img",a["slug"])}-600.webp" srcset="{B}/assets/posts/{a.get("img",a["slug"])}-600.webp 600w, {B}/assets/posts/{a.get("img",a["slug"])}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(a.get("alt",""))}" loading="lazy" decoding="async"></a><div class="pc-b"><h3><a href="{B}/en/blog/{a["slug"]}/">{E(a["title"])}</a></h3><p>{E(a.get("blurb",a["desc"]))}</p></div></article>' for a in EN_ARTS)
     bc,bs=crumbs([('/','Home'),(None,'Guides')],lang='en')
     il={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(f"/en/blog/{a['slug']}/")} for i,a in enumerate(EN_ARTS)]}
     page(EN_PREFIX+'/blog/','Guides to codes, prices and returns | YES999','Practical English guides to using a discount code on Noon and Namshi: the basket steps, what to check before paying, and the store rules we can source.',f'{bc}<div class="page" style="max-width:1100px"><h1>Guides</h1><p>Every English guide on this site. Each one says what it knows, names its source and dates it.</p><div class="pcg">{cards}</div></div>',[bs,il],sbar='none',lang='en',ar_path='/blog/')

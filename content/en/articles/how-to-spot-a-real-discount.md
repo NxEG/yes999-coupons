@@ -7,6 +7,7 @@ store: both
 crumb: Is the discount real?
 alt: YES999 guide: checking whether a struck-through price is a real discount
 blurb: Five checks before you trust a strikethrough
+img: how-to-spot-a-real-discount-en
 ---
 A struck-through price proves nothing on its own. A real discount is the gap between what you would normally pay and what you pay now, and that gap has to be checked rather than believed.
 
