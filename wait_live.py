@@ -8,10 +8,14 @@ logged by Google as "could not fetch" and is not retried promptly. So a sitemap
 is never submitted or judged until this step has passed, and never sooner than
 10 minutes after the push that changed it.
 
-usage: python3 wait_live.py <short-commit> [timeout-seconds]
+usage: python3 wait_live.py <short-commit> [timeout-seconds] [extra-path-to-poll ...]
+
+A push that only changes images or a single page leaves the sitemap and the
+homepage byte-identical, so pass one of the changed paths as an extra argument
+and it is hashed too.
 exit 0 = live, exit 1 = never served the new build
 """
-import hashlib, re, sys, time, urllib.error, urllib.request
+import hashlib, os, re, sys, time, urllib.error, urllib.request
 
 BASE = 'https://nxeg.github.io/yes999-coupons'
 PUSH_AT = time.time()
@@ -37,13 +41,22 @@ def get(url):
         return 0, b''
 
 
+extra = [(p, hashlib.sha256(open('docs' + p + 'index.html', 'rb').read()).hexdigest())
+         for p in sys.argv[3:] if os.path.exists('docs' + p + 'index.html')]
 codes = []
 while time.time() < deadline:
     s, body = get(f'{BASE}/sitemap.xml?c={commit}')
     codes.append(s)
     hs, hbody = get(f'{BASE}/?c={commit}')
     codes.append(hs)
-    if s == 200 and hashlib.sha256(body).hexdigest() == want and hs == 200 and hashlib.sha256(hbody).hexdigest() == want_home:
+    extra_ok = True
+    for p, wantp in extra:
+        ps, pbody = get(f'{BASE}{p}?c={commit}')
+        codes.append(ps)
+        if ps != 200 or hashlib.sha256(pbody).hexdigest() != wantp:
+            extra_ok = False
+            break
+    if s == 200 and hashlib.sha256(body).hexdigest() == want and hs == 200 and hashlib.sha256(hbody).hexdigest() == want_home and extra_ok:
         print(f'live after {time.time() - PUSH_AT:.0f}s, {want_n} urls, status codes seen: {sorted(set(codes))}')
         break
     time.sleep(3)
