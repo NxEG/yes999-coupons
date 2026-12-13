@@ -227,6 +227,7 @@ EN_ARTS=[]
 for f in sorted(glob.glob('content/en/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;EN_ARTS.append(m);EN_EXISTS.add('/blog/'+m['slug']+'/')
 EN_ARTS.sort(key=lambda a:a['date'],reverse=True)
+if EN_ARTS: EN_EXISTS.add('/blog/')
 urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
 for a in arts:
     p=f"/blog/{a['slug']}/";urls.append(p);st=a.get('store','both')
@@ -334,13 +335,19 @@ for a in EN_ARTS:
     h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">Guides · {UI["en"]["meta"]} <bdi>{dc}</bdi></p>{hero(a['slug'],a.get('alt',''))}{codecard_en(dc)}{tc}{body}{cta_en()}{fh}{rl}
 <p class="disc-line">{UI["en"]["disc"]}</p></article>'''
     page(p,a['title'],a['desc'],h,sch,'article',img=B+f"/assets/posts/{a['slug']}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=a.get('mod',a['date']))
+if EN_ARTS:
+    cards=''.join(f'<article class="pc"><a class="pc-i" href="{B}/en/blog/{a["slug"]}/"><img src="{B}/assets/posts/{a["slug"]}-600.webp" srcset="{B}/assets/posts/{a["slug"]}-600.webp 600w, {B}/assets/posts/{a["slug"]}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(a.get("alt",""))}" loading="lazy" decoding="async"></a><div class="pc-b"><h3><a href="{B}/en/blog/{a["slug"]}/">{E(a["title"])}</a></h3><p>{E(a.get("blurb",a["desc"]))}</p></div></article>' for a in EN_ARTS)
+    bc,bs=crumbs([('/','Home'),(None,'Guides')],lang='en')
+    il={"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":url(f"/en/blog/{a['slug']}/")} for i,a in enumerate(EN_ARTS)]}
+    page(EN_PREFIX+'/blog/','Guides to codes, prices and returns | YES999','Practical English guides to using a discount code on Noon and Namshi: the basket steps, what to check before paying, and the store rules we can source.',f'{bc}<div class="page" style="max-width:1100px"><h1>Guides</h1><p>Every English guide on this site. Each one says what it knows, names its source and dates it.</p><div class="pcg">{cards}</div></div>',[bs,il],sbar='none',lang='en',ar_path='/blog/')
+    EN_URLS.append(EN_PREFIX+'/blog/')
 if os.path.exists('data/home_en.html'):
     HE=json.load(open('data/home_en_meta.json',encoding='utf-8'))
     hb=open('data/home_en.html',encoding='utf-8').read()
     hf=json.load(open('data/home_en_faq.json',encoding='utf-8'))
     fhh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q,x in hf)+'</div>'
     fsch=faqs(hf,lang='en')[1]
-    ENLIST=''.join(f'<a href="{B}/en{r["path"]}"><span class="t">{E(r.get("crumb",r["title"]))}</span><span class="c">Guide</span></a>' for r in EN_STATIC)
+    ENLIST=('<a href="'+B+'/en/blog/"><span class="t">All English guides</span><span class="c">Guides</span></a>' if EN_ARTS else '')+''.join(f'<a href="{B}/en{r["path"]}"><span class="t">{E(r.get("crumb",r["title"]))}</span><span class="c">Guide</span></a>' for r in EN_STATIC)
     hb=hb.replace('{{ENLIST}}',ENLIST)
     hb=hb.replace('{{B}}',B).replace('{{FAQ}}',fhh).replace('{{ARD}}',ard_en(TODAY)).replace('{{LOGO}}',LOGO).replace('{{N}}',str(len(arts))).replace('{{CODETODAY}}',codetoday('en'))
     page(EN_PREFIX+'/',HE['title'],HE['desc'],hb,[ORG,WS,fsch],sbar='none',lang='en',ar_path='/')

@@ -245,7 +245,7 @@
 },
 "/en/": {
 "d": "2026-12-13",
-"h": "45da2876a6ea38154893e479ade3eed0313823af99f5cc0f0142058835e76f3f"
+"h": "51a29ac0122a900d7c2486853296d18644f763cd8dc18a1b8f04b7635b6fb32f"
 },
 "/en/about/": {
 "d": "2026-12-10",
@@ -254,6 +254,34 @@
 "/en/best-discount-code/": {
 "d": "2026-12-10",
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
+},
+"/en/blog/": {
+"d": "2026-12-13",
+"h": "6dd7bce21547b577f73be99104eca000833c8994b2a8e14d87fb91a59f630fe6"
+},
+"/en/blog/check-order-total-before-paying/": {
+"d": "2026-12-13",
+"h": "fdaee3006881005e45e666c1f2140d0650b00d36744ed907674361b60acfcc76"
+},
+"/en/blog/how-to-spot-a-real-discount/": {
+"d": "2026-12-13",
+"h": "843e89e67d8fdaddcc99ee98d79937d46ee7d0eaaf7e33d49f2e9303668069b7"
+},
+"/en/blog/noon-vs-namshi/": {
+"d": "2026-12-13",
+"h": "833ed80a50d5864beb8b23288f867e38de46b14b294f67c22df59b9de6ca1727"
+},
+"/en/blog/noon-white-friday-guide/": {
+"d": "2026-12-13",
+"h": "79337cc00ab514896727a4a88c93c78938327129397290066c36cf7c16b038ae"
+},
+"/en/blog/stack-store-discount-and-code/": {
+"d": "2026-12-13",
+"h": "d0b251bc1d6a46d23d09e294707580d4f7269e17971cb6dbef739b0bd426f5f0"
+},
+"/en/blog/why-discount-code-not-working/": {
+"d": "2026-12-13",
+"h": "20f268ad9af75097eda1aef8d698a13e54ee3462da1b74fbbd92a6ce57b4cab2"
 },
 "/en/contact/": {
 "d": "2026-12-10",
