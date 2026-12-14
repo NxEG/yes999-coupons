@@ -1,5 +1,5 @@
 title: Is the discount real? Five checks | YES999
-desc: Five ways to test whether a strikethrough price is a real discount: record the price early, compare stores, read the listing, compute the total, and ask if you would buy at full price.
+desc: Five checks that tell you whether a discount is real: the price history, the strikethrough, the bundle, the code, and what the total does after you apply it.
 date: 2026-12-13
 mod: 2026-12-13
 cluster: guides
