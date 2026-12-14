@@ -322,5 +322,17 @@
 "blurb": "قرار التوقيت قبل قرار الشراء",
 "card_alt": "تنتظر أم تشتري الآن: ساعة رملية وبطاقة سعر",
 "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"non-returnable-items": {
+"alt": "YES999 دليل المنتجات غير القابلة للإرجاع: سهم إرجاع وعلامة استفهام وفاتورة",
+"blurb": "اعرف قبل الدفع ما لا يمكن إرجاعه",
+"card_alt": "المنتجات غير القابلة للإرجاع: سهم إرجاع وعلامة استفهام",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"warranty-and-after-sales": {
+"alt": "YES999 دليل الضمان وخدمة ما بعد البيع: فاتورة وبطاقة سعر ولوحة تحقق",
+"blurb": "ما تحتفظ به قبل أن تحتاجه",
+"card_alt": "الضمان وخدمة ما بعد البيع: فاتورة ولوحة تحقق",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
 }
 }
