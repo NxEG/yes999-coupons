@@ -9,11 +9,34 @@ TITLES={
  'noon-vs-namshi':'<em>Noon</em> or <em>Namshi?</em>',
  'noon-white-friday-guide':'A plan for <em>sale season</em>',
  'stack-store-discount-and-code':'Stack a discount and a <em>code?</em>',
+ 'noon-seller-types-explained':'Who <em>sells</em> your order?',
+ 'noon-order-tracking-statuses':'What your <em>status</em> means',
+ 'noon-refunds-where-money-goes':'Where your <em>refund</em> goes',
+ 'namshi-payment-methods':'How to <em>pay</em> on Namshi',
+ 'compare-products-before-buying':'Compare <em>two</em> products',
+ 'smart-shopping-checklist':'A <em>checklist</em> before you buy',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
 
+ICONS={
+ 'noon-order-tracking-statuses':('truck','clipboard','qmark'),
+ 'noon-refunds-where-money-goes':('receipt','return','bankcard'),
+ 'namshi-payment-methods':('bankcard','cart','tag'),
+ 'compare-products-before-buying':('scale','tag','magnifier'),
+ 'smart-shopping-checklist':('clipboard','star','cart'),
+}
+def ensure(slug):
+    # an article with no cover entry in the Arabic data gets one, so the English
+    # cover can be rendered from the same layout. Only the words are replaced below.
+    import data
+    if slug in data.D: return
+    i=ICONS.get(slug,('cart','tag','qmark'))
+    data.D[slug]=('عنوان','g',i[0],i[1],i[2],'alt','sub')
+    data.LINES[slug]=data.LINES['check-order-total-before-paying']
+
 def build(slug,out='/tmp/img22'):
+    ensure(slug)
     h=render4.page(slug)
     # badge
     h=re.sub(r'(<div class="k"[^>]*>)[^<]*(</div>)', lambda m:m.group(1)+BADGE+m.group(2), h, count=1)
