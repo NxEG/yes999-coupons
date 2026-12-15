@@ -1,5 +1,5 @@
 title: Who is selling your Noon order | YES999
-desc: The seller's name on a Noon product page decides warranty, returns and delivery. How to find it, what changes with it, and how to judge a seller you do not know.
+desc: The seller named on a Noon product page decides warranty, returns and delivery. How to find it, what changes with it, and how to judge a new seller.
 date: 2026-12-14
 mod: 2026-12-14
 cluster: noon

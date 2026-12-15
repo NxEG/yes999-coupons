@@ -1,5 +1,5 @@
 title: Where your Noon refund goes | YES999
-desc: Noon's refund page explains where the money returns for each payment method, when a refund is partial, and where to track it. What it says, and what it leaves out.
+desc: Where a Noon refund goes by payment method: card to card, cash on delivery to noon Credits, credits to credits, plus partial refunds and tracking.
 date: 2026-12-14
 mod: 2026-12-14
 cluster: noon

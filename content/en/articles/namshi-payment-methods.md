@@ -1,5 +1,5 @@
 title: How to pay on Namshi: five options | YES999
-desc: The five payment options Namshi's help page lists, the condition attached to Apple Pay, where cash on delivery is unavailable, and what the page does not answer.
+desc: The five payment options Namshi lists, the device condition on Apple Pay, where cash on delivery is unavailable, and what the page does not answer.
 date: 2026-12-14
 mod: 2026-12-14
 cluster: namshi

@@ -1,5 +1,5 @@
 title: A checklist before every order | YES999
-desc: A short checklist to run before any online order: the need, the budget, the seller, the total, the return window, and the code. Ten minutes that save a return.
+desc: A short pre-order checklist: the need, the budget, the seller, the total before and after the code, the address, and the return window.
 date: 2026-12-14
 mod: 2026-12-14
 cluster: guides

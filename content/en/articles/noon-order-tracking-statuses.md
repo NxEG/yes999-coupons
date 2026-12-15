@@ -1,5 +1,5 @@
 title: What each Noon order status means | YES999
-desc: Noon's own help page explains each tracking status, from processing to out for delivery, plus the five-day locker rule. What each one means and what to do in it.
+desc: Noon's own tracking statuses, from processing to out for delivery, plus the five-day locker rule and what you can still change at each stage.
 date: 2026-12-14
 mod: 2026-12-14
 cluster: noon
