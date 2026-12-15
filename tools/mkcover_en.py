@@ -15,6 +15,12 @@ TITLES={
  'namshi-payment-methods':'How to <em>pay</em> on Namshi',
  'compare-products-before-buying':'Compare <em>two</em> products',
  'smart-shopping-checklist':'A <em>checklist</em> before you buy',
+ 'noon-electronics-buying-guide':'Check the <em>model</em> number',
+ 'namshi-shoes-buying-guide':'Shoes: <em>fit</em> comes first',
+ 'namshi-beauty-perfume-guide':'<em>Perfume</em> you cannot smell',
+ 'noon-grocery-saving-tips':'A basket that <em>wastes</em> less',
+ 'avoid-impulse-buying-online':'The <em>two-day</em> rule',
+ 'typing-vs-pasting-discount-code':'<em>Type</em> it or paste it?',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -25,6 +31,12 @@ ICONS={
  'namshi-payment-methods':('bankcard','cart','tag'),
  'compare-products-before-buying':('scale','tag','magnifier'),
  'smart-shopping-checklist':('clipboard','star','cart'),
+ 'noon-electronics-buying-guide':('laptop','tag','clipboard'),
+ 'namshi-shoes-buying-guide':('shoe','scale','return'),
+ 'namshi-beauty-perfume-guide':('perfume','lipstick','star'),
+ 'noon-grocery-saving-tips':('basket','receipt','cart'),
+ 'avoid-impulse-buying-online':('hourglass','cart','tag'),
+ 'typing-vs-pasting-discount-code':('clipboard','qmark','tag'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English

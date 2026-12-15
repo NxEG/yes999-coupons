@@ -1,5 +1,5 @@
 title: Why a discount code is rejected: nine causes | YES999
-desc: Nine reasons a discount code is refused at checkout on Noon or Namshi, what each one looks like, and the order to check them in before you give up on the code.
+desc: Nine reasons a discount code is refused at checkout on Noon or Namshi, what each one looks like, and the order to check them in before you give up.
 date: 2026-12-13
 mod: 2026-12-13
 cluster: howto

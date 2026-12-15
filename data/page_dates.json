@@ -272,8 +272,12 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-14",
-"h": "ee008a64c78dde1684e8c049517af19cda55401a8fd986c4694673a5e5e5f044"
+"d": "2026-12-15",
+"h": "f16f118171322ab59349159ed4eec8bcd2bf1ac3a3dbe1f14abd0f641bdc976d"
+},
+"/en/blog/avoid-impulse-buying-online/": {
+"d": "2026-12-15",
+"h": "96d528d8274c989408e7bf44fbc4e71f2c9f25569033d4f345aae6348d8cf87c"
 },
 "/en/blog/check-order-total-before-paying/": {
 "d": "2026-12-13",
@@ -287,9 +291,25 @@
 "d": "2026-12-14",
 "h": "1c99cf553d94dfc2cdbc41c2f1011d0d563cac630537c127f2f0b71c3bbd0ae8"
 },
+"/en/blog/namshi-beauty-perfume-guide/": {
+"d": "2026-12-15",
+"h": "8f0c934a8ca0221ac7f446e4dac51fd08ae88a33348ced48d01be9be5449d88f"
+},
 "/en/blog/namshi-payment-methods/": {
 "d": "2026-12-15",
 "h": "cda7ad7538fecc03e18896cd3a8df0c10893f0e73113c38c51ec13eeb7175da3"
+},
+"/en/blog/namshi-shoes-buying-guide/": {
+"d": "2026-12-15",
+"h": "76b46915f21577d25c83467813f98f18d76ee4d2a549d7e3be26e57260257b5b"
+},
+"/en/blog/noon-electronics-buying-guide/": {
+"d": "2026-12-15",
+"h": "1b05b238463bd0f4e55fd5dafeb6b97a22b494bba7f3f40d097e65ba8ebc5d6a"
+},
+"/en/blog/noon-grocery-saving-tips/": {
+"d": "2026-12-15",
+"h": "a6b1bb0ba57a1ca9310118fafc297a02039d2dfcdf2d6aac43752ef581a8e6cf"
 },
 "/en/blog/noon-order-tracking-statuses/": {
 "d": "2026-12-15",
@@ -319,9 +339,13 @@
 "d": "2026-12-13",
 "h": "d0b251bc1d6a46d23d09e294707580d4f7269e17971cb6dbef739b0bd426f5f0"
 },
+"/en/blog/typing-vs-pasting-discount-code/": {
+"d": "2026-12-15",
+"h": "53ce4eac93dd5008cedaeb0c14ac58153ba803ca7a2e0f1b3e2bc384f8f506eb"
+},
 "/en/blog/why-discount-code-not-working/": {
-"d": "2026-12-13",
-"h": "20f268ad9af75097eda1aef8d698a13e54ee3462da1b74fbbd92a6ce57b4cab2"
+"d": "2026-12-15",
+"h": "80bee8058c2a4764682856f228823fea97416a9aef2d6bf337da14d9b714c25a"
 },
 "/en/contact/": {
 "d": "2026-12-10",
