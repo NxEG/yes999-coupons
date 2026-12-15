@@ -334,5 +334,17 @@
 "blurb": "ما تحتفظ به قبل أن تحتاجه",
 "card_alt": "الضمان وخدمة ما بعد البيع: فاتورة ولوحة تحقق",
 "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"exchange-or-refund": {
+"alt": "YES999 الاستبدال أم الاسترداد: سهمان متبادلان وفاتورة",
+"blurb": "أيهما تطلب ولماذا، ومدد الاستبدال بحسب البلد",
+"card_alt": "الاستبدال أم الاسترداد: سهمان متبادلان",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"cancel-order-noon": {
+"alt": "YES999 إلغاء الطلب في نون: سهم إرجاع وفاتورة وعلامة استفهام",
+"blurb": "قبل التغليف وبعده، ولماذا لا يمكن التراجع",
+"card_alt": "إلغاء الطلب في نون: سهم إرجاع وفاتورة",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
 }
 }
