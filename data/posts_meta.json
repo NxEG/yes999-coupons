@@ -346,5 +346,17 @@
 "blurb": "قبل التغليف وبعده، ولماذا لا يمكن التراجع",
 "card_alt": "إلغاء الطلب في نون: سهم إرجاع وفاتورة",
 "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"pickup-points": {
+"alt": "YES999 دليل الاستلام من نقطة استلام: دبوس موقع وفاتورة وعلامة استفهام",
+"blurb": "خمسة أيام، كود، وماذا يحدث بعدها",
+"card_alt": "الاستلام من نقطة استلام: دبوس موقع وفاتورة",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+},
+"app-or-website": {
+"alt": "YES999 التطبيق أم الموقع: هاتف ومتصفح وبطاقة سعر",
+"blurb": "أين يعمل الكود وأين تختلف الوسائل",
+"card_alt": "التطبيق أم الموقع: هاتف ومتصفح",
+"sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
 }
 }

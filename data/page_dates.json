@@ -1,7 +1,7 @@
 {
 "/": {
-"d": "2026-12-15",
-"h": "814b1a8c2cf79f3f181ed536be098c219ffe5a2c45786cc0ee4b7449d2a31f30"
+"d": "2026-12-16",
+"h": "177f24a838a6c81183c12cd54e933e91c804dfbec46dadbc4baeb26d6dc99710"
 },
 "/about/": {
 "d": "2026-12-03",
@@ -12,8 +12,12 @@
 "h": "d0167391d8f04e925d870dd716e4f26925445fdc3367b4464775922f5158e07a"
 },
 "/blog/": {
-"d": "2026-12-15",
-"h": "c5473d2af7419c905cf8b9f1c744e0ed930eaa54d4a667509b404459a7988eb7"
+"d": "2026-12-16",
+"h": "1e63c4ea08cf265f5b2c5224d436fd36c4a91970641c1defca5de81e7d134516"
+},
+"/blog/app-or-website/": {
+"d": "2026-12-16",
+"h": "17a7cfa8204c4dd7771261dc7cad9234e8876860c9743db3cc86b871d34fab66"
 },
 "/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-01",
@@ -207,6 +211,10 @@
 "d": "2026-12-11",
 "h": "2aab6d9e90b008154b7f9078090e12a7a3c084a3c1b41b398199294c230d47d8"
 },
+"/blog/pickup-points/": {
+"d": "2026-12-16",
+"h": "20aef9fdc7b3d98edebc7742f737f2317d013d75fdcccdbac2803cb943f0e568"
+},
 "/blog/reading-product-reviews/": {
 "d": "2026-12-13",
 "h": "44f1b1f42aedf1a642465dc1827770bf2526a9fe95b2c79220df4a01547a1aaa"
@@ -260,8 +268,8 @@
 "h": "391a147be3ffdc5cb4db860697fbe1ac2303c472f9454208f8c541509338a4cf"
 },
 "/en/": {
-"d": "2026-12-15",
-"h": "b9221759a835387a9e8a2e451af61e55da66d7358d68e89660a36dc24d13a001"
+"d": "2026-12-16",
+"h": "da3e7578d15a18aa2a4da13e354048ba3c062c11c73ab3a95fb5edb919f91464"
 },
 "/en/about/": {
 "d": "2026-12-10",
@@ -372,16 +380,16 @@
 "h": "a32d7738a58f61a2aa98bc91a4e9a56fe7674e5fcd1b76b97c12418072a40c3d"
 },
 "/en/namshi-ae/": {
-"d": "2026-12-15",
-"h": "118c1699a7b646e055d4cf86bc502235bca50ff870d65bf4f3b8b7b71b1a6d1d"
+"d": "2026-12-16",
+"h": "23daff1d88e704ce5f86c72ece56fb38bc4f61b5d945628d17e0c015f4152fa7"
 },
 "/en/namshi-first-order/": {
 "d": "2026-12-11",
 "h": "2866b61de6c5bf1c8f59f3b19d5708968f6bc259873ce43598656bf9ff475ec0"
 },
 "/en/namshi-sa/": {
-"d": "2026-12-15",
-"h": "a5475c1d4959a556ce2f5822a48dc4b79d07855f8129c8655bb24ffedbeb3aeb"
+"d": "2026-12-16",
+"h": "168392a35edb82674f896ce0e5aafca756edfebb5e3f192670a4e24b114bb7fe"
 },
 "/en/namshi-size-chart/": {
 "d": "2026-12-11",
@@ -396,16 +404,16 @@
 "h": "323f75a3303865755a5104c7e47dae29d8f1650276036d692b3fee949b2bf80b"
 },
 "/en/noon-ae/": {
-"d": "2026-12-15",
-"h": "a46bc647ff52c0b954ce773f389f08bfd867666149d8ee2d239be30b982abb0a"
+"d": "2026-12-16",
+"h": "2067fe39673f75f915af2f2ba1292c2a0c8f1f01c434b915bb5e193435c337c0"
 },
 "/en/noon-first-order/": {
 "d": "2026-12-11",
 "h": "4a1b8e6f6be350bf75149c21dfde33ea6e4c0707f6bec813a29f56c036061834"
 },
 "/en/noon-sa/": {
-"d": "2026-12-15",
-"h": "d2af52a31758d7e396d0548dc147d2bb2dd29189ef5185b419ca181a21b9f1b0"
+"d": "2026-12-16",
+"h": "372a7d8bb9b1bb4de8e21f02e3a5a386a252f8355f28baa12159decf5ba88567"
 },
 "/en/noon/": {
 "d": "2026-12-12",
@@ -440,16 +448,16 @@
 "h": "3f351d9426d063ad516e8e97e680bed1ae575fb8d0404055da1fefdaab2c589a"
 },
 "/namshi-ae/": {
-"d": "2026-12-15",
-"h": "0ea3fdee2c05b35b9872926f7d8b6a326c25f97428ac7b6cf1592b436bf9ae0d"
+"d": "2026-12-16",
+"h": "901edf04d6b43c48f21e900cc451c407def58f6b8b7fbd670352e5c860685d30"
 },
 "/namshi-first-order/": {
 "d": "2026-12-11",
 "h": "3bac5ca0e88a1960d2281ba00f2b4731ac009820b87dfd9de1a70222f9fb5cd8"
 },
 "/namshi-sa/": {
-"d": "2026-12-15",
-"h": "a0b25b806d79c9ea0a1b378a592222afcb2e5dda1f8bd090b16888e68db1e167"
+"d": "2026-12-16",
+"h": "3707785a264ef97b16734bed1cdf46da4463c20797811fc9f4a77e27139e3291"
 },
 "/namshi-size-chart/": {
 "d": "2026-12-11",
@@ -464,16 +472,16 @@
 "h": "9f8b6ba8e2ff6b4564221bff21b0316bcc0596a3d1a34e546c6d942c976497f8"
 },
 "/noon-ae/": {
-"d": "2026-12-15",
-"h": "5f538ca13cd5dae2d055138b15b75e6008a13e94e02eed179636d9b4e7b228e0"
+"d": "2026-12-16",
+"h": "4694d5838da9523c1efb2c895a819d93c748de529eb45af611b9753290b4562a"
 },
 "/noon-first-order/": {
 "d": "2026-12-11",
 "h": "e607b2f1604f7f6f90e06a52a78d19e7ef0570bf3a5c59242cbbaf7438e90bc0"
 },
 "/noon-sa/": {
-"d": "2026-12-15",
-"h": "2f96dd5ba6db7db1229f8e01ccc9133b8dd62339eb98a1afaba34ba8485914a3"
+"d": "2026-12-16",
+"h": "a83165ae063d93afce7ebea8da9b85c385a57eca7b6c5b30b19c0e1427d363fd"
 },
 "/noon/": {
 "d": "2026-12-01",
