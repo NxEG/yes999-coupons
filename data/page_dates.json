@@ -280,8 +280,8 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-15",
-"h": "f16f118171322ab59349159ed4eec8bcd2bf1ac3a3dbe1f14abd0f641bdc976d"
+"d": "2026-12-16",
+"h": "effa17d292dc3a76de9f80ffbed51d34daa1c57142cd253a5acb35ecd6e08283"
 },
 "/en/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-15",
@@ -295,6 +295,10 @@
 "d": "2026-12-15",
 "h": "ccac0a631bda10dfef5c3a3b8111d3e3e341cc6ae804ac3971d1e118623b569f"
 },
+"/en/blog/exchange-or-refund/": {
+"d": "2026-12-16",
+"h": "df74c686cd81379690f9e2960664e8bde62527e046cf08e1891c6132efda9d22"
+},
 "/en/blog/how-to-spot-a-real-discount/": {
 "d": "2026-12-14",
 "h": "1c99cf553d94dfc2cdbc41c2f1011d0d563cac630537c127f2f0b71c3bbd0ae8"
@@ -303,13 +307,33 @@
 "d": "2026-12-15",
 "h": "8f0c934a8ca0221ac7f446e4dac51fd08ae88a33348ced48d01be9be5449d88f"
 },
+"/en/blog/namshi-cash-on-delivery-fees/": {
+"d": "2026-12-16",
+"h": "2c33eabad3ebd0eb61982ed619e643c728ac93e449c52c5f6332f0f924ecf16f"
+},
 "/en/blog/namshi-payment-methods/": {
 "d": "2026-12-15",
 "h": "cda7ad7538fecc03e18896cd3a8df0c10893f0e73113c38c51ec13eeb7175da3"
 },
+"/en/blog/namshi-returns-exchange-tips/": {
+"d": "2026-12-16",
+"h": "14cefe2cd2691fe2538c11f3744470e3fc471d2719da30b4e0793db0a4d419e4"
+},
 "/en/blog/namshi-shoes-buying-guide/": {
 "d": "2026-12-15",
 "h": "76b46915f21577d25c83467813f98f18d76ee4d2a549d7e3be26e57260257b5b"
+},
+"/en/blog/non-returnable-items/": {
+"d": "2026-12-16",
+"h": "5a97dedbe5e459e4a9a1842025fd9189a634293cc8cf89fdc6d08b2e244376dc"
+},
+"/en/blog/noon-cash-on-delivery/": {
+"d": "2026-12-16",
+"h": "51a20580add0479c72fc73ec6e2dd09de5c7bfcfc22b9b8ffa9aa4222a0f70b8"
+},
+"/en/blog/noon-coupon-cashback-credits/": {
+"d": "2026-12-16",
+"h": "b940339a2dc84bab2da1a486f52819f02f62cb1252545830906969271f0b94ca"
 },
 "/en/blog/noon-electronics-buying-guide/": {
 "d": "2026-12-15",

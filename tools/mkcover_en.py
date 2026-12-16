@@ -21,6 +21,12 @@ TITLES={
  'noon-grocery-saving-tips':'A basket that <em>wastes</em> less',
  'avoid-impulse-buying-online':'The <em>two-day</em> rule',
  'typing-vs-pasting-discount-code':'<em>Type</em> it or paste it?',
+ 'namshi-returns-exchange-tips':'Send it <em>back</em> right',
+ 'noon-cash-on-delivery':'<em>Cash</em> at the door',
+ 'namshi-cash-on-delivery-fees':'What cash <em>costs</em>',
+ 'noon-coupon-cashback-credits':'<em>Cashback</em> is not money',
+ 'non-returnable-items':'No way <em>back</em>',
+ 'exchange-or-refund':'<em>Swap</em> it or return it?',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -37,6 +43,12 @@ ICONS={
  'noon-grocery-saving-tips':('basket','receipt','cart'),
  'avoid-impulse-buying-online':('hourglass','cart','tag'),
  'typing-vs-pasting-discount-code':('clipboard','qmark','tag'),
+ 'namshi-returns-exchange-tips':('return','tag','truck'),
+ 'noon-cash-on-delivery':('receipt','truck','bankcard'),
+ 'namshi-cash-on-delivery-fees':('truck','receipt','tag'),
+ 'noon-coupon-cashback-credits':('giftcard','receipt','cart'),
+ 'non-returnable-items':('tag','qmark','cart'),
+ 'exchange-or-refund':('return','scale','tag'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
