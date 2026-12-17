@@ -288,12 +288,16 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-16",
-"h": "effa17d292dc3a76de9f80ffbed51d34daa1c57142cd253a5acb35ecd6e08283"
+"d": "2026-12-17",
+"h": "1d6bc587e4a8eb981dfe1bf803ce42cdb7aa6e0dd5e37a817083dff413047c6d"
 },
 "/en/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-15",
 "h": "96d528d8274c989408e7bf44fbc4e71f2c9f25569033d4f345aae6348d8cf87c"
+},
+"/en/blog/cancel-order-noon/": {
+"d": "2026-12-17",
+"h": "63a1622bad6d6dccdf4bc72930f8297d55dc77bc1bcf6c7bcac3e654567fe43f"
 },
 "/en/blog/check-order-total-before-paying/": {
 "d": "2026-12-13",
@@ -307,6 +311,10 @@
 "d": "2026-12-16",
 "h": "df74c686cd81379690f9e2960664e8bde62527e046cf08e1891c6132efda9d22"
 },
+"/en/blog/free-delivery-threshold/": {
+"d": "2026-12-17",
+"h": "de53e2dd2ef5840f0e97830236ed5393f62ee648b8426220c72d391000a961c1"
+},
 "/en/blog/how-to-spot-a-real-discount/": {
 "d": "2026-12-14",
 "h": "1c99cf553d94dfc2cdbc41c2f1011d0d563cac630537c127f2f0b71c3bbd0ae8"
@@ -319,9 +327,17 @@
 "d": "2026-12-16",
 "h": "2c33eabad3ebd0eb61982ed619e643c728ac93e449c52c5f6332f0f924ecf16f"
 },
+"/en/blog/namshi-cashback-how-it-works/": {
+"d": "2026-12-17",
+"h": "474cb202030243fb53ceff07b601bf7b9bfc2f955f31535a98439a05cdd38b47"
+},
 "/en/blog/namshi-payment-methods/": {
 "d": "2026-12-15",
 "h": "cda7ad7538fecc03e18896cd3a8df0c10893f0e73113c38c51ec13eeb7175da3"
+},
+"/en/blog/namshi-priority-delivery-fees/": {
+"d": "2026-12-17",
+"h": "07d2a17924063a19922b38a8ed44d22cf58415408ff6de2b08e1c87edb5fbfb9"
 },
 "/en/blog/namshi-returns-exchange-tips/": {
 "d": "2026-12-16",
@@ -370,6 +386,14 @@
 "/en/blog/noon-white-friday-guide/": {
 "d": "2026-12-13",
 "h": "79337cc00ab514896727a4a88c93c78938327129397290066c36cf7c16b038ae"
+},
+"/en/blog/pickup-points/": {
+"d": "2026-12-17",
+"h": "404a914f9178de46282fcf58dcaa969f7a9432a89d109f89de9443e26e57b010"
+},
+"/en/blog/reading-product-reviews/": {
+"d": "2026-12-17",
+"h": "62f3654ae9a13c704405a58f247c2cc705fd5ae1e05ad6c9ba33cd078268aafc"
 },
 "/en/blog/smart-shopping-checklist/": {
 "d": "2026-12-15",
