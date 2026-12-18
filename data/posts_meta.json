@@ -370,5 +370,17 @@
   "blurb": "متى يسمح المتجر ومتى يتأخر التسليم",
   "card_alt": "تعديل عنوان التوصيل: دبوس موقع وشاحنة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "missing-item": {
+  "alt": "YES999 طلب ناقص: صندوق مفتوح وقائمة وفاتورة",
+  "blurb": "افحص، تحقق من الشحنات، ثم اتصل",
+  "card_alt": "ناقص من الطلب: صندوق مفتوح وقائمة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "keep-at-my-door": {
+  "alt": "YES999 خدمة اتركه عند الباب في نمشي: باب وصورة وشاحنة",
+  "blurb": "مدفوع مقدمًا فقط، وصورة تُثبت",
+  "card_alt": "اتركه عند الباب: باب وصورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
