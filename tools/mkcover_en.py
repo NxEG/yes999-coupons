@@ -33,6 +33,12 @@ TITLES={
  'namshi-priority-delivery-fees':'<em>Same day</em>, what it costs',
  'namshi-cashback-how-it-works':'<em>Cashback</em>, two weeks later',
  'reading-product-reviews':'Read the <em>reviews</em> right',
+ 'namshi-global-shipping-fees':'<em>Global</em> items, extra fee',
+ 'noon-global-store-import-fees':'<em>Customs</em>, paid upfront',
+ 'namshi-gift-card-how-to-use':'Turn the card into <em>credit</em>',
+ 'noon-mobile-phones-buying-guide':'Keep the <em>seal</em> on',
+ 'buying-a-gift-without-size':'A gift in the <em>wrong</em> size',
+ 'warranty-and-after-sales':'<em>Warranty</em> or return?',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -61,6 +67,12 @@ ICONS={
  'namshi-priority-delivery-fees':('hourglass','truck','bankcard'),
  'namshi-cashback-how-it-works':('giftcard','truck','cart'),
  'reading-product-reviews':('magnifier','clipboard','qmark'),
+ 'namshi-global-shipping-fees':('truck','tag','receipt'),
+ 'noon-global-store-import-fees':('receipt','truck','bankcard'),
+ 'namshi-gift-card-how-to-use':('giftcard','cart','check'),
+ 'noon-mobile-phones-buying-guide':('phone','check','receipt'),
+ 'buying-a-gift-without-size':('gift','shirt','return'),
+ 'warranty-and-after-sales':('check','truck','qmark'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English

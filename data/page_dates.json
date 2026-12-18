@@ -296,12 +296,16 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-17",
-"h": "1d6bc587e4a8eb981dfe1bf803ce42cdb7aa6e0dd5e37a817083dff413047c6d"
+"d": "2026-12-18",
+"h": "9b276a551f94df32a17344cf8637a5858f11f6a2c0142ec3ee9355cfd1db1430"
 },
 "/en/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-15",
 "h": "96d528d8274c989408e7bf44fbc4e71f2c9f25569033d4f345aae6348d8cf87c"
+},
+"/en/blog/buying-a-gift-without-size/": {
+"d": "2026-12-18",
+"h": "1a8e8487c123789d4c92b060f4a00c7431a8a8b698b5e2a8cc29362525db759f"
 },
 "/en/blog/cancel-order-noon/": {
 "d": "2026-12-17",
@@ -339,6 +343,14 @@
 "d": "2026-12-17",
 "h": "474cb202030243fb53ceff07b601bf7b9bfc2f955f31535a98439a05cdd38b47"
 },
+"/en/blog/namshi-gift-card-how-to-use/": {
+"d": "2026-12-18",
+"h": "6173b8e9b0524fee5d3cdf532885fd8add5ea93d3c51bde3148c35a592e15a23"
+},
+"/en/blog/namshi-global-shipping-fees/": {
+"d": "2026-12-18",
+"h": "496cc5b2326723591b01f4b62c8c0301e5b1a76a9344147d1576f64c9fdfd0d8"
+},
 "/en/blog/namshi-payment-methods/": {
 "d": "2026-12-15",
 "h": "cda7ad7538fecc03e18896cd3a8df0c10893f0e73113c38c51ec13eeb7175da3"
@@ -371,9 +383,17 @@
 "d": "2026-12-15",
 "h": "1b05b238463bd0f4e55fd5dafeb6b97a22b494bba7f3f40d097e65ba8ebc5d6a"
 },
+"/en/blog/noon-global-store-import-fees/": {
+"d": "2026-12-18",
+"h": "7a7decb45d87624177e278a56eadd294f7162acb5742a2d68f6772011a3da6fa"
+},
 "/en/blog/noon-grocery-saving-tips/": {
 "d": "2026-12-15",
 "h": "a6b1bb0ba57a1ca9310118fafc297a02039d2dfcdf2d6aac43752ef581a8e6cf"
+},
+"/en/blog/noon-mobile-phones-buying-guide/": {
+"d": "2026-12-18",
+"h": "a96a1afbff16a0dd2e73a2d3c0953f787173e8089b9ff28866a907a024837101"
 },
 "/en/blog/noon-order-tracking-statuses/": {
 "d": "2026-12-15",
@@ -414,6 +434,10 @@
 "/en/blog/typing-vs-pasting-discount-code/": {
 "d": "2026-12-15",
 "h": "53ce4eac93dd5008cedaeb0c14ac58153ba803ca7a2e0f1b3e2bc384f8f506eb"
+},
+"/en/blog/warranty-and-after-sales/": {
+"d": "2026-12-18",
+"h": "5636288849dd90cbe12e8702783d95579b55dd74c10bcc71b9ee30a409975c8e"
 },
 "/en/blog/why-discount-code-not-working/": {
 "d": "2026-12-15",
