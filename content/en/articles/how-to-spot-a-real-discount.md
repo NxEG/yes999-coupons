@@ -1,7 +1,7 @@
 title: Is the discount real? Five checks | YES999
 desc: Five checks that tell you whether a discount is real: the price history, the strikethrough, the bundle, the code, and what the total does after you apply it.
 date: 2026-12-13
-mod: 2026-12-13
+mod: 2026-12-14
 cluster: guides
 store: both
 crumb: Is the discount real?

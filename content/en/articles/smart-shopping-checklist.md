@@ -1,7 +1,7 @@
 title: A checklist before every order | YES999
 desc: A short pre-order checklist: the need, the budget, the seller, the total before and after the code, the address, and the return window.
 date: 2026-12-14
-mod: 2026-12-14
+mod: 2026-12-15
 cluster: guides
 store: both
 crumb: A checklist before every order

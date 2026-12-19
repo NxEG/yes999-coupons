@@ -1,7 +1,7 @@
 title: How to compare two products before buying | YES999
 desc: Compare two products on paper: fix your criteria first, compare like with like, read reviews for how each one fails, and compare totals, not prices.
 date: 2026-12-14
-mod: 2026-12-14
+mod: 2026-12-15
 cluster: guides
 store: both
 crumb: Compare two products

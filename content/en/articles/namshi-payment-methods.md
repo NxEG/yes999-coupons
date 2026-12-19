@@ -1,7 +1,7 @@
 title: How to pay on Namshi: five options | YES999
 desc: The five payment options Namshi lists, the device condition on Apple Pay, where cash on delivery is unavailable, and what the page does not answer.
 date: 2026-12-14
-mod: 2026-12-14
+mod: 2026-12-15
 cluster: namshi
 store: namshi
 crumb: How to pay on Namshi

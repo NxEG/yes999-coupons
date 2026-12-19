@@ -1,7 +1,7 @@
 title: Where your Noon refund goes | YES999
 desc: Where a Noon refund goes by payment method: card to card, cash on delivery to noon Credits, credits to credits, plus partial refunds and tracking.
 date: 2026-12-14
-mod: 2026-12-14
+mod: 2026-12-15
 cluster: noon
 store: noon
 crumb: Where your refund goes
