@@ -39,6 +39,12 @@ TITLES={
  'noon-mobile-phones-buying-guide':'Keep the <em>seal</em> on',
  'buying-a-gift-without-size':'A gift in the <em>wrong</em> size',
  'warranty-and-after-sales':'<em>Warranty</em> or return?',
+ 'namshi-credit-after-return':'Where <em>credit</em> comes from',
+ 'noon-kids-toys-guide':'Toys that <em>cannot</em> come back',
+ 'namshi-bags-accessories-guide':'Keep the <em>box</em>',
+ 'yes999-saudi-vs-uae-checkout':'<em>Riyadh</em> or <em>Dubai?</em>',
+ 'unit-price-comparison':'Divide <em>before</em> you decide',
+ 'when-to-wait-or-buy':'<em>Wait</em>, or buy it now?',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -73,6 +79,12 @@ ICONS={
  'noon-mobile-phones-buying-guide':('phone','check','receipt'),
  'buying-a-gift-without-size':('gift','shirt','return'),
  'warranty-and-after-sales':('check','truck','qmark'),
+ 'namshi-credit-after-return':('giftcard','return','cart'),
+ 'noon-kids-toys-guide':('blocks','check','cart'),
+ 'namshi-bags-accessories-guide':('bag','tag','cart'),
+ 'yes999-saudi-vs-uae-checkout':('pin','bankcard','cart'),
+ 'unit-price-comparison':('scale','tag','cart'),
+ 'when-to-wait-or-buy':('hourglass','tag','cart'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
