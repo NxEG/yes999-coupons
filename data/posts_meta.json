@@ -382,5 +382,17 @@
   "blurb": "مدفوع مقدمًا فقط، وصورة تُثبت",
   "card_alt": "اتركه عند الباب: باب وصورة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "multiple-shipments": {
+  "alt": "YES999 شحنات متعددة لطلب واحد: ثلاث طرود وفاتورة",
+  "blurb": "لماذا تنقسم، ولماذا لا تتضاعف الرسوم",
+  "card_alt": "شحنات متعددة: ثلاث طرود",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "order-invoice": {
+  "alt": "YES999 فاتورة الطلب: ورقة وفاتورة رقمية وقلم",
+  "blurb": "متى تظهر، وكيف تنزّلها",
+  "card_alt": "فاتورة الطلب: ورقة رقمية",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
