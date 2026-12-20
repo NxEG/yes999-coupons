@@ -17,7 +17,7 @@
 },
 "/blog/": {
 "d": "2026-12-20",
-"h": "95786f5199ac9cbb5d56134441736a3995f9a5f973e4eed902d23f43d70fec0e"
+"h": "d47aee8eed860ba702d58e5110d741d31d9bf76b6c36f75f8906f029e7859425"
 },
 "/blog/app-or-website/": {
 "d": "2026-12-16",
@@ -139,6 +139,10 @@
 "d": "2026-12-01",
 "h": "ab44a878614843009c2ee65550a8755be83b46635ffd344ea5a275d8b9dcd406"
 },
+"/blog/namshi-shoe-prices/": {
+"d": "2026-12-20",
+"h": "eef2ac4fc2c0d0b9103214f0eb2aa448232166375320a79863ac27c1fe6c0251"
+},
 "/blog/namshi-shoes-buying-guide/": {
 "d": "2026-12-01",
 "h": "5b2a9c18104a780b6ababff6448a074e64de212b6141cb4bfc6ca34f307ef1ca"
@@ -214,6 +218,10 @@
 "/blog/noon-orders-delivery-returns-tips/": {
 "d": "2026-12-01",
 "h": "40dd2bb444d8d4c61db8e408e61954ecf6255dee90371a3f47b88c88edc73884"
+},
+"/blog/noon-phone-prices/": {
+"d": "2026-12-20",
+"h": "0992d468d48e33f1ed74e0ddb31ce478adb3cd7ca4f0f4594807956320c857dc"
 },
 "/blog/noon-refunds-where-money-goes/": {
 "d": "2026-12-07",
@@ -317,7 +325,7 @@
 },
 "/en/blog/": {
 "d": "2026-12-20",
-"h": "fa13436d4245128380ce636d5b03bb3edf395064b727310c2fc027f5f62b8fd7"
+"h": "d9a25da844e753639bd4da6170ec8e4a6eab554fa10f6fe91af4caff88c19002"
 },
 "/en/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-15",
@@ -403,6 +411,10 @@
 "d": "2026-12-16",
 "h": "14cefe2cd2691fe2538c11f3744470e3fc471d2719da30b4e0793db0a4d419e4"
 },
+"/en/blog/namshi-shoe-prices/": {
+"d": "2026-12-20",
+"h": "840cf4a4dcc10f8fa1e7811e304dbbd07f929562b30931f8256912bf02e6dfdd"
+},
 "/en/blog/namshi-shoes-buying-guide/": {
 "d": "2026-12-15",
 "h": "76b46915f21577d25c83467813f98f18d76ee4d2a549d7e3be26e57260257b5b"
@@ -442,6 +454,10 @@
 "/en/blog/noon-order-tracking-statuses/": {
 "d": "2026-12-15",
 "h": "fe43c7ffaafa4e7da39de7ffb65921c021028d6d73dd5367288798f438b4b1c9"
+},
+"/en/blog/noon-phone-prices/": {
+"d": "2026-12-20",
+"h": "ced98dbda17e2817f4f16d7c55f8227512f84fb4298d80d8ba2795e910888179"
 },
 "/en/blog/noon-refunds-where-money-goes/": {
 "d": "2026-12-15",

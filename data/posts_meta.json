@@ -406,5 +406,17 @@
   "blurb": "أربع حالات، وأين تتصرف",
   "card_alt": "تتبع طلب نمشي: شريط حالات",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-phone-prices": {
+  "alt": "YES999 أسعار الجوالات في نون: جوال وبطاقة سعر وسلة",
+  "blurb": "ثمانية موديلات وسعر كل واحد",
+  "card_alt": "أسعار الجوالات في نون: جوال وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-shoe-prices": {
+  "alt": "YES999 أسعار الأحذية في نمشي: حذاء وبطاقة سعر وسلة",
+  "blurb": "ثمانية موديلات بالدرهم ولينك كل واحد",
+  "card_alt": "أسعار الأحذية في نمشي: حذاء وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
