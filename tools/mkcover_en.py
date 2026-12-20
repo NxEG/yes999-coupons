@@ -45,6 +45,12 @@ TITLES={
  'yes999-saudi-vs-uae-checkout':'<em>Riyadh</em> or <em>Dubai?</em>',
  'unit-price-comparison':'Divide <em>before</em> you decide',
  'when-to-wait-or-buy':'<em>Wait</em>, or buy it now?',
+ 'namshi-cancel-order':'Stop it <em>before</em> shipping',
+ 'missing-item':'Where did the <em>item</em> go?',
+ 'multiple-shipments':'<em>One</em> order, many parcels',
+ 'update-delivery-address':'<em>Address</em> change, fast',
+ 'order-invoice':'Find the <em>invoice</em>',
+ 'noon-tamper-proof-seal':'<em>Sealed</em>, or it stays',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -85,6 +91,12 @@ ICONS={
  'yes999-saudi-vs-uae-checkout':('pin','bankcard','cart'),
  'unit-price-comparison':('scale','tag','cart'),
  'when-to-wait-or-buy':('hourglass','tag','cart'),
+ 'namshi-cancel-order':('xticket','truck','bankcard'),
+ 'missing-item':('qmark','receipt','truck'),
+ 'multiple-shipments':('layers','truck','receipt'),
+ 'update-delivery-address':('pin','truck','browser'),
+ 'order-invoice':('receipt','clipboard','bankcard'),
+ 'noon-tamper-proof-seal':('tape','check','qmark'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English

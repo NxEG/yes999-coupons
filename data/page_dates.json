@@ -316,8 +316,8 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-19",
-"h": "f7b8c188ef4e1044bc926c0b9bb38cbc47f329f8d340b83bb710cfb177abdcc4"
+"d": "2026-12-20",
+"h": "fa13436d4245128380ce636d5b03bb3edf395064b727310c2fc027f5f62b8fd7"
 },
 "/en/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-15",
@@ -351,6 +351,14 @@
 "d": "2026-12-14",
 "h": "1c99cf553d94dfc2cdbc41c2f1011d0d563cac630537c127f2f0b71c3bbd0ae8"
 },
+"/en/blog/missing-item/": {
+"d": "2026-12-20",
+"h": "2056127185fed3081eb0379da4549c824e022d6fcf02d05f64af4f53ea992ae0"
+},
+"/en/blog/multiple-shipments/": {
+"d": "2026-12-20",
+"h": "a9c6c91a6ffdf609fba293277043e1cb785c25a707a20ec1b66c901180ad2980"
+},
 "/en/blog/namshi-bags-accessories-guide/": {
 "d": "2026-12-19",
 "h": "a679b384917c1f5202571dc5bba7d87b7c3fcfb9a3b726008e7a414a2e2ad145"
@@ -358,6 +366,10 @@
 "/en/blog/namshi-beauty-perfume-guide/": {
 "d": "2026-12-15",
 "h": "8f0c934a8ca0221ac7f446e4dac51fd08ae88a33348ced48d01be9be5449d88f"
+},
+"/en/blog/namshi-cancel-order/": {
+"d": "2026-12-20",
+"h": "3f739a7992c70b9c7dc5c382f6b944ce3ece2708cd1e9ecd659ef397c2e1b6f2"
 },
 "/en/blog/namshi-cash-on-delivery-fees/": {
 "d": "2026-12-16",
@@ -439,6 +451,10 @@
 "d": "2026-12-15",
 "h": "2e77e2128cd1678f78ffe2285307e1cdff84b1ce11a5957643244fe85708b59c"
 },
+"/en/blog/noon-tamper-proof-seal/": {
+"d": "2026-12-20",
+"h": "dcc0e650b3d1ccfbf5b7bff3e7988719ecf9068bd3ef04816773c5a3acc010f7"
+},
 "/en/blog/noon-vs-namshi/": {
 "d": "2026-12-13",
 "h": "833ed80a50d5864beb8b23288f867e38de46b14b294f67c22df59b9de6ca1727"
@@ -446,6 +462,10 @@
 "/en/blog/noon-white-friday-guide/": {
 "d": "2026-12-13",
 "h": "79337cc00ab514896727a4a88c93c78938327129397290066c36cf7c16b038ae"
+},
+"/en/blog/order-invoice/": {
+"d": "2026-12-20",
+"h": "dd8f330ad5ad0cb37f8c300f93257113ace42ca6fc39021c2160d26cbf301ddf"
 },
 "/en/blog/pickup-points/": {
 "d": "2026-12-17",
@@ -470,6 +490,10 @@
 "/en/blog/unit-price-comparison/": {
 "d": "2026-12-19",
 "h": "fe0d6103d3eb948e975470f6e11cec75ab78633463a2ad900874da1aefa33d2a"
+},
+"/en/blog/update-delivery-address/": {
+"d": "2026-12-20",
+"h": "89e7c2ae47a40c4d25f70559dbb6fa2aa4e684d15403b714157a070d77bd0911"
 },
 "/en/blog/warranty-and-after-sales/": {
 "d": "2026-12-18",
