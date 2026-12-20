@@ -394,5 +394,17 @@
   "blurb": "متى تظهر، وكيف تنزّلها",
   "card_alt": "فاتورة الطلب: ورقة رقمية",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-collect-lockers": {
+  "alt": "YES999 خزائن نور كولكت: خزانة وكود وموقع",
+  "blurb": "كود PIN وخمسة أيام فقط",
+  "card_alt": "خزائن نور كولكت: خزانة وكود",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-order-tracking": {
+  "alt": "YES999 تتبع طلب نمشي: شريط حالات وشاحنة",
+  "blurb": "أربع حالات، وأين تتصرف",
+  "card_alt": "تتبع طلب نمشي: شريط حالات",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
