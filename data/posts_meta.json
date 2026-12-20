@@ -396,9 +396,9 @@
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "noon-collect-lockers": {
-  "alt": "YES999 خزائن نور كولكت: خزانة وكود وموقع",
+  "alt": "YES999 خزائن نون كولكت: خزانة وكود وموقع",
   "blurb": "كود PIN وخمسة أيام فقط",
-  "card_alt": "خزائن نور كولكت: خزانة وكود",
+  "card_alt": "خزائن نون كولكت: خزانة وكود",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "namshi-order-tracking": {
