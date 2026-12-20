@@ -1,11 +1,15 @@
 {
 "/": {
-"d": "2026-12-19",
-"h": "99687b69295844bddc9f60cd8e52bad537f912f4ed26acecb3ce36b4217f252c"
+"d": "2026-12-20",
+"h": "d20dcdb50c07517ffacf89ec96bdff3ff0a702b33a23992c3d7ab0c99f2b4bd5"
 },
 "/about/": {
 "d": "2026-12-03",
 "h": "ee2a7b8c8cd50ca08365faf7ad6b4968a592ca0df78c2669e8376352e22205b2"
+},
+"/author/": {
+"d": "2026-12-20",
+"h": "5f35219af0f28e7f1669d8933f561edc1e1836896e04dcd36d5720d1256dc923"
 },
 "/best-discount-code/": {
 "d": "2026-12-01",
@@ -292,8 +296,8 @@
 "h": "391a147be3ffdc5cb4db860697fbe1ac2303c472f9454208f8c541509338a4cf"
 },
 "/en/": {
-"d": "2026-12-19",
-"h": "e0d6a72006bbaf8ee970491013b83d114b1e0c93c854f86fe0231ae8a064bcf6"
+"d": "2026-12-20",
+"h": "0a4f42bb02ee618ab12384570cdc19bf60b816cb742eda6789a51e6fb5269c22"
 },
 "/en/about/": {
 "d": "2026-12-10",
@@ -500,16 +504,16 @@
 "h": "a32d7738a58f61a2aa98bc91a4e9a56fe7674e5fcd1b76b97c12418072a40c3d"
 },
 "/en/namshi-ae/": {
-"d": "2026-12-19",
-"h": "66df7243edf809dd6c0936ca4d7c8cd5bd8568d986991b2a2bdb8034117d7613"
+"d": "2026-12-20",
+"h": "152922e4b45e8600b9a8679db0f91aac0e6610baf9888fbb14ee2d96cc22fc3f"
 },
 "/en/namshi-first-order/": {
 "d": "2026-12-11",
 "h": "2866b61de6c5bf1c8f59f3b19d5708968f6bc259873ce43598656bf9ff475ec0"
 },
 "/en/namshi-sa/": {
-"d": "2026-12-19",
-"h": "1a756b595c1905aa9d422f88f0aab169a01db053bb2a6bce12750e59fe1e281c"
+"d": "2026-12-20",
+"h": "77fc8a23e40386cb8256153a142aea818ed9a7c26ba232d1ff68a5c9ff043d01"
 },
 "/en/namshi-size-chart/": {
 "d": "2026-12-11",
@@ -524,16 +528,16 @@
 "h": "323f75a3303865755a5104c7e47dae29d8f1650276036d692b3fee949b2bf80b"
 },
 "/en/noon-ae/": {
-"d": "2026-12-19",
-"h": "96adb13c4c376b59e37b05ada51b3fabf2a18da4ea961c71ddce3d7d8ccf0d07"
+"d": "2026-12-20",
+"h": "ddbbef6997e15cda335d5aa973853b3044a46c264f0ab60d65f7e86e066cc8be"
 },
 "/en/noon-first-order/": {
 "d": "2026-12-11",
 "h": "4a1b8e6f6be350bf75149c21dfde33ea6e4c0707f6bec813a29f56c036061834"
 },
 "/en/noon-sa/": {
-"d": "2026-12-19",
-"h": "4d223555e72a8b8b20df0b51b9076e26a0ee9c9c0fc2dbb7a032969ab53eb3e9"
+"d": "2026-12-20",
+"h": "8dfbcf24a41c39f5b98dc4055f5d1ca42fcf5e934271aa16ceccb2d94adef198"
 },
 "/en/noon/": {
 "d": "2026-12-12",
@@ -568,16 +572,16 @@
 "h": "3f351d9426d063ad516e8e97e680bed1ae575fb8d0404055da1fefdaab2c589a"
 },
 "/namshi-ae/": {
-"d": "2026-12-19",
-"h": "9cabff62646b190b030bcf920e1773b15002658300476c15237ed64f147978db"
+"d": "2026-12-20",
+"h": "98ff6c730ddb35bc42bd747e1afeb8d0520150e321a96aaf57865a12208ee69e"
 },
 "/namshi-first-order/": {
 "d": "2026-12-11",
 "h": "3bac5ca0e88a1960d2281ba00f2b4731ac009820b87dfd9de1a70222f9fb5cd8"
 },
 "/namshi-sa/": {
-"d": "2026-12-19",
-"h": "5ca400ef16d335df6dff92706ae2ff5de04b344c9d43be6f498b07f454284509"
+"d": "2026-12-20",
+"h": "dffdbf465fc0e7f87b04f929b50739b067883cc8ffe37974da772d1a00a56c9a"
 },
 "/namshi-size-chart/": {
 "d": "2026-12-11",
@@ -592,16 +596,16 @@
 "h": "9f8b6ba8e2ff6b4564221bff21b0316bcc0596a3d1a34e546c6d942c976497f8"
 },
 "/noon-ae/": {
-"d": "2026-12-19",
-"h": "aecf40eb66fbfb7ffda07b6af0ff5fbe2b35f520df997487805467604a0ddef7"
+"d": "2026-12-20",
+"h": "f7330a80b932fec8d56a0c648ce9fa90249db40e0c377307142686a12deeb430"
 },
 "/noon-first-order/": {
 "d": "2026-12-11",
 "h": "e607b2f1604f7f6f90e06a52a78d19e7ef0570bf3a5c59242cbbaf7438e90bc0"
 },
 "/noon-sa/": {
-"d": "2026-12-19",
-"h": "6e1103798ed800fa80e90de61ec1a910d5b68bcba9c2c6fc1dbdae8d9ea4c9d5"
+"d": "2026-12-20",
+"h": "5b4273b8ecdc311ec5f789cb3db8ddeaa77c50f122f22b5a80954f456bb6a42f"
 },
 "/noon/": {
 "d": "2026-12-01",

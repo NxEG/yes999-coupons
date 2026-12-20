@@ -61,7 +61,7 @@ UI={
   'fs':'المتاجر','fg':'الأدلة','fa':'عن الموقع',
   'fl':[('/noon-sa/','نون السعودية'),('/noon-ae/','نون الإمارات'),('/namshi-sa/','نمشي السعودية'),('/namshi-ae/','نمشي الإمارات'),('/saudi-arabia-coupons/','كوبون السعودية'),('/uae-coupons/','كوبون الإمارات'),('/noon/','أدلة نون'),('/namshi/','أدلة نمشي')],
   'gl':[('/how-to-use/','طريقة الاستخدام'),('/best-discount-code/','أفضل كود خصم'),('/working-discount-code/','كود خصم شغال'),('/coupon/','كوبون خصم'),('/blog/','المدونة'),('/faq/','الأسئلة الشائعة'),('/methodology/','منهجيتنا'),('/noon-first-order/','كود أول طلب'),('/namshi-first-order/','كود أول طلب في نمشي'),('/namshi-sizes/','مقاسات نمشي'),('/namshi-size-chart/','جدول مقاسات نمشي')],
-  'al':[('/about/','من نحن'),('/disclosure/','الإفصاح'),('/privacy/','الخصوصية'),('/contact/','اتصل بنا')],
+  'al':[('/about/','من نحن'),('/author/','الكاتب'),('/disclosure/','الإفصاح'),('/privacy/','الخصوصية'),('/contact/','اتصل بنا')],
   'ftn':'قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث: ',
   'cc_k':'كود الخصم','cc_d':'آخر تحديث: ','cc_h':'الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.',
   'cta_p':'<strong>كود الخصم <bdi class="code">YES999</bdi></strong><br>الصقه في خانة القسيمة في السلة قبل الدفع، وقارن الإجمالي قبل التأكيد.',
@@ -228,7 +228,7 @@ for f in sorted(glob.glob('content/en/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;EN_ARTS.append(m);EN_EXISTS.add('/blog/'+m['slug']+'/')
 EN_ARTS.sort(key=lambda a:a['date'],reverse=True)
 if EN_ARTS: EN_EXISTS.add('/blog/')
-urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
+urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/author/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
 for a in arts:
     p=f"/blog/{a['slug']}/";urls.append(p);st=a.get('store','both')
     cl=a.get('crumb',a['title'])
