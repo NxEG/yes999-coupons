@@ -17,7 +17,7 @@ crumb: أسعار الليغو في نون
 
 ## الأسعار
 
-| السعر (ريال) | الطقم كما تكتبه نون | القطع | صفحة الطقم |
+| السعر (ريال) · آخر تحقق 21 ديسمبر 2026 | الطقم كما تكتبه نون | القطع | صفحة الطقم |
 |---|---|---|---|
 | 38.19 | LEGO Technic Backhoe Loader Construction Vehicle Toy 42197 (Age 7+, 104 Pieces) | 104 | [افتح](https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/) |
 | 99.45 | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | [افتح](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) |
@@ -27,6 +27,8 @@ crumb: أسعار الليغو في نون
 | 131.51 | LEGO Classic Large Creative Brick Box Building Toy Set Holiday Gift 10698 (Age 4-99, 790 Pieces) | 790 | [افتح](https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/) |
 | 252.16 | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | [افتح](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) |
 | 461.25 | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | [افتح](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) |
+
+**آخر تحقق لهذا الجدول: 21 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات الأطقم، بالعمر وعدد القطع كما تكتبهما نون.
 

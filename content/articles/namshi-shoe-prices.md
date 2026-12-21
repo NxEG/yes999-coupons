@@ -1,7 +1,7 @@
 title: أسعار الأحذية في نمشي: ثمانية موديلات
 desc: قراءة يوم 20 ديسمبر 2026 لأسعار ثمانية أحذية على نمشي الإمارات، مع سعر صفحة كل منتج ولينكها، وكيف يتغير الإجمالي مع الكود.
 date: 2026-12-20
-mod: 2026-12-20
+mod: 2026-12-21
 cluster: namshi
 store: namshi
 crumb: أسعار الأحذية في نمشي
@@ -17,7 +17,7 @@ crumb: أسعار الأحذية في نمشي
 
 ## الأسعار
 
-| السعر (درهم) | الحذاء كما تكتبه نمشي | صفحة المنتج |
+| السعر (درهم) · آخر تحقق 20 ديسمبر 2026 | الحذاء كما تكتبه نمشي | صفحة المنتج |
 |---|---|---|
 | 115 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
 | 129 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
@@ -27,6 +27,8 @@ crumb: أسعار الأحذية في نمشي
 | 325 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
 | 341 | Nike WHITE/WHITE Air Force 1 '07 for Men | [افتح](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
 | 480 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
+
+**آخر تحقق لهذا الجدول: 20 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات المنتجات، باللون والجنس كما تكتبهما نمشي، حتى تبحث بالاسم نفسه.
 

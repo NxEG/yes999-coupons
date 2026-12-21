@@ -18,7 +18,7 @@ crumb: أسعار العطور في نمشي
 
 ## الأسعار
 
-| السعر (درهم) | العطر كما تكتبه نمشي | الحجم | صفحة العطر |
+| السعر (درهم) · آخر تحقق 21 ديسمبر 2026 | العطر كما تكتبه نمشي | الحجم | صفحة العطر |
 |---|---|---|---|
 | 43 | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | مجموعة | [افتح](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) |
 | 398 | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) |
@@ -28,6 +28,8 @@ crumb: أسعار العطور في نمشي
 | 695 | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) |
 | 720 | Lancome Idôle EDP - 100ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
 | 810 | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 مل | [افتح](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
+
+**آخر تحقق لهذا الجدول: 21 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات العطور، بالحجم والجنس كما تكتبهما نمشي.
 

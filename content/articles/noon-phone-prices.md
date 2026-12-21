@@ -1,7 +1,7 @@
 title: أسعار الجوالات في نون: ثمانية موديلات بأسعارها
 desc: قراءة يوم 20 ديسمبر 2026 لأسعار ثمانية جوالات على نون السعودية، مع سعر صفحة كل منتج ولينكها، وكيف يتغير الإجمالي حين تطبق الكود.
 date: 2026-12-20
-mod: 2026-12-20
+mod: 2026-12-21
 cluster: noon
 store: noon
 crumb: أسعار الجوالات في نون
@@ -17,7 +17,7 @@ crumb: أسعار الجوالات في نون
 
 ## الأسعار
 
-| السعر (ريال) | الجوال كما تكتبه نون | صفحة المنتج |
+| السعر (ريال) · آخر تحقق 20 ديسمبر 2026 | الجوال كما تكتبه نون | صفحة المنتج |
 |---|---|---|
 | 929.00 | Samsung Galaxy A36 5G Dual SIM Awesome Black 6GB RAM 128GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/) |
 | 949.00 | Infinix Note Edge AI Dual SIM Lunar Titanium 16GB(8+8)RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/) |
@@ -27,6 +27,8 @@ crumb: أسعار الجوالات في نون
 | 2,499.00 | vivo V80 5G AI Dual SIM Sunrise Orange 8GB RAM 256GB With Exclusive Gifts - vivo TWS Air 3 90W Charger And 24 Months Warranty + 1 Year Screen Replacement - Middle East Version | [افتح](https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/) |
 | 3,169.00 | Samsung Galaxy S25 Ultra AI Dual SIM Titanium Grey 12GB RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/) |
 | 4,489.00 | Apple iPhone 17 Pro Max 256 GB Cosmic Orange 5G (E-sim only) - Middle East Version | [افتح](https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/) |
+
+**آخر تحقق لهذا الجدول: 20 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات المنتجات، بما فيها اختلافات الكتابة بين موديل وآخر، حتى تقدر تبحث بالاسم نفسه في نون.
 
