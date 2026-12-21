@@ -418,5 +418,17 @@
   "blurb": "ثمانية موديلات بالدرهم ولينك كل واحد",
   "card_alt": "أسعار الأحذية في نمشي: حذاء وبطاقة سعر",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-lego-prices": {
+  "alt": "YES999 أسعار الليغو في نون: مكعبات وبطاقة سعر وسلة",
+  "blurb": "ثمانية أطقم وسعر القطعة",
+  "card_alt": "أسعار الليغو في نون: مكعبات وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-perfume-prices": {
+  "alt": "YES999 أسعار العطور في نمشي: زجاجة عطر وبطاقة سعر وسلة",
+  "blurb": "ثمانية عطور وسعر المليلتر",
+  "card_alt": "أسعار العطور في نمشي: زجاجة وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
