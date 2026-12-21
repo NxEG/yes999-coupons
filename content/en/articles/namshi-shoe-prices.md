@@ -20,7 +20,7 @@ Shoes are the item whose price moves most on Namshi, because season, size and co
 
 ## The prices
 
-| Price (AED) | The shoe as Namshi writes it | Product page |
+| Price (AED) · last checked 20 Dec 2026 | The shoe as Namshi writes it | Product page |
 |---|---|---|
 | 115 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [Open](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
 | 129 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [Open](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
@@ -30,6 +30,8 @@ Shoes are the item whose price moves most on Namshi, because season, size and co
 | 325 | Nike P-6000 for Women | [Open](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
 | 341 | Nike WHITE/WHITE Air Force 1 '07 for Men | [Open](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
 | 480 | Under Armour Black Tribase Reign 6 for Men | [Open](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
+
+**Last checked for this table: 20 December 2026.** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the product pages, with the colour and the gender as Namshi writes them, so you can search the same name.
 

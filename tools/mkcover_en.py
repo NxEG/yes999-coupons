@@ -53,6 +53,8 @@ TITLES={
  'noon-tamper-proof-seal':'<em>Sealed</em>, or it stays',
  'noon-phone-prices':'<em>Eight</em> phones, one read',
  'namshi-shoe-prices':'Shoes, <em>eight</em> prices',
+ 'noon-lego-prices':'<em>Eight</em> sets, one read',
+ 'namshi-perfume-prices':'<em>Eight</em> bottles, one read',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -101,6 +103,8 @@ ICONS={
  'noon-tamper-proof-seal':('tape','check','qmark'),
  'noon-phone-prices':('phone','tag','cart'),
  'namshi-shoe-prices':('shoe','tag','cart'),
+ 'noon-lego-prices':('blocks','tag','cart'),
+ 'namshi-perfume-prices':('perfume','tag','cart'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
