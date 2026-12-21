@@ -44,6 +44,26 @@ def postcard(slug,eager=False):
     img=f'<img src="{B}/assets/posts/{slug}-600.webp" srcset="{B}/assets/posts/{slug}-600.webp 600w, {B}/assets/posts/{slug}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(m.get("card_alt",m.get("alt","")))}"'+(' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"')+'>'
     t=E(TITLES[slug])
     return f'<article class="pc"><a class="pc-i" href="{B}/blog/{slug}/">{img}</a><div class="pc-b"><h3><a href="{B}/blog/{slug}/">{t}</a></h3><p>{E(m.get("blurb",""))}</p></div></article>'
+
+def rels(items, cur, n=5):
+    """Related guides chosen so every article is linked from other articles, not just the index."""
+    slugs=[x['slug'] for x in items]
+    i=slugs.index(cur['slug'])
+    same=[x['slug'] for x in items if x.get('cluster')==cur.get('cluster') and x['slug']!=cur['slug']]
+    m=len(slugs)
+    out=[]
+    for step in (5,11,23,7,13,17,29):
+        if len(out)>=3: break
+        c=slugs[(i+step)%m]
+        if c!=cur['slug'] and c not in out: out.append(c)
+    if same:
+        k=i%len(same)
+        for c in (same[k:]+same[:k]):
+            if len(out)>=n: break
+            if c not in out: out.append(c)
+    by={x['slug']:x for x in items}
+    return [by[x] for x in out[:n]]
+
 def pcgrid(slugs,eager_first=False):
     return '<div class="pcg">'+''.join(postcard(x,eager_first and i==0) for i,x in enumerate(slugs))+'</div>'
 def faqschema(inner):
@@ -242,14 +262,16 @@ for a in arts:
         if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
         if a.get('schema'):sch[1]['@type']=a['schema']
         if a.get('h1'):sch[1]['headline']=a['h1']
-        h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}</article>'''
+        _rel=rels(arts,a)
+        _rl=('<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in _rel])) if _rel else ''
+        h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}{_rl}</article>'''
         page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
     body,fl,toc=md(a['b'],st)
     fh=''
     if fl:
         fh,fs=faqs(fl);sch.append(fs)
     tc='<details class="toc"><summary>محتوى المقال</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
-    rel=[x for x in arts if x['cluster']==a['cluster'] and x['slug']!=a['slug']][:3]
+    rel=rels(arts,a)
     rl='<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in rel]) if rel else ''
     mdte=a.get('mod',a['date']);pm=PM.get(a['slug'],{})
     if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
@@ -329,7 +351,7 @@ for a in EN_ARTS:
     if fl:
         fs2=faqs(fl,lang='en')[1];sch.append(fs2)
     bc,bs=crumbs([('/','Home'),('/blog/','Guides'),(None,a.get('crumb',a['title']))],lang='en')
-    rel=[x for x in EN_ARTS if x.get('cluster')==a.get('cluster') and x['slug']!=a['slug']][:3]
+    rel=rels(EN_ARTS,a)
     rl=''
     if rel:
         rl=f'<h2>{UI["en"]["rel"]}</h2><ul>'+''.join(f'<li><a href="{B}{EN_PREFIX}/blog/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel)+'</ul>'
