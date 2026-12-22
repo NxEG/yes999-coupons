@@ -67,6 +67,23 @@ for c in claims[:10]:
     print('  ', c)
 bad.extend(claims)
 
+# Guard: sitemap lastmod must never be later than the page's own dateModified.
+# A sitemap that claims more recent than the page teaches Google to distrust lastmod site-wide.
+sm = open(docs + '/sitemap.xml', encoding='utf-8').read()
+ahead = []
+for loc, lm in re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', sm):
+    rel = loc.split('/yes999-coupons/', 1)[-1].strip('/')
+    p = os.path.join(docs, rel, 'index.html') if rel else os.path.join(docs, 'index.html')
+    if not os.path.exists(p):
+        continue
+    dm = re.search(r'"dateModified"\s*:\s*"([^"]+)"', open(p, encoding='utf-8').read())
+    if dm and lm[:10] > dm.group(1)[:10]:
+        ahead.append((rel or '/', lm[:10], dm.group(1)[:10]))
+print('lastmod ahead of dateModified:', len(ahead))
+for x in ahead[:10]:
+    print('  ', x)
+bad.extend([('lastmod', str(x)) for x in ahead])
+
 print('broken internal links:', len([b for b in bad if b[1].startswith('broken')]))
 locs = re.findall(r'<loc>', open(docs + '/sitemap.xml', encoding='utf-8').read())
 print('sitemap urls:', len(locs))

@@ -1,7 +1,7 @@
 title: Namshi shoe prices: eight models in dirhams | YES999
 desc: Eight Namshi UAE shoe pages read on 20 December 2026: the selling price, the link for each model, and what the code does at checkout.
 date: 2026-12-20
-mod: 2026-12-20
+mod: 2026-12-21
 cluster: namshi
 store: namshi
 crumb: Namshi shoe prices
