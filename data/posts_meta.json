@@ -430,5 +430,17 @@
   "blurb": "ثمانية عطور وسعر المليلتر",
   "card_alt": "أسعار العطور في نمشي: زجاجة وبطاقة سعر",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-small-appliance-prices": {
+  "alt": "YES999 أسعار الأجهزة المنزلية الصغيرة في نون: غسالة وبطاقة سعر وسلة",
+  "blurb": "ثمانية أجهزة من فيليبس",
+  "card_alt": "أسعار الأجهزة المنزلية الصغيرة في نون: غسالة وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-kids-clothing-prices": {
+  "alt": "YES999 أسعار ملابس الأطفال في نمشي: تيشيرت أطفال وبطاقة سعر وسلة",
+  "blurb": "ثماني قطع ومقاساتها",
+  "card_alt": "أسعار ملابس الأطفال في نمشي: تيشيرت وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
