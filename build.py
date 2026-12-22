@@ -129,6 +129,8 @@ def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imga
     sw=''
     if lang=='en': sw=f'<a class="ibtn lang" href="{ar_u}" hreflang="ar" lang="ar" aria-label="{E(U["switcharia"])}">{U["switch"]}</a>'
     elif en_u: sw=f'<a class="ibtn lang" href="{en_u}" hreflang="en" lang="en" aria-label="{E(U["switcharia"])}">{U["switch"]}</a>'
+    _ids={x.get('@id') for x in schema if isinstance(x,dict)}
+    schema=[x for x in (ORG,WS) if x['@id'] not in _ids]+list(schema)
     sch=''.join(jl(x) for x in schema)
     pre=EN_PREFIX if lang=='en' else ''
     sb=('' if sbar=='none' else (sbar.replace('{{B}}',B).replace('{{P}}',pre) if sbar else f'<a class="btn ghost" href="{B}{pre}/#stores">{U["sbar_store"]}</a>'))
