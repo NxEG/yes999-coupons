@@ -59,6 +59,8 @@ TITLES={
  'namshi-kids-clothing-prices':'Kids clothes, <em>priced</em>',
  'order-cancelled-by-store':'The store said <em>no</em>',
  'payment-declined-at-checkout':'Why the card said <em>no</em>',
+ 'namshi-first-order-coupon-terms':'First order, <em>first</em> coupon',
+ 'namshi-sizing-guide':'Measure once, <em>order right</em>',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -113,6 +115,8 @@ ICONS={
  'namshi-kids-clothing-prices':('kidstee','tag','cart'),
  'order-cancelled-by-store':('return','receipt','qmark'),
  'payment-declined-at-checkout':('bankcard','cart','qmark'),
+ 'namshi-first-order-coupon-terms':('tag','qmark','check'),
+ 'namshi-sizing-guide':('tape','shirt','scale'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
