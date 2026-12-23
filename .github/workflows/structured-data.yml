@@ -34,6 +34,15 @@ jobs:
       # page's dateModified, dateModified moved when the visible body moved and only
       # then, a backwards move is loud, and a URL that disappeared is loud. Ported from
       # the Prayer repo on 23 Dec 2026.
+      # A claim about the price of a named product at a named store does not publish until
+      # an independent reviewer passed exactly this text. Coupon content is out of scope on
+      # purpose: see review/README.md. The self-test proves the gate can fail.
+      - name: review gate self-test (6 cases)
+        run: python3 tests/review_gate_cases.py
+      - name: no product-price claim publishes without an independent review
+        run: python3 scripts/check_review_gate.py
+        env:
+          BASE_REF: ${{ github.event.before }}
       - name: check the sitemap against the pages
         run: python3 scripts/check_sitemaps.py
         env:

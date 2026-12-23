@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""The product-price gate must fail on the case it exists for, and pass coupon content.
+
+Six cases on throwaway git repos, because "changed in this run" is a question about real
+history. The coupon case matters as much as the failure cases: if the gate fires on the
+daily coupon work it will be loosened, and a loosened gate protects nothing.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+GATE = os.path.join(ROOT, "scripts", "check_review_gate.py")
+
+PRODUCT_PRICE = """<html><body><article>
+<h1>سعر iPhone 17 في نون</h1>
+<p>سعر iPhone 17 في نون 4,299 ريال، ومدة الاسترداد 14 يومًا من يوم الاستلام.</p>
+</article></body></html>"""
+
+COUPON_PAGE = """<html><body><article>
+<h1>كود خصم نون</h1>
+<p>كود خصم نون يوفّر 20% على السلة، ولا يغيّر سعر الشحن.</p>
+</article></body></html>"""
+
+
+def sh(cmd, cwd, check=True):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise SystemExit("command failed: %s\n%s\n%s" % (cmd, r.stdout, r.stderr))
+    return r
+
+
+def make_repo(files):
+    d = tempfile.mkdtemp(prefix="rg-y999-")
+    sh(["git", "init", "-q", "-b", "main"], d)
+    sh(["git", "config", "user.email", "t@t"], d)
+    sh(["git", "config", "user.name", "t"], d)
+    for rel, content in files.items():
+        p = os.path.join(d, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(content)
+    sh(["git", "add", "-A"], d)
+    sh(["git", "commit", "-qm", "base"], d)
+    return d, sh(["git", "rev-parse", "HEAD"], d).stdout.strip()
+
+
+def run_gate(d, base):
+    return sh(["python3", GATE, "--base", base], d, check=False)
+
+
+def approval(d, rel, sha):
+    os.makedirs(os.path.join(d, "review"), exist_ok=True)
+    with open(os.path.join(d, "review", "approved.json"), "w", encoding="utf-8") as f:
+        json.dump({"pages": {rel: [{
+            "reviewer": "independent-reviewer",
+            "verdict": "pass",
+            "reviewed_at": "2026-12-23",
+            "evidence_message_id": "agentmsg-TEST",
+            "content_sha256": sha,
+        }]}}, f, ensure_ascii=False)
+
+
+def current_hash(d, rel):
+    return sh(["python3", GATE, "--hash", rel], d).stdout.strip().split()[0]
+
+
+cases = []
+
+
+def case(name, want_fail):
+    def deco(fn):
+        cases.append((name, want_fail, fn))
+        return fn
+    return deco
+
+
+@case("a coupon page changes: out of scope, the daily work keeps moving", False)
+def _(d, base):
+    with open(os.path.join(d, "docs/blog/coupon/index.html"), "a", encoding="utf-8") as f:
+        f.write("<p>الكود الجديد يوفّر 25%.</p>")
+    return d, base
+
+
+@case("a product-price claim changes with no review entry", True)
+def _(d, base):
+    with open(os.path.join(d, "docs/blog/phone/index.html"), "a", encoding="utf-8") as f:
+        f.write("<p>وسعره في أمازون 4,499 ريال.</p>")
+    return d, base
+
+
+@case("the same change, approved with the text's own hash", False)
+def _(d, base):
+    with open(os.path.join(d, "docs/blog/phone/index.html"), "a", encoding="utf-8") as f:
+        f.write("<p>وسعره في أمازون 4,499 ريال.</p>")
+    approval(d, "docs/blog/phone/index.html", current_hash(d, "docs/blog/phone/index.html"))
+    return d, base
+
+
+@case("the text changes after the review that passed it", True)
+def _(d, base):
+    with open(os.path.join(d, "docs/blog/phone/index.html"), "a", encoding="utf-8") as f:
+        f.write("<p>وسعره في أمازون 4,499 ريال.</p>")
+    approval(d, "docs/blog/phone/index.html", current_hash(d, "docs/blog/phone/index.html"))
+    with open(os.path.join(d, "docs/blog/phone/index.html"), "a", encoding="utf-8") as f:
+        f.write("<p>ومدة الاسترداد 30 يومًا.</p>")
+    return d, base
+
+
+@case("a new product-price article appears", True)
+def _(d, base):
+    p = os.path.join(d, "docs/blog/new-phone/index.html")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(PRODUCT_PRICE)
+    return d, base
+
+
+@case("an untouched product-price article is out of scope", False)
+def _(d, base):
+    with open(os.path.join(d, "docs/blog/coupon/index.html"), "a", encoding="utf-8") as f:
+        f.write("<p>الكود الجديد يوفّر 25%.</p>")
+    return d, base
+
+
+def main():
+    failures = 0
+    for name, want_fail, fn in cases:
+        d, base = make_repo({"docs/blog/phone/index.html": PRODUCT_PRICE,
+                             "docs/blog/coupon/index.html": COUPON_PAGE})
+        d, base = fn(d, base)
+        r = run_gate(d, base)
+        ok = (r.returncode != 0) == want_fail
+        failures += 0 if ok else 1
+        print("%-6s %-60s exit %d (wanted %s)" % ("ok" if ok else "WRONG", name, r.returncode,
+                                                  "fail" if want_fail else "pass"))
+        if not ok:
+            print(r.stdout, r.stderr)
+        shutil.rmtree(d, ignore_errors=True)
+    print("%d case(s) wrong" % failures if failures else "all %d cases behave" % len(cases))
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

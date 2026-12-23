@@ -1,0 +1,4 @@
+{
+  "note": "A claim about the price of a named product at a named store publishes only after an independent reviewer passed exactly this text. The hash is of the page's visible text; scripts/check_review_gate.py prints it with --hash. See review/README.md.",
+  "pages": {}
+}
