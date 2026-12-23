@@ -348,8 +348,8 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-22",
-"h": "0bb125a4b8485336b62ddc27e5c7fe7f1d37d7d04fe855345ed899e41b7241e1"
+"d": "2026-12-23",
+"h": "d8d750d8af7f703c8b28400587ef1f0b6493b1a475d1bd46da97e31df732ab4e"
 },
 "/en/blog/avoid-impulse-buying-online/": {
 "d": "2026-12-15",
@@ -519,9 +519,17 @@
 "d": "2026-12-13",
 "h": "79337cc00ab514896727a4a88c93c78938327129397290066c36cf7c16b038ae"
 },
+"/en/blog/order-cancelled-by-store/": {
+"d": "2026-12-23",
+"h": "3d2ab12c56c866ea4ca8e3ccdf2bf7d964dbaf2da5ef1cc01a30f08019d8fcec"
+},
 "/en/blog/order-invoice/": {
 "d": "2026-12-20",
 "h": "dd8f330ad5ad0cb37f8c300f93257113ace42ca6fc39021c2160d26cbf301ddf"
+},
+"/en/blog/payment-declined-at-checkout/": {
+"d": "2026-12-23",
+"h": "b49e918c7bca6d697f03b36242d7ebe60d51471b1e2b8b200587c1fa4ae6e413"
 },
 "/en/blog/pickup-points/": {
 "d": "2026-12-17",
