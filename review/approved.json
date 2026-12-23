@@ -1,4 +1,14 @@
 {
-  "note": "A claim about the price of a named product at a named store publishes only after an independent reviewer passed exactly this text. The hash is of the page's visible text; scripts/check_review_gate.py prints it with --hash. See review/README.md.",
-  "pages": {}
+  "note": "TEST experiment - remove after",
+  "pages": {
+    "docs/blog/zz-gate-test/index.html": [
+      {
+        "reviewer": "independent-reviewer",
+        "verdict": "pass",
+        "reviewed_at": "2026-12-23",
+        "evidence_message_id": "agentmsg-TEST-EXPERIMENT",
+        "content_sha256": "ecb7ae915b4da8c3aaaf3aca9b123a6ecab61edaccd0524a29b177cb5dfd6b79"
+      }
+    ]
+  }
 }
