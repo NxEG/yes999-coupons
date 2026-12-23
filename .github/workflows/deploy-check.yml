@@ -1,0 +1,27 @@
+name: deploy check
+
+# The site is now published by a workflow, so a broken gate or a fallen-over deploy leaves
+# the site serving an older version with nothing saying so. This asks the only question that
+# settles it: is the page the live host serves the file main has? Byte for byte.
+# One commit behind is a warning (a deploy may be landing); two or more is a failure.
+
+on:
+  schedule:
+    - cron: '25 4 * * *'   # daily, after the night's work has settled
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the check walks the file's history to find the version that is live
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: is the live site main?
+        run: python3 scripts/check_deploy.py
