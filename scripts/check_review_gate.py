@@ -48,6 +48,19 @@ MONEY = re.compile(
     r"(?:\$|USD|SAR|EGP|﷼)\s?[\d٠-٩][\d,.٠-٩]*"
     r"|[\d٠-٩][\d,.٠-٩]*\s?(?:\$|USD|SAR|EGP|﷼|دولار|ريال|جنيه)", re.I)
 PRICE_WORD = re.compile(r"سعر|بكام|price", re.I)
+# A fee is not a product price. On 23 Dec 2026 this gate stopped six pages that were all
+# shipping, delivery, cash-on-delivery and checkout-total pages: the store's fee is not the
+# price of a named product, and a gate that blocks the daily fee work is a gate that gets
+# removed instead of respected. The fee rule is the ordinary one: source and reading date
+# in the same paragraph.
+FEE_WORD = re.compile(r"شحن|توصيل|رسوم|دفع عند الاستلام|جمرك|"
+                      r"shipping|delivery|fee|fees|\bcod\b|cash on delivery|"
+                      r"threshold|duty|customs|checkout", re.I)
+# "سعر الشحن" and "price of delivery" are fees that carry a price word. They are removed as
+# a unit, before the fee words are removed, or the price word would survive on its own and
+# turn a shipping fee into a product price.
+FEE_PRICE = re.compile(r"(?:سعر|بكام|price(?:\s+of)?)\s*(?:ال)?"
+                       r"(?:شحن|توصيل|رسوم|shipping|delivery|fee|fees)", re.I)
 STORE = re.compile(r"نون|أمازون|امازون|نمشي|جرير|اكسترا|إكسترا|"
                    r"noon|amazon|namshi|jarir|extra", re.I)
 
@@ -82,10 +95,23 @@ def article_text(html):
 
 
 def qualifies(text):
-    """A claim about the price of a named product at a named store. Returns (bool, why)."""
-    money = MONEY.findall(text)
-    if money and PRICE_WORD.search(text) and STORE.search(text):
-        return True, "%d price(s) with a product-price claim" % len(money)
+    """A claim about the price of a named product at a named store. Returns (bool, why).
+
+    Judged sentence by sentence, so a page that states a product price and, elsewhere, a
+    shipping fee still counts on the product price, and a page that only states fees does
+    not count at all.
+    """
+    hits = 0
+    for sentence in re.split(r"[.!?؟\n]+", text):
+        if not sentence.strip():
+            continue
+        # take the fees out, then ask whether what is left states a product price
+        rest = FEE_PRICE.sub(" ", sentence)
+        rest = FEE_WORD.sub(" ", rest)
+        if PRICE_WORD.search(rest) and STORE.search(rest) and MONEY.search(rest):
+            hits += 1
+    if hits:
+        return True, "%d product-price sentence(s)" % hits
     return False, ""
 
 

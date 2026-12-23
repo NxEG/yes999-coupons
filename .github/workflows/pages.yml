@@ -1,0 +1,53 @@
+name: deploy pages
+
+# The review gate has to stand between a commit and the live site, not beside it.
+# This workflow is the only way this site reaches GitHub Pages: the gate runs first, and if
+# it fails there is no deploy job at all. On 23 Dec 2026 the gate was a check inside a push
+# workflow, so it reported six pages after they were already live; a gate after the deploy
+# is a complaint, not a gate.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the gate compares against github.event.before, which must exist locally
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: review gate self-test (6 cases)
+        run: python3 tests/review_gate_cases.py
+      - name: no product-price claim publishes without an independent review
+        run: python3 scripts/check_review_gate.py
+        env:
+          BASE_REF: ${{ github.event.before }}
+
+  deploy:
+    needs: gate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
