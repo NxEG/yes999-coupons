@@ -442,5 +442,17 @@
   "blurb": "ثماني قطع ومقاساتها",
   "card_alt": "أسعار ملابس الأطفال في نمشي: تيشيرت وبطاقة سعر",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "order-cancelled-by-store": {
+  "alt": "YES999 المتجر ألغى طلبك: شحنة عائدة وفاتورة وعلامة سؤال",
+  "blurb": "الأسباب وأين يعود المبلغ",
+  "card_alt": "المتجر ألغى طلبك: شحنة وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "payment-declined-at-checkout": {
+  "alt": "YES999 البطاقة اترفضت عند الدفع: بطاقة وسلة وعلامة سؤال",
+  "blurb": "الأسباب وترتيب الخطوات",
+  "card_alt": "البطاقة اترفضت عند الدفع: بطاقة وسلة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
