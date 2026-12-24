@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: resolve the base: the commit the site is actually serving
+      - name: resolve the base commit the site is actually serving
         id: base
         run: python3 scripts/deploy_base.py
         env:
