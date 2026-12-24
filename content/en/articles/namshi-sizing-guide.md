@@ -1,7 +1,7 @@
 title: Namshi sizing guide: measure once, order right | YES999
 desc: How to pick your size at Namshi without a fitting room: body measurements, the brand size chart, cut and fabric, and the checks before you confirm.
 date: 2026-12-23
-mod: 2026-12-23
+mod: 2026-12-24
 cluster: guides
 store: namshi
 crumb: The sizing guide
@@ -34,7 +34,7 @@ Every brand has its own chart, and the same number can mean different things in 
 
 ## The cut changes the choice
 
-A loose piece, by design, is taken in your size or smaller; a slim one may need a size up if you sit between two sizes. Read the description carefully before deciding. A loose cut and a slim cut in the same size give two different results.
+A loose piece, by design, is taken in your size or smaller; a slim one may need a size up if you sit between two sizes. Read the description before deciding. A loose cut and a slim cut in the same size give two different results.
 
 ## Fabric changes how it feels
 
