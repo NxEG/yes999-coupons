@@ -6,6 +6,7 @@ fetched in that window saw a sitemap for the wrong site. One fetch right after t
 deploy catches it; a second after 60 seconds tells a slow edge apart from a real
 mix-up. Three attempts, then it fails the job.
 """
+import os
 import sys
 import time
 import urllib.request
@@ -21,6 +22,7 @@ def locs(text):
 
 def main():
     url, local = sys.argv[1], sys.argv[2]
+    pause = int(os.environ.get("CHECK_SITEMAP_SLEEP", "60"))
     want = locs(open(local, encoding="utf-8").read())
     last = ""
     for attempt in range(1, 4):
@@ -37,7 +39,7 @@ def main():
             last = "attempt %d: %s" % (attempt, e)
             print(last)
         if attempt < 3:
-            time.sleep(60)
+            time.sleep(pause)
     print("FAIL: the live sitemap is not the one this build produced. " + last)
     return 1
 
