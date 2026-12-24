@@ -13,6 +13,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+SITE = "https://nxeg.github.io/yes999-coupons/"
 
 
 def locs(text):
@@ -24,11 +25,24 @@ def main():
     url, local = sys.argv[1], sys.argv[2]
     pause = int(os.environ.get("CHECK_SITEMAP_SLEEP", "60"))
     want = locs(open(local, encoding="utf-8").read())
+    bad_local = sorted(u for u in want if not u.startswith(SITE))
+    if bad_local:
+        print("FAIL: the built sitemap carries %d URL(s) outside %s, for example %s"
+              % (len(bad_local), SITE, bad_local[0]))
+        return 1
     last = ""
     for attempt in range(1, 4):
         try:
             req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
             got = locs(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+            # A count is not enough: on 24 Dec 2026 our path briefly served a sibling
+            # project's sitemap. A file full of another site's URLs must fail here even
+            # if its size happened to match, so every URL is checked for our prefix.
+            foreign = sorted(u for u in got if not u.startswith(SITE))
+            if foreign:
+                print("FAIL: the live sitemap carries %d URL(s) outside %s, for example %s"
+                      % (len(foreign), SITE, foreign[0]))
+                return 1
             if got == want:
                 print("live sitemap matches the build: %d urls (attempt %d)" % (len(want), attempt))
                 return 0
