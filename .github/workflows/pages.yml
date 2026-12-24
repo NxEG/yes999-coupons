@@ -102,3 +102,33 @@ jobs:
                 title, body, labels: ['deploy-blocked']
               });
             }
+
+  # The alert opens an issue and nothing closed it: on 24 Dec 2026 the gate blocked a price
+  # page at 07:22Z, the writer recorded the approvals, the site deployed at 07:34Z, and the
+  # issue stayed open looking like a live outage. A successful deploy closes it.
+  resolve:
+    needs: [gate, deploy]
+    if: needs.gate.result == 'success' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: close the deploy-blocked issue this deploy resolved
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const open = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'deploy-blocked'
+            });
+            for (const issue of open.data) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `Deployed again: ${context.sha.slice(0, 7)} reached the site. Closing.`
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: issue.number, state: 'closed'
+              });
+            }
