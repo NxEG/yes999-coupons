@@ -13,7 +13,7 @@ When an order is late or arrives short, the first problem is reaching a person. 
 
 ## Phone: one number per country
 
-The English page publishes a table of toll-free numbers with the support centre hours:
+Both pages publish a table of toll-free numbers with the support centre hours:
 
 | Country | Support hours | Number |
 |---|---|---|

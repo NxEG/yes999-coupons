@@ -14,6 +14,7 @@ Four questions, plus a warning:
   5. Did a URL listed in the sitemap before this run disappear (warning: deleting is sometimes right)?
 """
 import datetime
+import json
 import os
 import re
 import subprocess
@@ -59,6 +60,24 @@ def _reference_blob(rel, base=None):
         if r.returncode == 0:
             return r.stdout
     return None
+
+
+def _logged_fix(loc, prev, now):
+    """Is this backwards move recorded in date_fixes.log?"""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "date_fixes.log")
+    if not os.path.exists(path):
+        return False
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except Exception:
+            continue
+        if rec.get("url") == loc and rec.get("from") == prev and rec.get("to") == now:
+            return True
+    return False
 
 
 def _today_riyadh():
@@ -155,6 +174,8 @@ def main():
           + (" (github.event.before)" if base else " (no push base: this run has not committed yet)"))
     bad = []
     warns = []
+    back = 0
+    logged_back = 0
     seen = {}
     for name in SITEMAPS:
         p = os.path.join(ROOT, SITE_ROOT, name) if SITE_ROOT != "." else os.path.join(ROOT, name)
@@ -221,9 +242,20 @@ def main():
             # page's real date). Blocking corrections teaches everyone to loosen the
             # guard, so this is loud but green: the daily report surfaces every one.
             if dm_now < dm_prev:
-                msg = f"dateModified moved backwards {dm_prev} -> {dm_now} on {loc}"
-                warns.append(msg)
-                print(f"WARN: {msg}")
+                # A backwards move is a correction, and a correction has to be on the
+                # record. date_fixes.log carries one JSON line per correction: url, from,
+                # to, reason, commit. A backwards move with no line is a failure, so the
+                # door this opened is watched rather than propped open.
+                if _logged_fix(loc, dm_prev, dm_now):
+                    msg = f"dateModified moved backwards {dm_prev} -> {dm_now} on {loc} (logged)"
+                    warns.append(msg)
+                    print(f"WARN: {msg}")
+                    logged_back += 1
+                else:
+                    bad.append(f"{name}: {loc} dateModified moved backwards {dm_prev} -> {dm_now} "
+                               f"with no line in date_fixes.log")
+                    print(f"FAIL: {loc} backwards {dm_prev} -> {dm_now}, not in date_fixes.log")
+                back += 1
             body_moved = _without_date_modified(now_html) != _without_date_modified(prev_html)
             # dateModified has day precision, so a page that changes twice in one day
             # cannot move it a second time: it is already today. Fail only when the body
@@ -246,6 +278,7 @@ def main():
             # spends lastmod on nothing.
             if not body_moved and dm_now > dm_prev:
                 bad.append(f"{name}: {loc} dateModified moved {dm_prev} -> {dm_now} but the body did not change")
+        print("%s: backwards date moves %d (%d logged, %d unlogged)" % (name, back, logged_back, back - logged_back))
         if entries:
             print("%s: %d/%d page(s) under the question (%.0f%% coverage)"
                   % (name, under, entries, 100.0 * under / entries))
