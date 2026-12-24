@@ -30,12 +30,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: resolve the base: the commit the site is actually serving
+        id: base
+        run: python3 scripts/deploy_base.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_BEFORE: ${{ github.event.before }}
       - name: review gate self-test (6 cases)
         run: python3 tests/review_gate_cases.py
       - name: no product-price claim publishes without an independent review
         run: python3 scripts/check_review_gate.py
         env:
-          BASE_REF: ${{ github.event.before }}
+          BASE_REF: ${{ steps.base.outputs.base }}
 
   deploy:
     needs: gate
@@ -59,6 +65,11 @@ jobs:
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      # The deploy can succeed while the edge still serves something else for a
+      # minute. One fetch now, one after 60 seconds, three tries, then fail loud.
+      - name: the live sitemap is the one we built
+        run: python3 scripts/check_live_sitemap.py "${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}sitemap.xml" docs/sitemap.xml
 
   # A blocked deploy is silent by default: the site keeps serving the last good version and
   # nothing says so. This job turns that into an issue the same day, and the daily check in
