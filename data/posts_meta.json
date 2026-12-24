@@ -454,5 +454,17 @@
   "blurb": "الأسباب وترتيب الخطوات",
   "card_alt": "البطاقة اترفضت عند الدفع: بطاقة وسلة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-customer-service": {
+  "alt": "YES999 خدمة عملاء نمشي: سماعة هاتف وبريد وطلب",
+  "blurb": "الأرقام والبريد وخطوات المكالمة",
+  "card_alt": "خدمة عملاء نمشي: سماعة وبريد",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-customer-service": {
+  "alt": "YES999 خدمة عملاء نون: شاشة حساب وزر مساعدة وبريد",
+  "blurb": "كيف تصل وماذا تجهّز",
+  "card_alt": "خدمة عملاء نون: حساب وزر مساعدة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
