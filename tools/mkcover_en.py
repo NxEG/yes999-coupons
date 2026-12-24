@@ -64,6 +64,8 @@ TITLES={
  'namshi-customer-service':'Call, email, <em>callback</em>',
  'noon-customer-service':'Two steps to <em>support</em>',
  'how-to-use-yes999-noon':'Basket, code, <em>total</em>',
+ 'noon-new-customer-code':'New account, <em>new code</em>?',
+ 'keep-at-my-door':'Left at the <em>door</em>',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -123,6 +125,8 @@ ICONS={
  'namshi-customer-service':('phone','browser','qmark'),
  'noon-customer-service':('phone','browser','qmark'),
  'how-to-use-yes999-noon':('cart','tag','check'),
+ 'noon-new-customer-code':('tag','qmark','cart'),
+ 'keep-at-my-door':('pin','receipt','qmark'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
