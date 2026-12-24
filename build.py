@@ -12,6 +12,9 @@ HUBS={
 }
 def url(p):return B+p
 DATE_FILE='data/page_dates.json'
+PINS_FILE='data/related_pins.json'
+import json as _json
+PINS=_json.load(open(PINS_FILE,encoding='utf-8')) if __import__('os').path.exists(PINS_FILE) else {'ar':{},'en':{}}
 try: DATES=json.load(open(DATE_FILE,encoding='utf-8'))
 except Exception: DATES={}
 import datetime,hashlib
@@ -45,8 +48,13 @@ def postcard(slug,eager=False):
     t=E(TITLES[slug])
     return f'<article class="pc"><a class="pc-i" href="{B}/blog/{slug}/">{img}</a><div class="pc-b"><h3><a href="{B}/blog/{slug}/">{t}</a></h3><p>{E(m.get("blurb",""))}</p></div></article>'
 
-def rels(items, cur, n=5):
+def rels(items, cur, n=5, lang='ar'):
     """Related guides chosen so every article is linked from other articles, not just the index."""
+    by0={x['slug']:x for x in items}
+    pin=PINS.get(lang,{}).get(cur['slug'])
+    if pin:
+        picked=[by0[x] for x in pin if x in by0]
+        if len(picked)>=3: return picked[:n]
     slugs=[x['slug'] for x in items]
     i=slugs.index(cur['slug'])
     same=[x['slug'] for x in items if x.get('cluster')==cur.get('cluster') and x['slug']!=cur['slug']]
@@ -264,7 +272,7 @@ for a in arts:
         if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
         if a.get('schema'):sch[1]['@type']=a['schema']
         if a.get('h1'):sch[1]['headline']=a['h1']
-        _rel=rels(arts,a)
+        _rel=rels(arts,a,lang='ar')
         _rl=('<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in _rel])) if _rel else ''
         h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}{_rl}</article>'''
         page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
@@ -273,7 +281,7 @@ for a in arts:
     if fl:
         fh,fs=faqs(fl);sch.append(fs)
     tc='<details class="toc"><summary>محتوى المقال</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
-    rel=rels(arts,a)
+    rel=rels(arts,a,lang='ar')
     rl='<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in rel]) if rel else ''
     mdte=a.get('mod',a['date']);pm=PM.get(a['slug'],{})
     if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
@@ -353,7 +361,7 @@ for a in EN_ARTS:
     if fl:
         fs2=faqs(fl,lang='en')[1];sch.append(fs2)
     bc,bs=crumbs([('/','Home'),('/blog/','Guides'),(None,a.get('crumb',a['title']))],lang='en')
-    rel=rels(EN_ARTS,a)
+    rel=rels(EN_ARTS,a,lang='en')
     rl=''
     if rel:
         rl=f'<h2>{UI["en"]["rel"]}</h2><ul>'+''.join(f'<li><a href="{B}{EN_PREFIX}/blog/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel)+'</ul>'
