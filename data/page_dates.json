@@ -17,7 +17,7 @@
 },
 "/blog/": {
 "d": "2026-12-24",
-"h": "c2390c03eee13ec6f202da12db2dd75685c3a364246c112d0eed93bbb474a08a"
+"h": "329e32ddbfdbf990381a393d78dc3181c0783c4943593becbffe41f129a457e6"
 },
 "/blog/app-or-website/": {
 "d": "2026-12-16",
@@ -101,7 +101,7 @@
 },
 "/blog/namshi-customer-service/": {
 "d": "2026-12-24",
-"h": "6c5d7c5023ac7b756bccd0b9a78415464d383a79824e03e2fbf076df439be655"
+"h": "5e3ad4fd0b31b5ab30f4feb2fec4cb22beb5b176ddab8da600be66c13d1a7b39"
 },
 "/blog/namshi-first-order-coupon-terms/": {
 "d": "2026-12-05",
@@ -148,7 +148,7 @@
 "h": "40e6331ef29d8227b042fbf8c50265c6bf196ab93663afd529c3beb0f1181b1f"
 },
 "/blog/namshi-sale-season-guide/": {
-"d": "2026-12-01",
+"d": "2026-12-24",
 "h": "ab44a878614843009c2ee65550a8755be83b46635ffd344ea5a275d8b9dcd406"
 },
 "/blog/namshi-shoe-prices/": {
@@ -156,7 +156,7 @@
 "h": "d06ca750e6a99a3fb6651c52a65fcc152fd7f2b7046e46b4850273ca78de2293"
 },
 "/blog/namshi-shoes-buying-guide/": {
-"d": "2026-12-01",
+"d": "2026-12-24",
 "h": "5b2a9c18104a780b6ababff6448a074e64de212b6141cb4bfc6ca34f307ef1ca"
 },
 "/blog/namshi-sizing-guide/": {
@@ -189,7 +189,7 @@
 },
 "/blog/noon-customer-service/": {
 "d": "2026-12-24",
-"h": "0b19096c136d7db7d6592fdbc0641ca62bb553f6e1df42a634f9ddf6465f781a"
+"h": "c2a63e347a5a89e0c6c4434bcdbaa3c7e09c0d5e334119a37f1215d110c2f101"
 },
 "/blog/noon-electronics-buying-guide/": {
 "d": "2026-12-01",
@@ -228,7 +228,7 @@
 "h": "29ab65194363642c9be7cb26643a2ddc07667434a129c739a233bfe28d16dc4a"
 },
 "/blog/noon-new-customer-code/": {
-"d": "2026-12-01",
+"d": "2026-12-24",
 "h": "948c8673da0570577f779a33e5083a924055ba69a819669c0ec3bf1dcd23332b"
 },
 "/blog/noon-order-tracking-statuses/": {
@@ -236,7 +236,7 @@
 "h": "39fa2e78225635231fcc51d0425a92d1df5737ca784915c1ad3345b1fbe6f676"
 },
 "/blog/noon-orders-delivery-returns-tips/": {
-"d": "2026-12-01",
+"d": "2026-12-24",
 "h": "40dd2bb444d8d4c61db8e408e61954ecf6255dee90371a3f47b88c88edc73884"
 },
 "/blog/noon-phone-prices/": {
@@ -272,16 +272,16 @@
 "h": "2aab6d9e90b008154b7f9078090e12a7a3c084a3c1b41b398199294c230d47d8"
 },
 "/blog/order-cancelled-by-store/": {
-"d": "2026-12-23",
-"h": "5b0266317aa382afb0a4d1d5c3bcc47c596762649fa1ca400665f4c0a91dd318"
+"d": "2026-12-24",
+"h": "631f1f0f78ec0586b25de04f43c96fcd635862018afd855c23bfb478a6fa82de"
 },
 "/blog/order-invoice/": {
 "d": "2026-12-19",
 "h": "43e485db22d2e244387c2fd5c3eda026ea0a362607949e86d704e1a60751240d"
 },
 "/blog/payment-declined-at-checkout/": {
-"d": "2026-12-23",
-"h": "d2b97ba7223b1f87ef28867b4be0bde421ae27d51bae8204ca857e6b6ee2eedd"
+"d": "2026-12-24",
+"h": "15bdcdebe0202d04dea4c9f6aec2a94d12d7771184b591222a94d825d66fdd33"
 },
 "/blog/pickup-points/": {
 "d": "2026-12-16",
@@ -292,19 +292,19 @@
 "h": "44f1b1f42aedf1a642465dc1827770bf2526a9fe95b2c79220df4a01547a1aaa"
 },
 "/blog/smart-shopping-checklist/": {
-"d": "2026-12-01",
+"d": "2026-12-24",
 "h": "e1b18ed3cf1ac9f277d910a2d36704d72c4f073f307b0aad88c2c91f101cb85c"
 },
 "/blog/stack-store-discount-and-code/": {
-"d": "2026-12-01",
+"d": "2026-12-24",
 "h": "d3700e9286dce6fccb01022e73401385bd6fff689e91b7935c12ce7a22fdfa6e"
 },
 "/blog/typing-vs-pasting-discount-code/": {
-"d": "2026-12-01",
+"d": "2026-12-24",
 "h": "1caa384bd65a2085014fd5ef3c790ed9ec51c558258e4abe5195641c367d39ad"
 },
 "/blog/unit-price-comparison/": {
-"d": "2026-12-11",
+"d": "2026-12-24",
 "h": "61d7d6437568ec9a400180768f181dda617e40ae0db89fdd1743c3fbbab068fb"
 },
 "/blog/update-delivery-address/": {
