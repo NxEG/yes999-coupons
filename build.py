@@ -17,12 +17,26 @@ import json as _json
 PINS=_json.load(open(PINS_FILE,encoding='utf-8')) if __import__('os').path.exists(PINS_FILE) else {'ar':{},'en':{}}
 try: DATES=json.load(open(DATE_FILE,encoding='utf-8'))
 except Exception: DATES={}
-import datetime,hashlib
+import datetime,hashlib,re,os
 TODAY=datetime.date.today().isoformat()
+CARD=re.compile(r'(<h2>(?:مقالات ذات صلة|Related guides)</h2>)?<div class="pcg">.*?</div></article>|(<h2>(?:مقالات ذات صلة|Related guides)</h2>)?<div class="pcg">.*?</div>\s*$',re.S)
+def article_body(body):
+    """The article itself, without the related-article cards.
+
+    A card shows another article's title, so editing that title rewrote the card on
+    every page that linked it and moved eight dates on 24 Dec 2026 for no reader-visible
+    reason. lastmod is what a crawler uses to decide when to come back; spending it on a
+    card is spending it on nothing. So the hash covers the article, not its neighbours.
+    """
+    return CARD.sub('',body)
 def stamp(path,title,desc,body,default=None):
     """Remember the date a page's own content last changed, so sitemap lastmod
     only moves when the page really changes (the global footer date is excluded)."""
-    h=hashlib.sha256((title+'\n'+desc+'\n'+body).encode('utf-8')).hexdigest()
+    h=hashlib.sha256((title+'\n'+desc+'\n'+article_body(body)).encode('utf-8')).hexdigest()
+    if os.environ.get('MIGRATE_HASHES')=='1':
+        rec=DATES.setdefault(path,{'h':h,'d':default or TODAY})
+        rec['h']=h
+        return rec['d']
     rec=DATES.get(path)
     if not rec:
         DATES[path]={'h':h,'d':default or TODAY}

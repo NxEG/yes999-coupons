@@ -77,8 +77,19 @@ def _without_date_modified(html):
     declare, which is the part that would otherwise be invisible in both places.
     """
     html = re.sub(r'<script[^>]*application/ld\+json[^>]*>.*?</script>', " ", html, flags=re.S)
-    return re.sub(r'"dateModified"\s*:\s*"[0-9]{4}-[0-9]{2}-[0-9]{2}"',
+    # The related-article cards show other articles' titles, so editing a title rewrote
+    # them everywhere and moved dates that had no reader-visible reason to move. The
+    # article is what this compares, not its neighbours.
+    html = re.sub(r'<h2>(?:مقالات ذات صلة|Related guides)</h2>\s*<div class="pcg">.*?</div>\s*(?:</article>)?',
+                  " ", html, flags=re.S)
+    # The language switch and its hreflang tags appear the day an article is mirrored.
+    # They are navigation, not content: mirroring an article must not move the date of
+    # the original.
+    html = re.sub(r'<link rel="alternate"[^>]*>', " ", html)
+    html = re.sub(r'<a class="ibtn lang"[^>]*>[^<]*</a>', " ", html)
+    html = re.sub(r'"dateModified"\s*:\s*"[0-9]{4}-[0-9]{2}-[0-9]{2}"',
                   '"dateModified":"<ignored>"', html)
+    return re.sub(r">\s+<", "><", re.sub(r"\s+", " ", html))
 
 
 def _date_modified(html):
@@ -228,7 +239,12 @@ def main():
                        f"the date cannot move, so this change shows here and nowhere else")
                 warns.append(msg)
                 print(f"WARN: {msg}")
-            if not body_moved and dm_now != dm_prev:
+            # A backwards move with no body change is a correction, not inflation: on
+            # 24 Dec 2026 eight pages had their dates walked back to the day their text
+            # really last changed, after a related-card edit had pushed them forward.
+            # A forward move with no body change stays a failure: that is the one that
+            # spends lastmod on nothing.
+            if not body_moved and dm_now > dm_prev:
                 bad.append(f"{name}: {loc} dateModified moved {dm_prev} -> {dm_now} but the body did not change")
         if entries:
             print("%s: %d/%d page(s) under the question (%.0f%% coverage)"
