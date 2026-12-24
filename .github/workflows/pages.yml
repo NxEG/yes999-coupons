@@ -87,6 +87,10 @@ jobs:
       # minute. One fetch now, one after 60 seconds, three tries, then fail loud.
       - name: the live sitemap is the one we built
         run: python3 scripts/check_live_sitemap.py "${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}sitemap.xml" docs/sitemap.xml
+      # The hubs sitemap is a second entry point for crawlers, so it is held to the same
+      # standard as the first: right URLs, and all of them ours.
+      - name: the live hubs sitemap is the one we built
+        run: python3 scripts/check_live_sitemap.py "${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}sitemap-hubs.xml" docs/sitemap-hubs.xml
 
   # A blocked deploy is silent by default: the site keeps serving the last good version and
   # nothing says so. This job turns that into an issue the same day, and the daily check in
