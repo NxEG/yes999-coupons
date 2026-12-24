@@ -49,6 +49,17 @@ jobs:
         env:
           BASE_REF: ${{ steps.base.outputs.base }}
 
+      # Every guard that can fail on a commit now runs here, inside the gate the deploy
+      # needs. On 24 Dec 2026 the structured-data workflow failed on 89a87b8 while
+      # "deploy pages" succeeded on the same commit: a guard in another workflow is a
+      # complaint, not a gate.
+      - name: structured data self-test (9 cases, 8 must fail)
+        run: python3 tests/guard_cases.py
+      - name: every page's structured data
+        run: python3 scripts/check_structured_data.py --root docs
+      - name: internal links
+        run: python3 qa_links.py
+
   deploy:
     needs: gate
     runs-on: ubuntu-latest
