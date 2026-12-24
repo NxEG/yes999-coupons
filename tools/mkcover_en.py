@@ -66,6 +66,8 @@ TITLES={
  'how-to-use-yes999-noon':'Basket, code, <em>total</em>',
  'noon-new-customer-code':'New account, <em>new code</em>?',
  'keep-at-my-door':'Left at the <em>door</em>',
+ 'app-or-website':'App or <em>browser</em>?',
+ 'yes999-on-mobile-app-vs-browser':'Where the <em>field</em> hides',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -127,6 +129,8 @@ ICONS={
  'how-to-use-yes999-noon':('cart','tag','check'),
  'noon-new-customer-code':('tag','qmark','cart'),
  'keep-at-my-door':('pin','receipt','qmark'),
+ 'app-or-website':('laptop','phone','qmark'),
+ 'yes999-on-mobile-app-vs-browser':('phone','laptop','tag'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
