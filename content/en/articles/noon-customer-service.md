@@ -19,7 +19,7 @@ The order matters. The help route works best for a signed-in user, because the t
 
 ## Route two: email
 
-Both pages publish care@noon.com. The Egypt portal page publishes the same address with a second one in brackets: egypt@noon.com. If your order is from Egypt, the second is the closer route, since it appears on the Egypt portal specifically.
+Both pages publish care@noon.com. The Egypt portal page publishes egypt@noon.com instead of care@noon.com. If your order is from Egypt, that is the address published there.
 
 ## No phone number on the contact page
 
@@ -49,5 +49,5 @@ A message that says "my order is late" needs at least one reply to establish whi
 
 ::faq How do I contact Noon?|From your account: "Account" then "Need Help?" while signed in, or by email at care@noon.com.
 ::faq Is there a support phone number?|The published contact page gives no phone number, general or per country; it offers the help button and the email.
-::faq What is Noon's email in Egypt?|The Egypt portal publishes care@noon.com and, in brackets, egypt@noon.com.
+::faq What is Noon's email in Egypt?|The Egypt portal page publishes egypt@noon.com instead of care@noon.com.
 ::faq My order confirmation never arrived, what now?|The confirmation page says re-sending it is not available, so check the order's state in the Orders tab of your account.

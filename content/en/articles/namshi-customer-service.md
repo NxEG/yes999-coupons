@@ -26,11 +26,11 @@ The English page publishes a table of toll-free numbers with the support centre 
 
 The page marks the last four numbers with an asterisk and says standard call charges apply. So the call is free inside the UAE and Saudi Arabia, and an international call everywhere else.
 
-## The two versions disagree
+## The one difference between the two versions
 
-The Arabic page does not publish that table. It says phone support runs from 8 AM to 12 AM **UAE time**, gives the UAE toll-free number 800626744, a number for calling from other countries +971800626744, and the Saudi toll-free number 8002466744. It adds that email is available around the clock.
+The table of numbers and hours is identical in the Arabic and English versions: the UAE 8 AM to 12 AM, Saudi Arabia 7 AM to 11 PM, Oman 8 AM to 12 AM, and Bahrain, Kuwait and Qatar 7 AM to 11 PM, with the same numbers, the same asterisk and the same note that standard call charges apply. Each country's hours are in that country's own time.
 
-That is a real difference: the Arabic page puts support in one window in UAE time, the English page gives a different window per country. We do not know which version is newer. The practical rule: call inside the narrower window, 8 AM to 11 PM UAE time, and you are inside both.
+The only difference is that the Arabic version adds that email is available around the clock, and the English version does not say so.
 
 ## Email
 
