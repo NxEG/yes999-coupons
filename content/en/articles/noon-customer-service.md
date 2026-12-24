@@ -15,7 +15,7 @@ Reaching Noon support is shorter than many people expect, but it comes with one 
 
 The English page says: go to "Account" and click "Need Help?", with a note in brackets to make sure you are signed in. The Arabic page says the same: "حسابي" then "تحتاج مساعدة", with the same emphasis on signing in.
 
-The order matters. The help route works best for a signed-in user, because the team needs the order number tied to your account. Sign in first, then look for the button.
+The order matters. The help route works best for a signed-in user, because the team needs the order number tied to your account. Sign in first, then find the button.
 
 ## Route two: email
 

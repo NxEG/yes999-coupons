@@ -34,7 +34,7 @@ Every brand has its own chart, and the same number can mean different things in 
 
 ## The cut changes the choice
 
-A loose piece, by design, is taken in your size or smaller; a slim one may need a size up if you sit between two sizes. Read the description before deciding. A loose cut and a slim cut in the same size give two different results.
+A loose piece, by design, is taken in your size or smaller; a slim one may need a size up if you sit between two sizes. Read the description carefully before deciding. A loose cut and a slim cut in the same size give two different results.
 
 ## Fabric changes how it feels
 
