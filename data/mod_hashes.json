@@ -1,0 +1,610 @@
+{
+"content/articles/app-or-website.md": {
+"h": "82f5182709a247adc8d88320fee834f8343dc851d9572812e7960eef0c6f1a3c",
+"m": "2026-12-16"
+},
+"content/articles/avoid-impulse-buying-online.md": {
+"h": "d5f2646bde9be6525627bd16f5014b6805b57ea9e8736b487bf3c9e65629eccf",
+"m": "2026-12-24"
+},
+"content/articles/buying-a-gift-without-size.md": {
+"h": "96b6eaf04e580b5310bb01d2d509324464ac41645120ca62e461ed7ab8480931",
+"m": "2026-12-12"
+},
+"content/articles/cancel-order-noon.md": {
+"h": "87402b20de6602ac93c14b092ab659ed7a6c9808c9a8b1a4e39eb0bb10ea6e42",
+"m": "2026-12-15"
+},
+"content/articles/check-order-total-before-paying.md": {
+"h": "8f4609cd457ad4dc9b69440c7ec9de815aea11d479ba7979fc27dfce9d1425cf",
+"m": "2026-12-24"
+},
+"content/articles/compare-products-before-buying.md": {
+"h": "e7d3f7173b75ebd4d05228852ef6a92417afe8ab0262c709003e15229d27eef1",
+"m": "2026-12-24"
+},
+"content/articles/delivery-estimate-before-ordering.md": {
+"h": "4e22ef2a1308d0b5febebfdf4243cd2d2b7b5892078fabcbd83abeee6d940da6",
+"m": "2026-12-25"
+},
+"content/articles/exchange-or-refund.md": {
+"h": "a4375332bc73df78dbd77a64d72af911fcdaa4ce5ba907be7bcfa6620a472eaf",
+"m": "2026-12-15"
+},
+"content/articles/free-delivery-threshold.md": {
+"h": "619f7c62748008c8c18ab3bd9191566c7aa8a0d8b223a549e73007b159a18aab",
+"m": "2026-12-12"
+},
+"content/articles/how-to-spot-a-real-discount.md": {
+"h": "07c4761cba8cc7b23905ec6a274679d1e4c3a7c546adbf1dc2afd90a174906a0",
+"m": "2026-12-01"
+},
+"content/articles/how-to-use-yes999-namshi.md": {
+"h": "6e7e1c6638131e2be8f318ad0e031a52cd9571d7a9d0caa028c08cb80dcbf66a",
+"m": "2026-12-01"
+},
+"content/articles/how-to-use-yes999-noon.md": {
+"h": "5a97bb57b7fb2c431edcb151087ae94114692bbc0751a6db28824eff25acdae0",
+"m": "2026-12-01"
+},
+"content/articles/keep-at-my-door.md": {
+"h": "68ba2ae282db41f08a5a9835380815618b8d788b352e1a4545a5e5d0ef85568a",
+"m": "2026-12-18"
+},
+"content/articles/missing-item.md": {
+"h": "6593b05af8f2d1169ae70f8315329f8616678da84eb837b684640a826e079b2f",
+"m": "2026-12-18"
+},
+"content/articles/multiple-shipments.md": {
+"h": "3c4acf183acaf9bb43399352acde106da7149ba46950c3fbe4a3bc63dcf54089",
+"m": "2026-12-19"
+},
+"content/articles/namshi-bags-accessories-guide.md": {
+"h": "f1d5e2236bff1722ce28f9eeac1032f8d5f6973fc30ff62cb0c65bda0dd64a9e",
+"m": "2026-12-01"
+},
+"content/articles/namshi-beauty-perfume-guide.md": {
+"h": "5fb0d99750c7b241d8adcb821a9ff56a93826ad17c55edb85a13c0da0c52f908",
+"m": "2026-12-01"
+},
+"content/articles/namshi-cancel-order.md": {
+"h": "482bc3973b4bd0cdc219d0cd20d6e805c74543271e9f64e68bf427ef8fb7b73c",
+"m": "2026-12-17"
+},
+"content/articles/namshi-cash-on-delivery-fees.md": {
+"h": "8a6f90392281b79d263c0abd8dec3b0053ec0a805fa5f094ac67291f3c22658b",
+"m": "2026-12-05"
+},
+"content/articles/namshi-cashback-how-it-works.md": {
+"h": "3e297f41aa4846cf9b174350e031a3b3fceacd77deccbdf9ad1da00b302ec3dc",
+"m": "2026-12-05"
+},
+"content/articles/namshi-credit-after-return.md": {
+"h": "66166a46c91573cf6404b88a8f949809ecdedc9d51e2fa8b837fd57f6cd258d4",
+"m": "2026-12-07"
+},
+"content/articles/namshi-customer-service.md": {
+"h": "7e05b45cc97463748221acd1da72d41fad13b21620d7b49513170fef0ebf2b9e",
+"m": "2026-12-24"
+},
+"content/articles/namshi-first-order-coupon-terms.md": {
+"h": "2ed46cd2568ba53a08481bb9eda8829c5d57c67faacb1fc6a0e0d6586c6ba1f6",
+"m": "2026-12-05"
+},
+"content/articles/namshi-gift-card-how-to-use.md": {
+"h": "148c0f4d45a2a7ea239fa0e0f280109dffe5ee57dfa10907c1b5fd42621e037c",
+"m": "2026-12-10"
+},
+"content/articles/namshi-global-shipping-fees.md": {
+"h": "5202031b6754f4919419e1201a862a8f26ec3cb43a88fd58f96e107b8f06878b",
+"m": "2026-12-09"
+},
+"content/articles/namshi-kids-clothing-guide.md": {
+"h": "ebe1bcd88ae16bf96a55ee2defc1617bd2bb344eaaac24957a1b488fdde48e39",
+"m": "2026-12-01"
+},
+"content/articles/namshi-kids-clothing-prices.md": {
+"h": "d1fd7c5dc4618e58f764dd880316fdf4851a437d932a1924c45dd65c859ed7f2",
+"m": "2026-12-22"
+},
+"content/articles/namshi-modest-fashion-guide.md": {
+"h": "322b63837f08bd051c46bc7a98616499f31c90b8c699a9816f0a5b3bd73d404c",
+"m": "2026-12-01"
+},
+"content/articles/namshi-order-tracking.md": {
+"h": "588a28d7ce3dd92f72e715a7722ffc2728e7b5d3f27382b4a86184c1e5588dd8",
+"m": "2026-12-20"
+},
+"content/articles/namshi-payment-methods.md": {
+"h": "0961e92a896af43f7ab90691d600b7a72dcee76f4fedfd55f7666e1cb2fb4cc0",
+"m": "2026-12-07"
+},
+"content/articles/namshi-perfume-prices.md": {
+"h": "982dd0919f7aa4463aacdfb1ab49bba5638988105c6f7d1c9d707a227778f1e9",
+"m": "2026-12-21"
+},
+"content/articles/namshi-priority-delivery-fees.md": {
+"h": "2be98985c1384c99d76fb94fc19c2f41c895341367b8824bf4515ac874571662",
+"m": "2026-12-08"
+},
+"content/articles/namshi-returns-exchange-tips.md": {
+"h": "c7641653b6337ac58cfdb25d43adacfa03e9d00945d53ca566960a4dc915e598",
+"m": "2026-12-01"
+},
+"content/articles/namshi-sale-season-guide.md": {
+"h": "2616165474a4f284fb8b58959e6c9b7ac52d45342846f97a2d77a1c5d4033e02",
+"m": "2026-12-01"
+},
+"content/articles/namshi-shoe-prices.md": {
+"h": "4f7c37be779007acc2ca3fdc23eb009a89ebf2499286b06211e89936630e31e5",
+"m": "2026-12-21"
+},
+"content/articles/namshi-shoes-buying-guide.md": {
+"h": "48216474dba47fdea7e0408b793f5b7277f2c56ad5eadc5ccb1637cda51872ea",
+"m": "2026-12-01"
+},
+"content/articles/namshi-sizing-guide.md": {
+"h": "5c2ed0bfcae0c936300860b8d2c271078a0eb433c4783badff099b8978c6ab36",
+"m": "2026-12-01"
+},
+"content/articles/namshi-sportswear-guide.md": {
+"h": "c0871249485177a551cd33b4ab77146ce3c2ea9ec97c8375d3c4bee07b9c8d00",
+"m": "2026-12-01"
+},
+"content/articles/non-returnable-items.md": {
+"h": "002ffb2c6cff0e971df7b7ee94cacfc0214865d560dc5e7bb9266669ed60587b",
+"m": "2026-12-14"
+},
+"content/articles/noon-beauty-shopping-guide.md": {
+"h": "4e53e96fe95615ffd253f402726793995f21ec9f0427ed467e736439113f190f",
+"m": "2026-12-01"
+},
+"content/articles/noon-cash-on-delivery.md": {
+"h": "e47fb6ac8750092a4c410ee43a5fb80dee279889ade12e8c5eab3a6e2e6160bb",
+"m": "2026-12-07"
+},
+"content/articles/noon-collect-lockers.md": {
+"h": "061124222df14308ac0ce22693d4c49db073ee18276e84204bf4cd380a56317a",
+"m": "2026-12-20"
+},
+"content/articles/noon-coupon-cashback-credits.md": {
+"h": "4fd0e2f10b78289c3dbbc6c60483dad7fa96759150679faf082cc34a77d45ebe",
+"m": "2026-12-05"
+},
+"content/articles/noon-customer-service.md": {
+"h": "924ae647834be51c5beafc74811c8a97610902232dbfbe4f2f99eddbee4f5cb5",
+"m": "2026-12-24"
+},
+"content/articles/noon-electronics-buying-guide.md": {
+"h": "b36f295af877c522bbbb0693597bbd242f065b72b8557e77ecc0a7809d77ee49",
+"m": "2026-12-01"
+},
+"content/articles/noon-express-delivery.md": {
+"h": "51a53ff91ee60e96759987a4b6eecc6007d0e3a26121377b27991e2aaf4f9157",
+"m": "2026-12-25"
+},
+"content/articles/noon-furniture-home-decor-guide.md": {
+"h": "cf3702137d1cda932ec5a14d5d0defe8f7b093ce0dd26a4535cc15cb0bd44e3d",
+"m": "2026-12-01"
+},
+"content/articles/noon-gift-shopping-guide.md": {
+"h": "e684662cc6694c3256ddc42459248c3ccd2e5e4e7bf3c2d71c57f8e1fac1ad0e",
+"m": "2026-12-01"
+},
+"content/articles/noon-global-store-import-fees.md": {
+"h": "a7fda66a1219a7ae76b70c4f8b6f7f8636d79409beab2469a5359683f5e803dd",
+"m": "2026-12-09"
+},
+"content/articles/noon-grocery-saving-tips.md": {
+"h": "6eb7f3da35afc659f16b9138ecfb1d9812d4f383b6700685f15b24cb31dea61b",
+"m": "2026-12-01"
+},
+"content/articles/noon-home-appliances-guide.md": {
+"h": "4bb79af04398394d87a08250c39233bc827e8856092384679d0c961fcac04e9e",
+"m": "2026-12-01"
+},
+"content/articles/noon-kids-toys-guide.md": {
+"h": "d0533a3e3833141b35c82701fab79621647206421f49275e0ae762979362c4a0",
+"m": "2026-12-01"
+},
+"content/articles/noon-lego-prices.md": {
+"h": "c604c9168d8c9ec1f95e66f19760b025a12189c303554cf29e666345ddb0e969",
+"m": "2026-12-21"
+},
+"content/articles/noon-mobile-phones-buying-guide.md": {
+"h": "bd1dfc0bfb56980713f2978394107126e48013848a617fbfc3c77575e8b6976f",
+"m": "2026-12-01"
+},
+"content/articles/noon-new-customer-code.md": {
+"h": "cfdbda61c170bd1ea7958a1140541c84e0c03f2ee7761bccfdb4f1508cc87d03",
+"m": "2026-12-01"
+},
+"content/articles/noon-order-tracking-statuses.md": {
+"h": "c3e1826e9d1d88dca4a9749dd1d23f684bdd8bb273e86c7469c507bb2fc3d917",
+"m": "2026-12-08"
+},
+"content/articles/noon-orders-delivery-returns-tips.md": {
+"h": "b8dce7de1497004ddc9b5307e818a43270cc7eee6b89b16ab6222ece6cf49a5b",
+"m": "2026-12-01"
+},
+"content/articles/noon-phone-prices.md": {
+"h": "ee68871b0d1843456b7fc9f15870f89f1b34405c07d6f721cc9b376e2b6fbdeb",
+"m": "2026-12-21"
+},
+"content/articles/noon-refunds-where-money-goes.md": {
+"h": "ef55cad7a7902f39da4cea7eae1efbb2a17e84d2f15432c8ffb82288ccf8a9a8",
+"m": "2026-12-07"
+},
+"content/articles/noon-seller-types-explained.md": {
+"h": "85dce729f98b185f5874a8e689b10528296c0cbe8e8bb213c8b739af1b8d32ea",
+"m": "2026-12-01"
+},
+"content/articles/noon-small-appliance-prices.md": {
+"h": "ea1c5b807e63bfd3b860d79d28a81de1af27503888e24a60c87d3feff23f1ef8",
+"m": "2026-12-22"
+},
+"content/articles/noon-tamper-proof-seal.md": {
+"h": "1fa655373ed7f2eba379df39a7787d2edbbf67c58bbdd974d16e7e9acd2e1287",
+"m": "2026-12-10"
+},
+"content/articles/noon-vs-namshi.md": {
+"h": "22ac4349ec2d2e114379b8c260a5c5cdead807f8c243518f70e25f306dd71d4e",
+"m": "2026-12-01"
+},
+"content/articles/noon-white-friday-guide.md": {
+"h": "8679043230c7e164460b38eefc8ebfb7707ce3b79b8858e7b6ef5cca46a403ae",
+"m": "2026-12-01"
+},
+"content/articles/offer-terms-minimum-order-max-discount.md": {
+"h": "30e88df0b66b4d36553005e9591e67b4dfddbeb1a1d226bc373e40db525dacaa",
+"m": "2026-12-11"
+},
+"content/articles/order-cancelled-by-store.md": {
+"h": "4dfb85272d573f8cc32b0f44233d4fe7c6c0da64c7015e0b6f84325ec4616e43",
+"m": "2026-12-24"
+},
+"content/articles/order-invoice.md": {
+"h": "3fa39d22c4b834a87767087304c34daacd8451306eba60b019a548845d35cae5",
+"m": "2026-12-19"
+},
+"content/articles/payment-declined-at-checkout.md": {
+"h": "71dc0c398402bc4a150a31b73a59089a164d41067dcb954b39d9c6e40f6f8329",
+"m": "2026-12-24"
+},
+"content/articles/pickup-points.md": {
+"h": "d8d36b6b0b3f2918951f595853e4e450e852e77b9de2409e5703dd5808301457",
+"m": "2026-12-16"
+},
+"content/articles/reading-product-reviews.md": {
+"h": "e562b0d1b3310c048cda2f46dd5125fdede9c58e9a1f63cef9ca86a0534e70d3",
+"m": "2026-12-13"
+},
+"content/articles/smart-shopping-checklist.md": {
+"h": "3e71ef823ebb2638f5ea0f8df3a6a010510fbf9e75ffd49e46320a48178d3398",
+"m": "2026-12-01"
+},
+"content/articles/stack-store-discount-and-code.md": {
+"h": "f3f2ac757078beff1ee3e80f36cf54aed4e75ad17db3bffb7e5e447d4496a5c3",
+"m": "2026-12-01"
+},
+"content/articles/typing-vs-pasting-discount-code.md": {
+"h": "ed982784cd4671a0c15cee4ebafc15a626f6379578c861e7cebc9a864cdf4d7f",
+"m": "2026-12-01"
+},
+"content/articles/unit-price-comparison.md": {
+"h": "4a6dee2ef2fd83e4e8eaac0ddbcf0c3f5ec9b7f136f4aa8541729d1678f851d9",
+"m": "2026-12-11"
+},
+"content/articles/update-delivery-address.md": {
+"h": "29f3d99b2745d60f97cd8ed67797b2dc9a930881d20e28094b8638a872d135ea",
+"m": "2026-12-17"
+},
+"content/articles/warranty-and-after-sales.md": {
+"h": "f15d78f8f54e82a01771b0c5ac0ba67b27eb3613ed019e172e262fa687b3f8cd",
+"m": "2026-12-14"
+},
+"content/articles/when-to-wait-or-buy.md": {
+"h": "b601e8744053ac6a89e950aca76c80ab01c93065673e7558521750b83645470f",
+"m": "2026-12-13"
+},
+"content/articles/why-discount-code-not-working.md": {
+"h": "0f99428bf6fa0864107d62bac27aa282e0ffc3c58c15bb76e18b1b81aa9815e6",
+"m": "2026-12-01"
+},
+"content/articles/yes999-on-mobile-app-vs-browser.md": {
+"h": "215f3b4f8b574536715b4c56411f1bb6147b2f44b11edd86c7254a3eabe37000",
+"m": "2026-12-01"
+},
+"content/articles/yes999-saudi-vs-uae-checkout.md": {
+"h": "baa6c1d3c7eb5ce6a19eb9f9b0eb9509906a8963b6e09c24e18595e91279fe25",
+"m": "2026-12-01"
+},
+"content/en/articles/app-or-website.md": {
+"h": "fa6eeae0e3f68a2a6281b4cfafb401eacd68994abfacc8c183bc3d4518d3e0f4",
+"m": "2026-12-24"
+},
+"content/en/articles/avoid-impulse-buying-online.md": {
+"h": "94af743bb9e674583c51702cc81f2987539dc5f926715843ab5e2578a76733cc",
+"m": "2026-12-15"
+},
+"content/en/articles/buying-a-gift-without-size.md": {
+"h": "b0d5631f394224b10260939c1c2a31e313617908fbded3abd56ab2ed6e7c33d8",
+"m": "2026-12-18"
+},
+"content/en/articles/cancel-order-noon.md": {
+"h": "cc9716be52a0c2608538f60255b7fce4a2e78345835dec3d2bbab68d9fd0b8fb",
+"m": "2026-12-17"
+},
+"content/en/articles/check-order-total-before-paying.md": {
+"h": "67fe125ae8514b9730db698e39f5173ac8bfc6387eaa3d2fb4bab5c5772d820b",
+"m": "2026-12-13"
+},
+"content/en/articles/compare-products-before-buying.md": {
+"h": "4b056cc0f723ece4686b93cbf47f656161e4cf971a3a33f909aa0d79e8b48df1",
+"m": "2026-12-15"
+},
+"content/en/articles/delivery-estimate-before-ordering.md": {
+"h": "bac37a20d90bfc100efb6a8663c4090db505de2803e2808dadd849399ce485be",
+"m": "2026-12-25"
+},
+"content/en/articles/exchange-or-refund.md": {
+"h": "1cf2d8d082696936c138ebde213c47c74acf4efd4547352203c9d4a6628c08c6",
+"m": "2026-12-16"
+},
+"content/en/articles/free-delivery-threshold.md": {
+"h": "cbb7c303979ea29fa8d73fa76108afd8a7abe1a77a26a64bd72c4a6bceb88817",
+"m": "2026-12-17"
+},
+"content/en/articles/how-to-spot-a-real-discount.md": {
+"h": "ae66a847117e963450f9bffbab52f3ae1798d86eea09b83dfaf84fcf3bd3b59a",
+"m": "2026-12-14"
+},
+"content/en/articles/how-to-use-yes999-namshi.md": {
+"h": "a84afe6b0e5c7e61eae025491caf8d13bc2e87f333247b9d88f3ec9f3b0f4223",
+"m": "2026-12-24"
+},
+"content/en/articles/how-to-use-yes999-noon.md": {
+"h": "b8acdb2a3351dd7b2341cbfd053f8e56cf450f0884da9b04fdb5fedebc2143a0",
+"m": "2026-12-24"
+},
+"content/en/articles/keep-at-my-door.md": {
+"h": "04ab263c570f55219a65b740877ba7645973d5a79e19ce3fbdec58d881c0673f",
+"m": "2026-12-24"
+},
+"content/en/articles/missing-item.md": {
+"h": "5b34611f9f9cdc51e6e1d5b8e2a71a487b8f531da2b4c8d45d333e068e04782c",
+"m": "2026-12-20"
+},
+"content/en/articles/multiple-shipments.md": {
+"h": "4f3c86022f606158cce3cd78d726d96d63dbb62c41d6a3e8fea5a34a28dea506",
+"m": "2026-12-20"
+},
+"content/en/articles/namshi-bags-accessories-guide.md": {
+"h": "0ac022238477a90a2635a3e206b2a736a4f11c318d188c61ee67bc860180bf46",
+"m": "2026-12-19"
+},
+"content/en/articles/namshi-beauty-perfume-guide.md": {
+"h": "c5c918c27867b45fd718e2d89f3808eed441a7e93c91cb6d15c2144cf0de02d2",
+"m": "2026-12-15"
+},
+"content/en/articles/namshi-cancel-order.md": {
+"h": "9471cfa0d9437e33eb6eb711f030ee0b9b41122a60838e2a92decedf2436e4af",
+"m": "2026-12-20"
+},
+"content/en/articles/namshi-cash-on-delivery-fees.md": {
+"h": "1dd6646fbb5092cb1ab983395180dc8542ad416cd1e8f7f9b0bd194e000d373d",
+"m": "2026-12-16"
+},
+"content/en/articles/namshi-cashback-how-it-works.md": {
+"h": "72acb1619073dd1fe70b6829193c7f64daa1aa5c8d64a272769620396382be6d",
+"m": "2026-12-17"
+},
+"content/en/articles/namshi-credit-after-return.md": {
+"h": "f71dc897522b1042b18926e268dadd6627449c8e90f01cd3d523ee64545e82aa",
+"m": "2026-12-19"
+},
+"content/en/articles/namshi-customer-service.md": {
+"h": "6710b23d38ebc1e2a9c15521ec8f35fb3eea57504893b441955c72d8d55d4f77",
+"m": "2026-12-24"
+},
+"content/en/articles/namshi-first-order-coupon-terms.md": {
+"h": "e3935d05451a925c95ece44534f142b5aa877bd88cff812f8dcf5e407b3f53c2",
+"m": "2026-12-23"
+},
+"content/en/articles/namshi-gift-card-how-to-use.md": {
+"h": "45cc78d51c83d3ade59d56effa57485f3b282ba2a32bdd15f4adaddd8731515e",
+"m": "2026-12-18"
+},
+"content/en/articles/namshi-global-shipping-fees.md": {
+"h": "6d46f8d82597ddcf9b2d37a3f2f45a510b019be5c57f703d5e0ced543d3cf4a8",
+"m": "2026-12-18"
+},
+"content/en/articles/namshi-kids-clothing-prices.md": {
+"h": "d99fc86ac3942c450494901ed55c4604ad9f730893bd3919a3974b27c5ca43e0",
+"m": "2026-12-22"
+},
+"content/en/articles/namshi-order-tracking.md": {
+"h": "ff7823dd111194748e3ab46eeff94948bff41d81a30d5db070c5c4d6ab850756",
+"m": "2026-12-25"
+},
+"content/en/articles/namshi-payment-methods.md": {
+"h": "bf5c1edd727d26bc1bcdc87135ac97380f7262b0f55b4dbc99f77d6be65057e3",
+"m": "2026-12-15"
+},
+"content/en/articles/namshi-perfume-prices.md": {
+"h": "d816d7e9d9f6b494118ec13e121135d138d9e7749a8c5f9588935a99f7fffc2a",
+"m": "2026-12-21"
+},
+"content/en/articles/namshi-priority-delivery-fees.md": {
+"h": "9f6331182f08b457050903dea94bba0e0b9cd1d987471965a0bba198e1f1dcee",
+"m": "2026-12-17"
+},
+"content/en/articles/namshi-returns-exchange-tips.md": {
+"h": "01e23a42c109ecb966c8f9b28a3c782a6592fbc4b7ace2e61d8c1dd61baa585e",
+"m": "2026-12-16"
+},
+"content/en/articles/namshi-shoe-prices.md": {
+"h": "6cca1570798d4c51a4736a984f040e8ffff53e7e416054595c30bca9396a7862",
+"m": "2026-12-21"
+},
+"content/en/articles/namshi-shoes-buying-guide.md": {
+"h": "e1432d2545660a248bee44bd1fadc46983a919689bc442130f8bcc174a429c43",
+"m": "2026-12-15"
+},
+"content/en/articles/namshi-sizing-guide.md": {
+"h": "f5b4dbdc4dd769f58c5e73ba7f82c2086068782e46550f0895a40817f452a107",
+"m": "2026-12-24"
+},
+"content/en/articles/non-returnable-items.md": {
+"h": "fb9099361f38ca617f79f9d5d2c920a8ad6104b49b9e39f042046d5dbc851372",
+"m": "2026-12-16"
+},
+"content/en/articles/noon-cash-on-delivery.md": {
+"h": "84144354ca6d4d660cb1bc4c0ae002faa6c74cd08837064b15a4bff83191bd81",
+"m": "2026-12-16"
+},
+"content/en/articles/noon-collect-lockers.md": {
+"h": "3cd3a365ad511173b59ef7a9b6e040c8f5dd7a80cd4cde46f81c92db18aefda1",
+"m": "2026-12-25"
+},
+"content/en/articles/noon-coupon-cashback-credits.md": {
+"h": "214518a373da83c185c8f3269a6265f933ffbd9248790bf63241fe3d0052991c",
+"m": "2026-12-16"
+},
+"content/en/articles/noon-customer-service.md": {
+"h": "48ae5ba00ba481b940d15060b878898d896b3f3dada991086b2ebbeb9bfc6ce9",
+"m": "2026-12-24"
+},
+"content/en/articles/noon-electronics-buying-guide.md": {
+"h": "173b1f6df056df598738e66ebbf157fca746ccd9ae0622d07b7fcea6d53ba462",
+"m": "2026-12-15"
+},
+"content/en/articles/noon-express-delivery.md": {
+"h": "31402d0be856caa8481d4febc05f8a54678e692b2cf376ba4ce699f6eff7c86a",
+"m": "2026-12-25"
+},
+"content/en/articles/noon-global-store-import-fees.md": {
+"h": "d2a10aa4f921191df09e39d9317d2c4df228c3644f1fd4a1052fa8f76fa83cd0",
+"m": "2026-12-18"
+},
+"content/en/articles/noon-grocery-saving-tips.md": {
+"h": "9bf8cbc46ce1cb87d8bdb03607e618838a4f4ec7a92fb3e37b7f22eaef00c39f",
+"m": "2026-12-15"
+},
+"content/en/articles/noon-kids-toys-guide.md": {
+"h": "0339804face330eb3b9f66efc94937b582a9ec9d4b2340e825bb0d222a5c939b",
+"m": "2026-12-19"
+},
+"content/en/articles/noon-lego-prices.md": {
+"h": "1a358ca2e440550f04aac35e14a3bf1cdf2da1e0fc5a0a257eddced455612e26",
+"m": "2026-12-21"
+},
+"content/en/articles/noon-mobile-phones-buying-guide.md": {
+"h": "04d32fae1e8d7f24cf4e7c1e013d6e82a2ec22226f6ef91f9395ac8ce3769d21",
+"m": "2026-12-18"
+},
+"content/en/articles/noon-new-customer-code.md": {
+"h": "1b7cecab17fc611da260c1673e4e3799366b07286c8fad30dd4b07cbc7b88b36",
+"m": "2026-12-24"
+},
+"content/en/articles/noon-order-tracking-statuses.md": {
+"h": "905aca58644277e188e7d349ef8638aba166bfb601fca4d9c623ef52460c7883",
+"m": "2026-12-15"
+},
+"content/en/articles/noon-orders-delivery-returns-tips.md": {
+"h": "7826f86d6f061006dd68c012eab8f74e899b59c4a0bf18573194519f12b49e39",
+"m": "2026-12-25"
+},
+"content/en/articles/noon-phone-prices.md": {
+"h": "ad2887e52b4653713f573c2f2d01ce60c0762f3dde277f1ca7fdbaae1b770d13",
+"m": "2026-12-21"
+},
+"content/en/articles/noon-refunds-where-money-goes.md": {
+"h": "443e70d33ceb34db7f3f73cb331ad1c67fe0ffcac9cf4f3d35e6c7b76b49c582",
+"m": "2026-12-15"
+},
+"content/en/articles/noon-seller-types-explained.md": {
+"h": "dfb32fdc741b4ad372bd3c1b4a24f5fd851eec7b36ac896647557c0cd5de7639",
+"m": "2026-12-15"
+},
+"content/en/articles/noon-small-appliance-prices.md": {
+"h": "a8c1956fd3f6dfe1903215a87b1308334860238f11d21104dc29e10b4cb03f63",
+"m": "2026-12-22"
+},
+"content/en/articles/noon-tamper-proof-seal.md": {
+"h": "ea8b1993b7f77025d0bd7838c10c3fd49ee7fadc4598a7e63807ce8fe549976d",
+"m": "2026-12-20"
+},
+"content/en/articles/noon-vs-namshi.md": {
+"h": "406e41bccf82f88e446a09408738bf25e8e8ecebfb579c70bb9bb48dcb8e463c",
+"m": "2026-12-13"
+},
+"content/en/articles/noon-white-friday-guide.md": {
+"h": "7e1e3c7acbc6c76f852e0b0e257271e3555c1c14b10c1901402b30053c530496",
+"m": "2026-12-13"
+},
+"content/en/articles/offer-terms-minimum-order-max-discount.md": {
+"h": "c3c6d44384f6ff5c7bc325fa394d850f026b67de7963e226dac9d9f296b53349",
+"m": "2026-12-25"
+},
+"content/en/articles/order-cancelled-by-store.md": {
+"h": "e1e390356237a94180e896619fb34b3e2fb1e3ade51bd717e2dfcaffe99591a8",
+"m": "2026-12-23"
+},
+"content/en/articles/order-invoice.md": {
+"h": "708197f07cabc7a78892b3cc3cc7d6945aeef053706d5a8dc7e6fdeb35ff43ec",
+"m": "2026-12-20"
+},
+"content/en/articles/payment-declined-at-checkout.md": {
+"h": "388f483fc9fe678baec68faf0b9e54a6490ebd99b638eda370eaa0d61643e795",
+"m": "2026-12-23"
+},
+"content/en/articles/pickup-points.md": {
+"h": "1a889247b65114fa081799a0c172f608033b2072ccd9b0ed03d8bcca3ccdb644",
+"m": "2026-12-17"
+},
+"content/en/articles/reading-product-reviews.md": {
+"h": "03a7f15de166d82048a56ccb34a125d82663a70274918e68dd8b1e99ab435f7e",
+"m": "2026-12-17"
+},
+"content/en/articles/smart-shopping-checklist.md": {
+"h": "363665bafda28577b80538c42b10dfd111b7a5bce7b624de77974686ae985b55",
+"m": "2026-12-15"
+},
+"content/en/articles/stack-store-discount-and-code.md": {
+"h": "4123b99d440ac0662259cfeb10e68b521709c3de90c0b4b52534b0de8afdd302",
+"m": "2026-12-13"
+},
+"content/en/articles/typing-vs-pasting-discount-code.md": {
+"h": "2e308f961972d31c0042ddcb1435a1bf3c8a8206120e4776a833133a1f923854",
+"m": "2026-12-15"
+},
+"content/en/articles/unit-price-comparison.md": {
+"h": "b65aacc31bd3ec14b05200a148960387037b1f08ee9e317c83fd982726ef552b",
+"m": "2026-12-19"
+},
+"content/en/articles/update-delivery-address.md": {
+"h": "d044570d86539ef4cfa890118ad0775b5dc5ed2c67aed602ba3e1f0232e4946d",
+"m": "2026-12-20"
+},
+"content/en/articles/warranty-and-after-sales.md": {
+"h": "f3e1f5774c7b60e7fe0c9a4ab6698cd9bf51a282c8ce2e1b35e4d4c335043e88",
+"m": "2026-12-18"
+},
+"content/en/articles/when-to-wait-or-buy.md": {
+"h": "bba7588a965fb03e8154d8792a16844546354bd0ceee16f16e10fc19f750af26",
+"m": "2026-12-19"
+},
+"content/en/articles/why-discount-code-not-working.md": {
+"h": "9212d3bd3678d5fbe5a88b5706fffbe21e9af75413d872258fe37ba5cff31ad9",
+"m": "2026-12-15"
+},
+"content/en/articles/yes999-on-mobile-app-vs-browser.md": {
+"h": "9146136bd1b4abaf5b8f3a22aeb98d4096e72422d6be2660341eb75cb370b684",
+"m": "2026-12-24"
+},
+"content/en/articles/yes999-saudi-vs-uae-checkout.md": {
+"h": "e06f76e29ef099d02e3eec231df4bee5a289348e21f21081c00eb8f225922707",
+"m": "2026-12-19"
+}
+}

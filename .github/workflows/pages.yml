@@ -40,6 +40,9 @@ jobs:
         run: python3 tests/review_gate_cases.py
       - name: no product-price claim publishes without an independent review
         run: python3 scripts/check_review_gate.py
+      # mod moved twice in a day on 24 Dec 2026 without a character of text changing
+      - name: a modified date may not move unless the text moved
+        run: python3 scripts/check_mod.py
         env:
           BASE_REF: ${{ steps.base.outputs.base }}
       # The sitemap guard lived only in the other workflow, so on 24 Dec 2026 a commit
