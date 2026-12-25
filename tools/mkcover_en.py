@@ -68,6 +68,8 @@ TITLES={
  'keep-at-my-door':'Left at the <em>door</em>',
  'app-or-website':'App or <em>browser</em>?',
  'yes999-on-mobile-app-vs-browser':'Where the <em>field</em> hides',
+ 'noon-express-delivery':'Badge, then <em>option</em>',
+ 'delivery-estimate-before-ordering':'The date, before <em>paying</em>',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -131,6 +133,8 @@ ICONS={
  'keep-at-my-door':('pin','receipt','qmark'),
  'app-or-website':('laptop','phone','qmark'),
  'yes999-on-mobile-app-vs-browser':('phone','laptop','tag'),
+ 'noon-express-delivery':('truck','tag','qmark'),
+ 'delivery-estimate-before-ordering':('calendar','cart','truck'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English

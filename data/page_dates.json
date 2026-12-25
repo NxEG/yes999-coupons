@@ -364,8 +364,8 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-24",
-"h": "414469e5d1a7af1167ea43924c46ef3272855b747e1c72c4e2299c502599da71"
+"d": "2026-12-25",
+"h": "450e3a5bdcab84d804f03c8e8306d27b0d57b7a9db55b1a91c0c5e64b139da11"
 },
 "/en/blog/app-or-website/": {
 "d": "2026-12-24",
@@ -390,6 +390,10 @@
 "/en/blog/compare-products-before-buying/": {
 "d": "2026-12-15",
 "h": "ccac0a631bda10dfef5c3a3b8111d3e3e341cc6ae804ac3971d1e118623b569f"
+},
+"/en/blog/delivery-estimate-before-ordering/": {
+"d": "2026-12-25",
+"h": "db06d108abf12a4c5ef21e4fd8fbc04e586aada032a084a21d9e36fe4b573503"
 },
 "/en/blog/exchange-or-refund/": {
 "d": "2026-12-16",
@@ -514,6 +518,10 @@
 "/en/blog/noon-electronics-buying-guide/": {
 "d": "2026-12-15",
 "h": "1b05b238463bd0f4e55fd5dafeb6b97a22b494bba7f3f40d097e65ba8ebc5d6a"
+},
+"/en/blog/noon-express-delivery/": {
+"d": "2026-12-25",
+"h": "ee8c340498b114c34f08f33c1cca8aaf7e464ecc9199ba480165e5783ecc3ab9"
 },
 "/en/blog/noon-global-store-import-fees/": {
 "d": "2026-12-18",
