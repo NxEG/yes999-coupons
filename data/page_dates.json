@@ -369,7 +369,7 @@
 },
 "/en/blog/": {
 "d": "2026-12-25",
-"h": "450e3a5bdcab84d804f03c8e8306d27b0d57b7a9db55b1a91c0c5e64b139da11"
+"h": "0021d633df49761d25f226a35a1b4176d01d14b804548e1cee485bbe652fbdb6"
 },
 "/en/blog/app-or-website/": {
 "d": "2026-12-24",
@@ -475,6 +475,10 @@
 "d": "2026-12-22",
 "h": "d40c144b4284c6c37c35373ae29a0f124c5e0ffa4bc30fc2676d6ede9dbab1bc"
 },
+"/en/blog/namshi-order-tracking/": {
+"d": "2026-12-25",
+"h": "013617e0344c7330143d6611e3fc6c4f2f3a43b0ada437601e092f726f090738"
+},
 "/en/blog/namshi-payment-methods/": {
 "d": "2026-12-15",
 "h": "cda7ad7538fecc03e18896cd3a8df0c10893f0e73113c38c51ec13eeb7175da3"
@@ -510,6 +514,10 @@
 "/en/blog/noon-cash-on-delivery/": {
 "d": "2026-12-16",
 "h": "51a20580add0479c72fc73ec6e2dd09de5c7bfcfc22b9b8ffa9aa4222a0f70b8"
+},
+"/en/blog/noon-collect-lockers/": {
+"d": "2026-12-25",
+"h": "95307acc5df6d5f95408088606632805c62fad3eec486030e0860201fe7fb750"
 },
 "/en/blog/noon-coupon-cashback-credits/": {
 "d": "2026-12-16",
@@ -582,6 +590,10 @@
 "/en/blog/noon-white-friday-guide/": {
 "d": "2026-12-13",
 "h": "79337cc00ab514896727a4a88c93c78938327129397290066c36cf7c16b038ae"
+},
+"/en/blog/offer-terms-minimum-order-max-discount/": {
+"d": "2026-12-25",
+"h": "fcb475e56e17618539ac1de993b396d83c7e717705d4b07df4840180f5189b18"
 },
 "/en/blog/order-cancelled-by-store/": {
 "d": "2026-12-23",
