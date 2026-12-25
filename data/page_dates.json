@@ -369,7 +369,7 @@
 },
 "/en/blog/": {
 "d": "2026-12-25",
-"h": "0021d633df49761d25f226a35a1b4176d01d14b804548e1cee485bbe652fbdb6"
+"h": "f2531c1f35f5612191706cf97aa41b4c7f09f1a2137112f0596fe0d11b6b912c"
 },
 "/en/blog/app-or-website/": {
 "d": "2026-12-24",
@@ -562,6 +562,10 @@
 "/en/blog/noon-order-tracking-statuses/": {
 "d": "2026-12-15",
 "h": "fe43c7ffaafa4e7da39de7ffb65921c021028d6d73dd5367288798f438b4b1c9"
+},
+"/en/blog/noon-orders-delivery-returns-tips/": {
+"d": "2026-12-25",
+"h": "970ef4baf44de5055f3bd072c01d58706a250d5a14dd086532276cf63051a603"
 },
 "/en/blog/noon-phone-prices/": {
 "d": "2026-12-21",

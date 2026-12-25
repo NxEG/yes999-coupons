@@ -73,6 +73,7 @@ TITLES={
  'offer-terms-minimum-order-max-discount':'Minimum, ceiling, <em>exclusions</em>',
  'namshi-order-tracking':'Four <em>statuses</em>',
  'noon-collect-lockers':'Locker and a <em>PIN</em>',
+ 'noon-orders-delivery-returns-tips':'Before, at the door, <em>after</em>',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -141,6 +142,7 @@ ICONS={
  'offer-terms-minimum-order-max-discount':('tag','receipt','qmark'),
  'namshi-order-tracking':('truck','clipboard','check'),
  'noon-collect-lockers':('pin','receipt','qmark'),
+ 'noon-orders-delivery-returns-tips':('receipt','truck','check'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
