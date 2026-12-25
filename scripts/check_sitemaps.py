@@ -167,6 +167,9 @@ NOT_ADVERTISED = {
 }
 NOT_ADVERTISED_DIRS = ()
 
+MIN_COVERAGE = float(os.environ.get("SEO_MIN_COVERAGE", "95"))
+
+
 def main():
     base = _base_ref()
     label = base if base else "origin/main"
@@ -280,8 +283,15 @@ def main():
                 bad.append(f"{name}: {loc} dateModified moved {dm_prev} -> {dm_now} but the body did not change")
         print("%s: backwards date moves %d (%d logged, %d unlogged)" % (name, back, logged_back, back - logged_back))
         if entries:
+            cov = 100.0 * under / entries
             print("%s: %d/%d page(s) under the question (%.0f%% coverage)"
-                  % (name, under, entries, 100.0 * under / entries))
+                  % (name, under, entries, cov))
+            # A printed percentage nobody enforces is a report, not a guard. A page with no
+            # dateModified is outside every freshness question, so coverage is the size of
+            # the site the guard can actually see.
+            if cov < MIN_COVERAGE:
+                bad.append("%s: only %d/%d pages carry a dateModified (%.0f%%), floor is %.0f%%"
+                           % (name, under, entries, cov, MIN_COVERAGE))
         # A URL that was listed before and is gone now is a warning, not a failure:
         # deleting a page is sometimes right. But Ahmed's rule is that an indexed URL is
         # never removed silently, so every disappearance has to pass a person's eye.

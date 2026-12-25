@@ -1,4 +1,8 @@
 {
+"": {
+"d": "2026-12-25",
+"h": null
+},
 "/": {
 "d": "2026-12-25",
 "h": "985af11e118aca21e0fa5cc660936fa2ab21a687099955b11e38467b1737cac8"
@@ -786,5 +790,169 @@
 "/working-discount-code/": {
 "d": "2026-12-01",
 "h": "08c2ce4fcc5d8c54985347dc30e0f6f1e83d115a4dc4410df4b7c8e2dd95844c"
+},
+"about/": {
+"d": "2026-12-01",
+"h": null
+},
+"author/": {
+"d": "2026-12-20",
+"h": null
+},
+"blog/": {
+"d": "2026-12-25",
+"h": null
+},
+"contact/": {
+"d": "2026-12-01",
+"h": null
+},
+"disclosure/": {
+"d": "2026-12-01",
+"h": null
+},
+"en/": {
+"d": "2026-12-25",
+"h": null
+},
+"en/about/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/best-discount-code/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/blog/": {
+"d": "2026-12-25",
+"h": null
+},
+"en/contact/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/coupon/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/disclosure/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/faq/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/how-to-use/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/methodology/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/namshi-ae/": {
+"d": "2026-12-25",
+"h": null
+},
+"en/namshi-first-order/": {
+"d": "2026-12-11",
+"h": null
+},
+"en/namshi-sa/": {
+"d": "2026-12-25",
+"h": null
+},
+"en/namshi-size-chart/": {
+"d": "2026-12-11",
+"h": null
+},
+"en/namshi-sizes/": {
+"d": "2026-12-11",
+"h": null
+},
+"en/namshi/": {
+"d": "2026-12-12",
+"h": null
+},
+"en/noon-ae/": {
+"d": "2026-12-25",
+"h": null
+},
+"en/noon-first-order/": {
+"d": "2026-12-11",
+"h": null
+},
+"en/noon-sa/": {
+"d": "2026-12-25",
+"h": null
+},
+"en/noon/": {
+"d": "2026-12-12",
+"h": null
+},
+"en/privacy/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/saudi-arabia-coupons/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/uae-coupons/": {
+"d": "2026-12-10",
+"h": null
+},
+"en/working-discount-code/": {
+"d": "2026-12-10",
+"h": null
+},
+"faq/": {
+"d": "2026-12-01",
+"h": null
+},
+"how-to-use/": {
+"d": "2026-12-01",
+"h": null
+},
+"methodology/": {
+"d": "2026-12-01",
+"h": null
+},
+"namshi-ae/": {
+"d": "2026-12-25",
+"h": null
+},
+"namshi-first-order/": {
+"d": "2026-12-11",
+"h": null
+},
+"namshi-sa/": {
+"d": "2026-12-25",
+"h": null
+},
+"namshi-size-chart/": {
+"d": "2026-12-11",
+"h": null
+},
+"namshi-sizes/": {
+"d": "2026-12-11",
+"h": null
+},
+"noon-ae/": {
+"d": "2026-12-25",
+"h": null
+},
+"noon-first-order/": {
+"d": "2026-12-11",
+"h": null
+},
+"noon-sa/": {
+"d": "2026-12-25",
+"h": null
+},
+"privacy/": {
+"d": "2026-12-01",
+"h": null
 }
 }

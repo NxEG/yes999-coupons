@@ -153,6 +153,9 @@ def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imga
     elif en_u: sw=f'<a class="ibtn lang" href="{en_u}" hreflang="en" lang="en" aria-label="{E(U["switcharia"])}">{U["switch"]}</a>'
     _ids={x.get('@id') for x in schema if isinstance(x,dict)}
     schema=[x for x in (ORG,WS) if x['@id'] not in _ids]+list(schema)
+    # every page carries a date, or the freshness guard never asks about it
+    if not any(isinstance(x,dict) and 'dateModified' in x for x in schema):
+        schema.append({"@context":"https://schema.org","@type":"WebPage","@id":canon+"#webpage","url":canon,"name":title,"dateModified":DATES.get(path,{}).get('d',UP),"inLanguage":U['lang']})
     sch=''.join(jl(x) for x in schema)
     pre=EN_PREFIX if lang=='en' else ''
     sb=('' if sbar=='none' else (sbar.replace('{{B}}',B).replace('{{P}}',pre) if sbar else f'<a class="btn ghost" href="{B}{pre}/#stores">{U["sbar_store"]}</a>'))
