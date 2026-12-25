@@ -466,5 +466,17 @@
   "blurb": "كيف تصل وماذا تجهّز",
   "card_alt": "خدمة عملاء نون: حساب وزر مساعدة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-express-delivery": {
+  "alt": "YES999 توصيل نون السريع: شاحنة وشارة سريعة وطلب",
+  "blurb": "الشارة والخيار والفرق",
+  "card_alt": "توصيل نون السريع: شاحنة وشارة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "delivery-estimate-before-ordering": {
+  "alt": "YES999 موعد التوصيل قبل الدفع: تقويم وشاحنة وسلة",
+  "blurb": "كيف تقرأه في المتجرين",
+  "card_alt": "موعد التوصيل قبل الدفع: تقويم وشاحنة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
