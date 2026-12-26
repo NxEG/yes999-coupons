@@ -49,11 +49,51 @@ def repo_root():
     return r.stdout.strip() if r.returncode == 0 else os.getcwd()
 
 
+RELATED_HEAD = re.compile(r"<h2[^>]*>\s*مقالات ذات صلة\s*</h2>", re.I)
+
+
+def _drop_related(body):
+    """Remove the related-articles block: it shows OTHER articles, not this page.
+
+    A page's own record did not change when a neighbour article was published, but its
+    related cards did, and on 26 Dec 2026 qannas-books stamped 9,220 pages in one run for
+    exactly that reason: the hash was taken over the page, and a new book changes the
+    shelves on thousands of other books. The block starts at its <h2> and runs to the end
+    of the <div class="pcg"> that follows it; that div is matched by depth, not by the
+    first </div>, because the cards inside it are divs too.
+    """
+    m = RELATED_HEAD.search(body)
+    if not m:
+        return body
+    head = body[:m.start()]
+    rest = body[m.start():]
+    open_div = rest.find('<div class="pcg"')
+    if open_div < 0:
+        return head
+    depth = 0
+    i = open_div
+    while i < len(rest):
+        nxt_open = rest.find('<div', i)
+        nxt_close = rest.find('</div>', i)
+        if nxt_close < 0:
+            break
+        if 0 <= nxt_open < nxt_close:
+            depth += 1
+            i = nxt_open + 4
+            continue
+        depth -= 1
+        i = nxt_close + 6
+        if depth == 0:
+            return head + rest[i:]
+    return head
+
+
 def visible_text(html):
     m = re.search(r"<main[^>]*>(.*?)</main>", html, re.S)
     body = m.group(1) if m else re.search(r"<body[^>]*>(.*?)</body>", html, re.S)
     body = body.group(1) if hasattr(body, "group") else (body or html)
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
+    body = _drop_related(body)
     text = re.sub(r"<[^>]+>", " ", body)
     for pat in DATE_IN_TEXT:
         text = pat.sub(" ", text)
