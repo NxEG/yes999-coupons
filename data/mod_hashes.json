@@ -171,6 +171,10 @@
 "h": "4fd0e2f10b78289c3dbbc6c60483dad7fa96759150679faf082cc34a77d45ebe",
 "m": "2026-12-05"
 },
+"content/articles/noon-credits-withdrawal.md": {
+"h": "a366df3d8a4cd5a49f0b586b17d3d1fcef35b3a8960bd324de1760e898fed19b",
+"m": "2026-12-26"
+},
 "content/articles/noon-customer-service.md": {
 "h": "924ae647834be51c5beafc74811c8a97610902232dbfbe4f2f99eddbee4f5cb5",
 "m": "2026-12-24"
@@ -180,7 +184,7 @@
 "m": "2026-12-01"
 },
 "content/articles/noon-express-delivery.md": {
-"h": "51a53ff91ee60e96759987a4b6eecc6007d0e3a26121377b27991e2aaf4f9157",
+"h": "8bc73502296122f48b47c43aae19b9937edd12b8744fcbbe975ce85c74a35f79",
 "m": "2026-12-25"
 },
 "content/articles/noon-furniture-home-decor-guide.md": {
@@ -226,6 +230,10 @@
 "content/articles/noon-orders-delivery-returns-tips.md": {
 "h": "b8dce7de1497004ddc9b5307e818a43270cc7eee6b89b16ab6222ece6cf49a5b",
 "m": "2026-12-01"
+},
+"content/articles/noon-payment-methods.md": {
+"h": "838fe0972dc1b9d24602d6d64a86b528af67eab3327aed342bcb21b3599c8fcb",
+"m": "2026-12-26"
 },
 "content/articles/noon-phone-prices.md": {
 "h": "ee68871b0d1843456b7fc9f15870f89f1b34405c07d6f721cc9b376e2b6fbdeb",
