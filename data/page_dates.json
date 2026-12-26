@@ -208,7 +208,7 @@
 "h": "a319b5b5038e85adfbeaf982542df31f7afeffea2b5dc436463361b2bcf647aa"
 },
 "/blog/noon-express-delivery/": {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "h": "041d6f9c9af33dacb2acb1ff06d2c7e7bda43911db4ba885d7c930b97992d2f9"
 },
 "/blog/noon-furniture-home-decor-guide/": {
@@ -377,7 +377,7 @@
 },
 "/en/blog/": {
 "d": "2026-12-26",
-"h": "fcf68a404749bddc0d71482046176d5a734e547ffac167ee193c6d4f699e7f7e"
+"h": "8a48b14fdfefd9899ae23c3fd1aeb5d2a777447f14c37bf4bcf905e6141e8df6"
 },
 "/en/blog/app-or-website/": {
 "d": "2026-12-24",
@@ -503,6 +503,10 @@
 "d": "2026-12-16",
 "h": "14cefe2cd2691fe2538c11f3744470e3fc471d2719da30b4e0793db0a4d419e4"
 },
+"/en/blog/namshi-sale-season-guide/": {
+"d": "2026-12-26",
+"h": "3ba8a730cb6d9a4ef14bf6fb41316f6c2bdb11c725fa25a01d2fb021ab4af22d"
+},
 "/en/blog/namshi-shoe-prices/": {
 "d": "2026-12-21",
 "h": "823c77b59d2bd51b9e06bbac4b0fda51e618f5af46c3e1645ca51d8fb73da7cb"
@@ -546,6 +550,10 @@
 "/en/blog/noon-express-delivery/": {
 "d": "2026-12-25",
 "h": "ee8c340498b114c34f08f33c1cca8aaf7e464ecc9199ba480165e5783ecc3ab9"
+},
+"/en/blog/noon-gift-shopping-guide/": {
+"d": "2026-12-26",
+"h": "b477fff2346657aa51f1698a5fec054772367d3cd2bf00cc90fb9a6229007e67"
 },
 "/en/blog/noon-global-store-import-fees/": {
 "d": "2026-12-18",
