@@ -34,6 +34,13 @@ DATE_IN_TEXT = [
     re.compile(r"last updated\s*:?\s*\d{1,2}\s+\w+\s+20\d\d", re.I),
     re.compile(r"last updated\s*:?\s*20\d\d-\d\d-\d\d", re.I),
     re.compile(r"\b20\d\d-\d\d-\d\d\b"),
+    # day-first slashed dates, Latin and Arabic-Indic digits. No page prints this shape
+    # today (checked across docs/ on 26 Dec 2026: zero files), so adding the pattern changes
+    # no hash and leaves the baseline untouched. It is here so that the first page that does
+    # print it cannot move its own hash every day: qannas-books shipped that exact bug on
+    # 26 Dec 2026 and stamped 9,220 pages in one run.
+    re.compile(r"\b\d{1,2}/\d{1,2}/\d{4}\b"),
+    re.compile(r"[\u0660-\u0669]{1,2}/[\u0660-\u0669]{1,2}/[\u0660-\u0669]{4}"),
 ]
 
 
