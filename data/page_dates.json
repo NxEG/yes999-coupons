@@ -376,8 +376,8 @@
 "h": "1f97996f1ebeced0d957e3996c418bc69241a06f1e1a23a55d71c3d7219196c1"
 },
 "/en/blog/": {
-"d": "2026-12-25",
-"h": "f2531c1f35f5612191706cf97aa41b4c7f09f1a2137112f0596fe0d11b6b912c"
+"d": "2026-12-26",
+"h": "fcf68a404749bddc0d71482046176d5a734e547ffac167ee193c6d4f699e7f7e"
 },
 "/en/blog/app-or-website/": {
 "d": "2026-12-24",
@@ -531,6 +531,10 @@
 "d": "2026-12-16",
 "h": "b940339a2dc84bab2da1a486f52819f02f62cb1252545830906969271f0b94ca"
 },
+"/en/blog/noon-credits-withdrawal/": {
+"d": "2026-12-26",
+"h": "265adf0cd0d07cb9df8de4f4f95b1c3c6da79f661f0ace31447140d7639a60a6"
+},
 "/en/blog/noon-customer-service/": {
 "d": "2026-12-24",
 "h": "e75a1578782232bff6ff6a827cad20866fda74abe8051ba02aa120a29e1f78cb"
@@ -574,6 +578,10 @@
 "/en/blog/noon-orders-delivery-returns-tips/": {
 "d": "2026-12-25",
 "h": "970ef4baf44de5055f3bd072c01d58706a250d5a14dd086532276cf63051a603"
+},
+"/en/blog/noon-payment-methods/": {
+"d": "2026-12-26",
+"h": "a890855775e9bf333af2d068e8b34fcc6abf611a910b38d89b441a2f06923408"
 },
 "/en/blog/noon-phone-prices/": {
 "d": "2026-12-21",
