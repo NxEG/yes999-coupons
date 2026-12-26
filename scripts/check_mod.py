@@ -79,6 +79,9 @@ def main():
     except Exception:
         base = {}
 
+    newest_commit_day = subprocess.run(
+        ["git", "log", "-1", "--format=%ad", "--date=short"], cwd=root,
+        capture_output=True, text=True).stdout.strip() or "9999-99-99"
     pages = sorted(glob.glob(os.path.join(root, "docs", "**", "index.html"), recursive=True))
     pages += sorted(glob.glob(os.path.join(root, "docs", "*.html")))
     bad, new, moved, dated = [], [], 0, 0
@@ -100,7 +103,13 @@ def main():
             bad.append((rel, "dateModified moved from %s to %s but the page the reader gets did "
                              "not change" % (rec.get("d"), date)))
         elif not same_text and same_date:
-            bad.append((rel, "the page text changed but dateModified stayed at %s" % date))
+            # A date cannot be fresher than today, so a page edited again on the same day it
+            # was already stamped is not lying. Only a date older than the change is.
+            if date >= newest_commit_day:
+                moved += 1
+                base[rel] = {"h": h, "d": date}
+            else:
+                bad.append((rel, "the page text changed but dateModified stayed at %s" % date))
         elif not same_text and not same_date:
             moved += 1
             base[rel] = {"h": h, "d": date}

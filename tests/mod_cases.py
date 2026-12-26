@@ -79,6 +79,16 @@ try:
     else:
         print("case 3 ok: source changed, published page unchanged -> pass")
 
+    # case 3b: the page changes again on the day it is already stamped - the date cannot be
+    # fresher than today, so this is not a lie
+    run(tmp, "--write")
+    write_page(tmp, "2026-12-26", "النص الأصلى للصفحة، تعديل تانى فى نفس اليوم.", "26 ديسمبر 2026")
+    rc, out = run(tmp)
+    if rc != 0 or "1 text change(s) accepted" not in out:
+        print("FAIL case 3b: a same-day edit with today's date must pass"); print(out); ok = False
+    else:
+        print("case 3b ok: same-day edit, date already today -> pass")
+
     # case 4: both move together
     write_page(tmp, "2026-12-24", "النص الأصلى للصفحة، معدّل.", "24 ديسمبر 2026")
     rc, out = run(tmp)
