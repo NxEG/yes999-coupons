@@ -40,8 +40,10 @@ jobs:
         run: python3 tests/review_gate_cases.py
       - name: no product-price claim publishes without an independent review
         run: python3 scripts/check_review_gate.py
-      # mod moved twice in a day on 24 Dec 2026 without a character of text changing
-      - name: a modified date may not move unless the text moved
+      # mod moved twice in a day on 24 Dec 2026 without a character of text changing, and on
+      # 26 Dec the guard failed a deploy over a source edit the reader never saw. It now reads
+      # the built page, which is the copy a crawler gets.
+      - name: a modified date may not move unless the published page moved
         run: python3 scripts/check_mod.py
         env:
           BASE_REF: ${{ steps.base.outputs.base }}

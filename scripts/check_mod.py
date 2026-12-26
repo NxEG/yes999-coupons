@@ -1,32 +1,40 @@
 #!/usr/bin/env python3
-"""A page's modified date may not move unless its own text moved.
+"""A page's modified date may not move unless the page the reader gets changed.
 
-On 24 Dec 2026 the `mod:` line of an article was flipped 11 -> 24 -> 11 in two commits
-without a single character of text changing. `mod` feeds `dateModified` in the JSON-LD and
-is the default for the page's stamp, so a date that moves on its own is a date a crawler
-and a reader are both told the wrong thing about.
+The first version of this guard hashed the source article (`content/**/*.md`). On 26 Dec 2026
+that failed a deploy for no reader-visible reason: the built page had been corrected the day
+before and the source caught up that morning, so the text a crawler fetches was byte-identical
+while the `.md` changed. A check that measures a copy other than the one being published is not
+evidence - the same rule this repo already applies to the live checks.
 
-This guard hashes the text a reader sees - the body after the frontmatter, with trailing
-spaces and trailing blank lines normalised away - and compares it with the recorded
-baseline. Then:
+So it hashes the published artefact: the text inside `<main>` of each built page under `docs/`,
+with the date lines removed (otherwise moving the date would change the hash and prove nothing)
+and with scripts and styles stripped. It pairs that hash with the page's `dateModified`.
 
-  text same, mod moved    -> FAIL, and it names the commits that touched the file
-  text moved, mod same    -> FAIL, the other half of the same lie
-  both moved              -> the change is real
-  nothing moved           -> quiet
+  text same, date moved    -> FAIL, and it names the commits that touched the page
+  text moved, date same    -> FAIL, the other half of the same lie
+  both moved               -> the change is real
+  nothing moved            -> quiet
 
-Run with --write to record the current state as the baseline. Run it after any accepted
-edit, and it must be part of the deploy pipeline, not a habit.
+Run with --write to record the current state as the baseline.
 """
 import argparse
 import glob
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
-BASELINE = "data/mod_hashes.json"
+BASELINE = "data/page_text_hashes.json"
+DATE_IN_TEXT = [
+    re.compile(r"آخر تحديث\s*:?\s*\d{1,2}\s+\S+\s+20\d\d"),
+    re.compile(r"آخر تحديث\s*:?\s*20\d\d-\d\d-\d\d"),
+    re.compile(r"last updated\s*:?\s*\d{1,2}\s+\w+\s+20\d\d", re.I),
+    re.compile(r"last updated\s*:?\s*20\d\d-\d\d-\d\d", re.I),
+    re.compile(r"\b20\d\d-\d\d-\d\d\b"),
+]
 
 
 def repo_root():
@@ -34,32 +42,23 @@ def repo_root():
     return r.stdout.strip() if r.returncode == 0 else os.getcwd()
 
 
-def split_front(text):
-    """These articles carry their fields at the top and close them with a lone `---`; there
-    is no opening delimiter, so the first lone `---` line is the boundary."""
-    lines = text.split("\n")
-    cut = None
-    for i, line in enumerate(lines):
-        if line.strip() == "---":
-            cut = i
-            break
-    if cut is None:
-        return {}, text
-    head = "\n".join(lines[:cut])
-    body = "\n".join(lines[cut + 1:])
-    meta = {}
-    for line in head.splitlines():
-        if ":" in line and not line.startswith(" "):
-            k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
-    return meta, body
+def visible_text(html):
+    m = re.search(r"<main[^>]*>(.*?)</main>", html, re.S)
+    body = m.group(1) if m else re.search(r"<body[^>]*>(.*?)</body>", html, re.S)
+    body = body.group(1) if hasattr(body, "group") else (body or html)
+    body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", body)
+    for pat in DATE_IN_TEXT:
+        text = pat.sub(" ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def body_hash(body):
-    lines = [l.rstrip() for l in body.replace("\r\n", "\n").split("\n")]
-    while lines and not lines[-1]:
-        lines.pop()
-    return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+def page_date(html):
+    m = re.search(r'"dateModified"\s*:\s*"(\d{4}-\d\d-\d\d)"', html)
+    if m:
+        return m.group(1)
+    m = re.search(r'<time[^>]*datetime="(\d{4}-\d\d-\d\d)"', html)
+    return m.group(1) if m else None
 
 
 def git_evidence(root, rel):
@@ -80,39 +79,40 @@ def main():
     except Exception:
         base = {}
 
-    files = sorted(glob.glob(os.path.join(root, "content", "**", "*.md"), recursive=True))
-    bad, new, moved = [], [], 0
-    for f in files:
+    pages = sorted(glob.glob(os.path.join(root, "docs", "**", "index.html"), recursive=True))
+    pages += sorted(glob.glob(os.path.join(root, "docs", "*.html")))
+    bad, new, moved, dated = [], [], 0, 0
+    for f in pages:
         rel = os.path.relpath(f, root)
-        meta, body = split_front(open(f, encoding="utf-8").read())
-        mod = meta.get("mod") or meta.get("date")
-        if not mod:
+        html = open(f, encoding="utf-8").read()
+        date = page_date(html)
+        if not date:
             continue
-        h = body_hash(body)
+        dated += 1
+        h = hashlib.sha256(visible_text(html).encode("utf-8")).hexdigest()
         rec = base.get(rel)
         if rec is None:
-            new.append((rel, h, mod))
+            new.append((rel, h, date))
             continue
         same_text = rec.get("h") == h
-        same_mod = rec.get("m") == mod
-        if same_text and not same_mod:
-            bad.append((rel, "mod moved from %s to %s but the text did not change"
-                        % (rec.get("m"), mod)))
-        elif not same_text and same_mod:
-            bad.append((rel, "the text changed but mod stayed at %s" % mod))
-        elif not same_text and not same_mod:
+        same_date = rec.get("d") == date
+        if same_text and not same_date:
+            bad.append((rel, "dateModified moved from %s to %s but the page the reader gets did "
+                             "not change" % (rec.get("d"), date)))
+        elif not same_text and same_date:
+            bad.append((rel, "the page text changed but dateModified stayed at %s" % date))
+        elif not same_text and not same_date:
             moved += 1
-            base[rel] = {"h": h, "m": mod}
+            base[rel] = {"h": h, "d": date}
 
     if a.write:
-        for rel, h, mod in new:
-            base[rel] = {"h": h, "m": mod}
-        for f in files:
+        for f in pages:
             rel = os.path.relpath(f, root)
-            meta, body = split_front(open(f, encoding="utf-8").read())
-            mod = meta.get("mod") or meta.get("date")
-            if mod:
-                base.setdefault(rel, {"h": body_hash(body), "m": mod})
+            html = open(f, encoding="utf-8").read()
+            date = page_date(html)
+            if date:
+                base[rel] = {"h": hashlib.sha256(visible_text(html).encode("utf-8")).hexdigest(),
+                             "d": date}
         os.makedirs(os.path.dirname(base_path), exist_ok=True)
         json.dump(base, open(base_path, "w", encoding="utf-8"), indent=0, sort_keys=True)
         print("mod check: baseline written for %d page(s), %d text change(s) accepted"
@@ -124,7 +124,7 @@ def main():
         for line in git_evidence(root, rel):
             print("   touched by: %s" % line)
     print("mod check: %d page(s) with a date, %d text change(s) accepted, %d new, %d problem(s)"
-          % (len([1 for f in files]), moved, len(new), len(bad)))
+          % (dated, moved, len(new), len(bad)))
     return 1 if bad else 0
 
 
