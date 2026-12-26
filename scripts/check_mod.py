@@ -162,6 +162,14 @@ def main():
             base[rel] = {"h": h, "d": date}
 
     if a.write:
+        # A rewritten baseline is the easiest place for a real change to hide: every page
+        # moves, so nothing looks wrong. Name the pages that move against the baseline being
+        # replaced, one per line, so a page whose content really changed stands out from the
+        # pages that only moved because the definition did. 26 Dec 2026: of 209 pages, 208
+        # moved only because the related shelf left the hash, and one - docs/index.html -
+        # had a real edit behind it.
+        before = dict(base)
+        rewritten = []
         for f in pages:
             rel = os.path.relpath(f, root)
             html = open(f, encoding="utf-8").read()
@@ -169,10 +177,15 @@ def main():
             if date:
                 base[rel] = {"h": hashlib.sha256(visible_text(html).encode("utf-8")).hexdigest(),
                              "d": date}
+                if rel in before and before[rel].get("h") != base[rel]["h"]:
+                    rewritten.append(rel)
         os.makedirs(os.path.dirname(base_path), exist_ok=True)
         json.dump(base, open(base_path, "w", encoding="utf-8"), indent=0, sort_keys=True)
         print("mod check: baseline written for %d page(s), %d text change(s) accepted"
               % (len(base), moved))
+        print("pages whose hash moves against the baseline being replaced: %d" % len(rewritten))
+        for rel in rewritten:
+            print("  moved:", rel)
         return 0
 
     for rel, why in bad:
