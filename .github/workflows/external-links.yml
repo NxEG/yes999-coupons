@@ -1,0 +1,23 @@
+name: external links
+
+# Once a week, ask each external domain we link to what it answers. One HEAD per domain,
+# spaced, capped: the site links to a few dozen domains and a store should not see a
+# hundred requests from a CI runner. A refused method falls back to one GET.
+on:
+  schedule:
+    - cron: '15 5 * * 1'   # Mondays, 05:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: one request per external domain
+        run: python3 scripts/check_external_links.py

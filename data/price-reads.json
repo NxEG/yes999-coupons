@@ -1,0 +1,4 @@
+{
+ "note": "one record per product page per read: date, url, status. Written by the price refresh. A status of 403 counts toward the stop rule: more than a third of the requests in one refresh returning 403 means the refresh stops.",
+ "reads": []
+}
