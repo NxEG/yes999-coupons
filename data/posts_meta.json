@@ -478,5 +478,17 @@
   "blurb": "كيف تقرأه في المتجرين",
   "card_alt": "موعد التوصيل قبل الدفع: تقويم وشاحنة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-payment-methods": {
+  "alt": "YES999 طرق الدفع في نون: بطاقة ومحفظة ونقد",
+  "blurb": "البطاقة والمحفظة والاستلام",
+  "card_alt": "طرق الدفع في نون: بطاقة ومحفظة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-credits-withdrawal": {
+  "alt": "YES999 سحب أرصدة نون: محفظة وتحويل بنكي",
+  "blurb": "الخطوات والحدود",
+  "card_alt": "سحب أرصدة نون: محفظة وتحويل",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
