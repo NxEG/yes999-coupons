@@ -342,7 +342,11 @@ cards=pcgrid(HM['cards'])
 hf=json.load(open('data/home_faq.json',encoding='utf-8'));fs=faqs([tuple(x) for x in hf])[1]
 fh='<div class="faq">'+''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in hf)+'</div>'
 ARLIST=''.join(f'<a href="{B}{r[0]}"><span class="t">{E(r[5] if len(r)>5 and r[5] else r[1])}</span><span class="c">صفحة</span></a>' for r in json.load(open('data/static.json',encoding='utf-8')) if r[0]!='/')
-ARLIST='<a href="'+B+'/blog/"><span class="t">كل المقالات والأدلة</span><span class="c">المدونة</span></a>'+ARLIST
+# The English blog is the hub for 78 English articles, and the root is where a reader and
+# a crawler start. On 26 Dec 2026 an audit found 70 pages three clicks from the root
+# because /en/ was linked but /en/blog/ was not, so every English article sat behind two
+# hops from the only page that gets crawled. One link here puts all of them at two.
+ARLIST='<a href="'+B+'/en/blog/"><span class="t">All English guides</span><span class="c">English blog</span></a>'+'<a href="'+B+'/blog/"><span class="t">كل المقالات والأدلة</span><span class="c">المدونة</span></a>'+ARLIST
 home=home.replace('{{ARLIST}}',ARLIST)
 home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(TODAY)).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO).replace('{{CODETODAY}}',codetoday())
 page('/',HM['title'],HM['desc'],home,[ORG,WS,fs],sbar='none')
