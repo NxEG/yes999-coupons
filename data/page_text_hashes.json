@@ -200,7 +200,7 @@
 "h": "8ba7f403abcf45d523e944498cb9e9d71a4f49718275b9e0211d4b12bb3756ee"
 },
 "docs/blog/noon-express-delivery/index.html": {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "h": "55aaf1c789d43208cf6bf3c8515a2fb01711f5532b4fccb1b178ffdbf73e60f3"
 },
 "docs/blog/noon-furniture-home-decor-guide/index.html": {
@@ -412,8 +412,8 @@
 "h": "5303413243b480e3ee5863e39cade859756997ef7d13541e74d89a68c535484e"
 },
 "docs/en/blog/index.html": {
-"d": "2026-12-25",
-"h": "dd716ebe3fb1777ce3a2cc753bd6570d91ae891c29671f16491b012bc733b3d8"
+"d": "2026-12-26",
+"h": "39b020ac51201a3373d46a594db4abd1182a80caef56cd97bf212fd41e30dda9"
 },
 "docs/en/blog/keep-at-my-door/index.html": {
 "d": "2026-12-24",
@@ -491,6 +491,10 @@
 "d": "2026-12-16",
 "h": "4a767ea7faa78490c0ffd7a9bd017d54eb8af98cc36bce508dc8cd2e1d49dda7"
 },
+"docs/en/blog/namshi-sale-season-guide/index.html": {
+"d": "2026-12-26",
+"h": "cd919bae24d910abfb0681c8084195a0b94b00ea4fc8f0a7535f9e3024735b99"
+},
 "docs/en/blog/namshi-shoe-prices/index.html": {
 "d": "2026-12-21",
 "h": "89c00446031d72fac46c092808f29905f61679031dad5ba6d294e9ded7ae04ab"
@@ -519,6 +523,10 @@
 "d": "2026-12-16",
 "h": "fdc9278536ecee20fea995f559b148de065e553ed49b07bb6ee4eeaed6e96e08"
 },
+"docs/en/blog/noon-credits-withdrawal/index.html": {
+"d": "2026-12-26",
+"h": "c4632194a9b242d3092bfa35678512c7d96efa82e79f3d82b3208154c40eeb90"
+},
 "docs/en/blog/noon-customer-service/index.html": {
 "d": "2026-12-24",
 "h": "bb4f368a9b8235fd6c4279da4ba7c2faa6c724f5b9787fe6ab01a736edaee61d"
@@ -530,6 +538,10 @@
 "docs/en/blog/noon-express-delivery/index.html": {
 "d": "2026-12-25",
 "h": "b4c343474b7ae32ef923880e5d698582bd5c5a38824c3473db98e879ce34185d"
+},
+"docs/en/blog/noon-gift-shopping-guide/index.html": {
+"d": "2026-12-26",
+"h": "7d65b48df525a8906a22d9806fc117ce60e84e5c23d4f8e3383312cf088aedd0"
 },
 "docs/en/blog/noon-global-store-import-fees/index.html": {
 "d": "2026-12-18",
@@ -562,6 +574,10 @@
 "docs/en/blog/noon-orders-delivery-returns-tips/index.html": {
 "d": "2026-12-25",
 "h": "dd29859bbb3fc1b41d113d779e09d4e35b81688682cab3f9c97bc78d98a3fe36"
+},
+"docs/en/blog/noon-payment-methods/index.html": {
+"d": "2026-12-26",
+"h": "4ec6a2c0ae971a92ac4d57436a95c815937703d6cebbf0de023bc1b58cd34dd6"
 },
 "docs/en/blog/noon-phone-prices/index.html": {
 "d": "2026-12-21",
