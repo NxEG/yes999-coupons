@@ -12,8 +12,11 @@ a named store - "سعر iPhone 17 في نون" - because that is a number checke
 left alone, not a code that changes with the store. It qualifies when the visible text
 carries a price word, a store name and a currency amount.
 
-The pass is keyed to a hash of the visible text, so any later edit needs a new review, and
-the entry names the reviewer and the message the verdict arrived in.
+The pass is keyed to the file's bytes: file_sha256 is what opens the gate, so any later
+edit - even one that moves a price only inside JSON-LD and changes no visible character -
+needs a new review. The hash of the visible text is printed next to it so a reviewer can
+tell a wording change from a structural one; it does not open the gate. The entry names
+the reviewer and the message the verdict arrived in.
 
 What it cannot see: whether the reviewer really gave that verdict. The guard proves an
 entry exists for exactly this text; the person publishing writes the entry only after the
@@ -190,20 +193,35 @@ def main():
         # character changing, so a text-only signature would wave a hidden price change
         # through. The text hash is printed so a reviewer can see whether the change was
         # wording or structure; it is not a key that opens this gate.
-        entry = next((e for e in manifest.get(rel, [])
-                      if (e.get("file_sha256") or e.get("content_sha256")) == raw_h
-                      and e.get("verdict") == "pass"
+        same_bytes = [e for e in manifest.get(rel, [])
+                      if (e.get("file_sha256") or e.get("content_sha256")) == raw_h]
+        entry = next((e for e in same_bytes
+                      if e.get("verdict") == "pass"
                       and e.get("reviewer") and e.get("evidence_message_id")), None)
         if entry:
             print("PASS %s - reviewed %s by %s" % (rel, entry.get("reviewed_at", "?"),
                                                    entry["reviewer"]))
         else:
-            needs.append((rel, h, raw_h, why))
+            # Say what is actually wrong with the entry that matches these bytes. A message
+            # reading "no review passed this text" when a review does exist and is missing a
+            # field sends the reader looking for a review they already have.
+            missing = ""
+            passed = [e for e in same_bytes if e.get("verdict") == "pass"]
+            if passed:
+                gaps = [f for f in ("reviewer", "evidence_message_id") if not passed[0].get(f)]
+                missing = ("a review entry matches these bytes but is missing %s"
+                           % " and ".join("`%s`" % g for g in gaps))
+            elif same_bytes:
+                missing = ("an entry matches these bytes but its verdict is %r, not 'pass'"
+                           % same_bytes[0].get("verdict"))
+            needs.append((rel, h, raw_h, why, missing))
 
     if needs:
-        for rel, h, raw_h, why in needs:
-            print("FAIL: %s changed and carries %s, but no independent review passed this text"
+        for rel, h, raw_h, why, missing in needs:
+            print("FAIL: %s changed and carries %s, but no independent review passed these bytes"
                   % (rel, why))
+            if missing:
+                print("      %s" % missing)
             print("      content_sha256 (the visible text the gate reads): %s" % h)
             print("      file_sha256    (the raw bytes on disk):             %s" % raw_h)
         print("%d product-price page(s) need review before this can publish" % len(needs))
