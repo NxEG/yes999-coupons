@@ -490,5 +490,17 @@
   "blurb": "الخطوات والحدود",
   "card_alt": "سحب أرصدة نون: محفظة وتحويل",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-gift-card-how-to-use": {
+  "alt": "YES999 استخدام بطاقة هدايا نون: بطاقة ورمز ورصيد",
+  "blurb": "الخطوات والشروط",
+  "card_alt": "بطاقة هدايا نون: بطاقة ورمز",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-credits-expiry": {
+  "alt": "YES999 أرصدة نون والانتهاء: محفظة وساعة",
+  "blurb": "أين تراها ومتى تنتهي",
+  "card_alt": "أرصدة نون: محفظة وساعة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  }
 }
