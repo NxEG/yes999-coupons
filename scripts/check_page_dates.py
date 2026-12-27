@@ -31,6 +31,7 @@ Exit codes: 0 all pages agree, 1 at least one violation, 2 usage error.
 
 import argparse
 import glob
+import html as htmllib
 import json
 import os
 import re
@@ -77,7 +78,7 @@ ALLOW_PHRASES = [
 # when its own numbers were read, and it must equal dateModified.
 READ_VERBS = (
     "رأيناه", "رأيناها", "رأينا", "قرأناه", "قرأناها", "قرأنا", "اطّلعنا", "اطُّلعت", "اطلعت",
-    "نقلنا", "we saw", "we read", "read on", "we checked", "taken from",
+    "نقلنا", "we saw", "we read", "read on", "read between", "we checked", "taken from",
     "fetched", "pulled from", "quoted from",
 )
 
@@ -135,16 +136,22 @@ def in_coupon_card(masked, offset):
 
 DELIMS = ".!?\u061f\u060c;:\u061b\u00b7|\u2022\n"
 
-
 def sentence_around(masked, start, end, width=180):
-    """The sentence that holds the date: the window cut at its nearest delimiters."""
+    """The sentence that holds the date: the window cut at its nearest delimiters.
+
+    The window is unescaped before it is cut. On 27 Dec 2026 the cut ran on the raw HTML and
+    `Noon&#x27;s` ended the sentence at the entity's `;`, so the read verb that explained a
+    source date fell outside the segment and three English pages were reported as stating
+    their own stale date while their own date was right. Unescaping first fixes that one and
+    every other entity - `&amp;`, `&quot;`, `&nbsp;` - instead of the one that showed up.
+    """
     left = max(0, start - width)
     right = min(len(masked), end + width)
-    ctx = re.sub(r"<[^>]+>", " ", masked[left:right])
+    ctx = htmllib.unescape(re.sub(r"<[^>]+>", " ", masked[left:right]))
     ctx = re.sub(r"\s+", " ", ctx).strip()
     # keep only the segment around the date
-    hit = re.sub(r"<[^>]+>", " ", masked[start:end])
-    pos = ctx.find(hit.strip()[:20]) if hit.strip() else -1
+    hit = htmllib.unescape(re.sub(r"<[^>]+>", " ", masked[start:end])).strip()
+    pos = ctx.find(hit[:20]) if hit else -1
     if pos < 0:
         return ctx
     lo = max((ctx.rfind(d, 0, pos) for d in DELIMS), default=-1)

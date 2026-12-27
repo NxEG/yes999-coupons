@@ -43,6 +43,8 @@ jobs:
         run: python3 tests/content_definition_cases.py
       - name: review gate self-test (6 cases)
         run: python3 tests/review_gate_cases.py
+      - name: page-date guard self-test (6 cases, 3 must still fail)
+        run: python3 tests/page_date_cases.py
       - name: no product-price claim publishes without an independent review
         run: python3 scripts/check_review_gate.py
         env:
