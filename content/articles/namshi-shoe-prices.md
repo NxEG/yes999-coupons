@@ -11,22 +11,22 @@ crumb: أسعار الأحذية في نمشي
 ## ماذا يقيس الرقم في هذا الجدول
 
 - السعر بالدرهم من متجر نمشي الإمارات، ومن صفحة المنتج نفسها.
-- صفحة المنتج تعرض سعرين: السعر الحالي بخط كبير، وسعر قبل التخفيض بخط أصغر مع نسبة تحسبها نمشي. الجدول يأخذ السعر الحالي فقط، ولا ينقل النسبة، لأنها تتحرك مع الرقم.
+- صفحة المنتج تعرض سعرين: السعر الحالي بخط كبير، وسعر قبل التخفيض بخط أصغر مع نسبة تحسبها نمشي. الجدول ينقل الرقمين كما تكتبهما الصفحة، ولا ينقل النسبة، لأنها تتحرك مع الرقم.
 - المقاس يظهر بعد اختياره، وقد يتغير السعر أو يتوفر لون دون آخر. السعر في الجدول هو الظاهر قبل اختيار المقاس.
 - صفحة المنتج تكتب تاريخ وصول متوقع؛ في قراءة 20 ديسمبر رأينا فيها «GET IT BY 22 DEC»، ولم نسجّل تاريخ الوصول في قراءة 27 ديسمبر. هذا تاريخ متجر لا وعد منا.
 
 ## الأسعار
 
-| السعر (درهم) · آخر تحقق 27 ديسمبر 2026 | الحذاء كما تكتبه نمشي | صفحة المنتج |
-|---|---|---|
-| 120 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
-| 147 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
-| 163 | Skechers white light blue Go Walk Joy for Women | [افتح](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
-| 168 | Adidas Galaxy 7 for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
-| 274 | Adidas Originals Handball Spezial for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
-| 380 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
-| 359 | Nike WHITE/WHITE Air Force 1 '07 for Men | [افتح](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
-| 480 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
+| السعر (درهم) · آخر تحقق 27 ديسمبر 2026 | قبل التخفيض كما تكتبه نمشي | الحذاء كما تكتبه نمشي | صفحة المنتج |
+|---|---|---|---|
+| 120 | 199 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
+| 147 | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
+| 163 | 259 | Skechers white light blue Go Walk Joy for Women | [افتح](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
+| 168 | 259 | Adidas Galaxy 7 for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
+| 274 | 499 | Adidas Originals Handball Spezial for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
+| 380 | 649 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
+| 359 | 629 | Nike WHITE/WHITE Air Force 1 '07 for Men | [افتح](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
+| 480 | 599 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
 
 **آخر تحقق لهذا الجدول: 27 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
@@ -38,7 +38,7 @@ crumb: أسعار الأحذية في نمشي
 - **بين 200 و400:** أديداس هاندبول سبشيال بـ274، وإير فورس 1 بـ359، ونايكي P-6000 بـ380.
 - **فوق 400:** أندر أرمور تريباس رين 6 بـ480، وهو الوحيد في هذه الفئة هنا.
 
-الفرق بين أرخص واحد وأغلى واحد 360 درهماً، والأغلى يساوي أربعة أمثال الأرخص تماماً. وأكبر حركة في هذه القراءة كانت هاندبول سبشيال: من 174 إلى 274. ومن يقرأ الأسماء يلاحظ أن الفرق ليس في الجودة وحدها: السلايد والصنادل قطعة صيفية بسيطة، وأندر أرمور حذاء تدريب بغرض رياضي.
+الثمانية كلهم معروضون الآن بأقل من سعرهم قبل التخفيض كما تكتبه صفحة المنتج، والفرق بين العمودين هو ما تعرضه نمشي في يوم القراءة، وليس حساباً منّا. والفرق بين أرخص واحد وأغلى واحد 360 درهماً، والأغلى يساوي أربعة أمثال الأرخص تماماً. وأكبر حركة في هذه القراءة كانت هاندبول سبشيال: من 174 إلى 274. ومن يقرأ الأسماء يلاحظ أن الفرق ليس في الجودة وحدها: السلايد والصنادل قطعة صيفية بسيطة، وأندر أرمور حذاء تدريب بغرض رياضي.
 
 ## أي نوع تحتاج
 

@@ -14,22 +14,22 @@ Shoes are the item whose price moves most on Namshi, because season, size and co
 ## What the number in the table measures
 
 - The price in dirhams from the Namshi UAE store, from the product page itself.
-- The product page shows two prices: the current one in large type, and a pre-reduction price in smaller type with a percentage Namshi calculates. The table takes the current price only, and does not carry the percentage, because it moves with the number.
+- The product page shows two prices: the current one in large type, and a pre-reduction price in smaller type with a percentage Namshi calculates. The table carries both figures as the page writes them, and does not carry the percentage, because it moves with the number.
 - The size appears once you select it, and the price can change or a colour can be unavailable. The price in the table is the one shown before selecting a size.
 - The product page states an expected arrival date; on the 20 December read we saw "GET IT BY 22 DEC", and we did not record an arrival date in the 27 December read. That is the store's date, not a promise from us.
 
 ## The prices
 
-| Price (AED) · last checked 27 Dec 2026 | The shoe as Namshi writes it | Product page |
-|---|---|---|
-| 120 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [Open](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
-| 147 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [Open](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
-| 163 | Skechers white light blue Go Walk Joy for Women | [Open](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
-| 168 | Adidas Galaxy 7 for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
-| 274 | Adidas Originals Handball Spezial for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
-| 380 | Nike P-6000 for Women | [Open](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
-| 359 | Nike WHITE/WHITE Air Force 1 '07 for Men | [Open](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
-| 480 | Under Armour Black Tribase Reign 6 for Men | [Open](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
+| Price (AED) · last checked 27 Dec 2026 | Before reduction, as Namshi writes it | The shoe as Namshi writes it | Product page |
+|---|---|---|---|
+| 120 | 199 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [Open](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
+| 147 | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [Open](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
+| 163 | 259 | Skechers white light blue Go Walk Joy for Women | [Open](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
+| 168 | 259 | Adidas Galaxy 7 for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
+| 274 | 499 | Adidas Originals Handball Spezial for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
+| 380 | 649 | Nike P-6000 for Women | [Open](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
+| 359 | 629 | Nike WHITE/WHITE Air Force 1 '07 for Men | [Open](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
+| 480 | 599 | Under Armour Black Tribase Reign 6 for Men | [Open](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
 
 **Last checked for this table: 27 December 2026.** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
@@ -41,7 +41,7 @@ The names are copied from the product pages, with the colour and the gender as N
 - **Between 200 and 400:** the Adidas Handball Spezial at 274, the Air Force 1 at 359 and the Nike P-6000 at 380.
 - **Above 400:** the Under Armour Tribase Reign 6 at 480, the only one in this band here.
 
-The gap between the cheapest and the dearest is 360 dirhams, and the dearest is exactly four times the cheapest. The biggest move in this read was the Handball Spezial, from 174 to 274. Reading the names shows the gap is not quality alone: the slide and the sandals are simple summer pieces, while the Under Armour is a training shoe with a sports purpose.
+All eight are offered below their before-reduction price as the product page writes it, and the difference between the two columns is what Namshi displays on the day of the read, not arithmetic of ours. The gap between the cheapest and the dearest is 360 dirhams, and the dearest is exactly four times the cheapest. The biggest move in this read was the Handball Spezial, from 174 to 274. Reading the names shows the gap is not quality alone: the slide and the sandals are simple summer pieces, while the Under Armour is a training shoe with a sports purpose.
 
 ## Which kind you need
 
