@@ -141,7 +141,25 @@ def main():
         if not ok:
             print(r.stdout, r.stderr)
         shutil.rmtree(d, ignore_errors=True)
-    print("%d case(s) wrong" % failures if failures else "all %d cases behave" % len(cases))
+    # A guard that reads the wrong base is not a guard. On 27 Dec 2026 the review gate ran
+    # in the deploy workflow without BASE_REF, so on a push it compared the pushed commit
+    # with origin/main - which already held that commit - and answered "no product-price
+    # page changed" for every price table, including one published minutes earlier. The
+    # guard existed, was called, and passed everything. This case reads the workflow.
+    wf = os.path.join(ROOT, ".github", "workflows", "pages.yml")
+    if os.path.exists(wf):
+        text = open(wf, encoding="utf-8").read()
+        for guard in ("check_review_gate.py", "check_mod.py", "check_sitemaps.py"):
+            step = text.split(guard, 1)
+            wired = len(step) == 2 and "BASE_REF:" in step[1].split("- name:", 1)[0]
+            failures += 0 if wired else 1
+            print("%-6s %-60s %s" % ("ok" if wired else "WRONG", guard + " gets BASE_REF",
+                                     "wired" if wired else "no BASE_REF in its step"))
+    else:
+        failures += 1
+        print("WRONG  pages.yml not found")
+
+    print("%d check(s) wrong" % failures if failures else "every check behaves")
     sys.exit(1 if failures else 0)
 
 

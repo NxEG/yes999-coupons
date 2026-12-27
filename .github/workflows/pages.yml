@@ -40,6 +40,13 @@ jobs:
         run: python3 tests/review_gate_cases.py
       - name: no product-price claim publishes without an independent review
         run: python3 scripts/check_review_gate.py
+        env:
+          # On a push, origin/main already holds the pushed commit, so the gate's own
+          # fallback compared the commit with itself and answered "no product-price page
+          # changed". It passed every price table on 27 Dec 2026, including one published
+          # minutes earlier. The base is the commit the site is serving, as the other
+          # guards already use.
+          BASE_REF: ${{ steps.base.outputs.base }}
       # mod moved twice in a day on 24 Dec 2026 without a character of text changing, and on
       # 26 Dec the guard failed a deploy over a source edit the reader never saw. It now reads
       # the built page, which is the copy a crawler gets.
@@ -58,6 +65,12 @@ jobs:
       # needs. On 24 Dec 2026 the structured-data workflow failed on 89a87b8 while
       # "deploy pages" succeeded on the same commit: a guard in another workflow is a
       # complaint, not a gate.
+      # The reads lived in data/price-reads.json and nothing read them: on 27 Dec 2026 the
+      # record held eight fresh reads while the article still carried 21 Dec prices, and no
+      # guard noticed. This compares the two on every deploy.
+      - name: the price pages carry the recorded reads
+        run: python3 scripts/apply_prices.py --check
+
       - name: structured data self-test (9 cases, 8 must fail)
         run: python3 tests/guard_cases.py
       - name: every page's structured data
