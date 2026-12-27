@@ -36,6 +36,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EVENT_BEFORE: ${{ github.event.before }}
+      # Two guards answered "did the page change?" with two definitions on 27 Dec 2026, so
+      # one commit could not pass both. They import scripts/content.py now; this holds that
+      # definition to both directions before either guard uses it.
+      - name: the shared content definition self-test (8 cases)
+        run: python3 tests/content_definition_cases.py
       - name: review gate self-test (6 cases)
         run: python3 tests/review_gate_cases.py
       - name: no product-price claim publishes without an independent review

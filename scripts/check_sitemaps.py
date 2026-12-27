@@ -21,6 +21,8 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+from content import content_hash  # the one definition of a page's own content
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
@@ -264,7 +266,10 @@ def main():
                                f"with no line in date_fixes.log")
                     print(f"FAIL: {loc} backwards {dm_prev} -> {dm_now}, not in date_fixes.log")
                 back += 1
-            body_moved = _without_date_modified(now_html) != _without_date_modified(prev_html)
+            # The same definition check_mod.py uses: text, not markup, not dates, not the
+            # related cards. Before this, removing a duplicated date from the code card read
+            # as "body changed" here and "no change" there, so one commit could not pass both.
+            body_moved = content_hash(now_html) != content_hash(prev_html)
             # dateModified has day precision, so a page that changes twice in one day
             # cannot move it a second time: it is already today. Fail only when the body
             # moved and the field is not today's date, which is the honest question.
