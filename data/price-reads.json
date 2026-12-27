@@ -80,6 +80,70 @@
    "was": null,
    "bank": "1249.00",
    "note": "no before-price shown on the page at this read; 1249.00 is 'Best Price with offers', not the shelf price"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
+   "status": 200,
+   "price": "120",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/",
+   "status": 200,
+   "price": "147",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/",
+   "status": 200,
+   "price": "163",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/",
+   "status": 200,
+   "price": "168",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/",
+   "status": 200,
+   "price": "274",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/",
+   "status": 200,
+   "price": "380",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/",
+   "status": 200,
+   "price": "359",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-shoe-prices",
+   "url": "https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/",
+   "status": 200,
+   "price": "480",
+   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

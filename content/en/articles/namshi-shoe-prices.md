@@ -1,7 +1,7 @@
 title: Namshi shoe prices: eight models in dirhams | YES999
-desc: Eight Namshi UAE shoe pages read on 20 December 2026: the selling price, the link for each model, and what the code does at checkout.
+desc: Eight Namshi UAE shoe pages read on 27 December 2026: the selling price, the link for each model, and what the code does at checkout.
 date: 2026-12-20
-mod: 2026-12-21
+mod: 2026-12-27
 cluster: namshi
 store: namshi
 crumb: Namshi shoe prices
@@ -9,39 +9,39 @@ alt: YES999 guide to shoe prices on Namshi: a shoe, a price tag and a cart
 blurb: Eight pairs, one read
 img: namshi-shoe-prices-en
 ---
-Shoes are the item whose price moves most on Namshi, because season, size and colour shift the number faster than anything else. This page is a price read, not a ranking: we opened the page of each of eight models on the Namshi UAE store on 20 December 2026 and copied the price shown there, with the link.
+Shoes are the item whose price moves most on Namshi, because season, size and colour shift the number faster than anything else. This page is a price read, not a ranking: we opened the page of each of eight models on the Namshi UAE store on 27 December 2026 and copied the price shown there, with the link.
 
 ## What the number in the table measures
 
 - The price in dirhams from the Namshi UAE store, from the product page itself.
 - The product page shows two prices: the current one in large type, and a pre-reduction price in smaller type with a percentage Namshi calculates. The table takes the current price only, and does not carry the percentage, because it moves with the number.
 - The size appears once you select it, and the price can change or a colour can be unavailable. The price in the table is the one shown before selecting a size.
-- The product page states an expected arrival date, and we saw "GET IT BY 22 DEC" on the day of the read. That is the store's date, not a promise from us.
+- The product page states an expected arrival date; on the 20 December read we saw "GET IT BY 22 DEC", and we did not record an arrival date in the 27 December read. That is the store's date, not a promise from us.
 
 ## The prices
 
-| Price (AED) · last checked 20 Dec 2026 | The shoe as Namshi writes it | Product page |
+| Price (AED) · last checked 27 Dec 2026 | The shoe as Namshi writes it | Product page |
 |---|---|---|
-| 115 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [Open](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
-| 129 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [Open](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
-| 154 | Skechers white light blue Go Walk Joy for Women | [Open](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
-| 156 | Adidas Galaxy 7 for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
-| 174 | Adidas Originals Handball Spezial for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
-| 325 | Nike P-6000 for Women | [Open](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
-| 341 | Nike WHITE/WHITE Air Force 1 '07 for Men | [Open](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
+| 120 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [Open](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
+| 147 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [Open](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
+| 163 | Skechers white light blue Go Walk Joy for Women | [Open](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
+| 168 | Adidas Galaxy 7 for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
+| 274 | Adidas Originals Handball Spezial for Men | [Open](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
+| 380 | Nike P-6000 for Women | [Open](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
+| 359 | Nike WHITE/WHITE Air Force 1 '07 for Men | [Open](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
 | 480 | Under Armour Black Tribase Reign 6 for Men | [Open](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
 
-**Last checked for this table: 20 December 2026.** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**Last checked for this table: 27 December 2026.** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the product pages, with the colour and the gender as Namshi writes them, so you can search the same name.
 
 ## What the numbers say
 
-- **Under 200 dirhams:** five of the eight. The Victori One slide at 115, the Aldo sandals at 129, the Skechers Go Walk Joy at 154, the Adidas Galaxy 7 at 156 and the Adidas Handball Spezial at 174. This band holds the everyday shoe, the sandal and the walking shoe.
-- **Between 300 and 350:** the Nike P-6000 at 325 and the Air Force 1 at 341.
+- **Under 200 dirhams:** four of the eight. The Victori One slide at 120, the Aldo sandals at 147, the Skechers Go Walk Joy at 163 and the Adidas Galaxy 7 at 168. This band holds the slide, the sandal, the walking shoe and the everyday sneaker.
+- **Between 200 and 400:** the Adidas Handball Spezial at 274, the Air Force 1 at 359 and the Nike P-6000 at 380.
 - **Above 400:** the Under Armour Tribase Reign 6 at 480, the only one in this band here.
 
-The gap between the cheapest and the dearest is 365 dirhams, more than three times the price. Reading the names shows the gap is not quality alone: the slide and the sandals are simple summer pieces, while the Under Armour is a training shoe with a sports purpose.
+The gap between the cheapest and the dearest is 360 dirhams, and the dearest is exactly four times the cheapest. The biggest move in this read was the Handball Spezial, from 174 to 274. Reading the names shows the gap is not quality alone: the slide and the sandals are simple summer pieces, while the Under Armour is a training shoe with a sports purpose.
 
 ## Which kind you need
 
@@ -78,7 +78,7 @@ We did not check whether every size is available for every model, nor the shippi
 
 ## Update
 
-The prices were read on 20 December 2026. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
+The prices were read on 27 December 2026, after a first read on 20 December. In the 27 December read seven of the eight moved up and one stayed put. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
 
 ::faq Are these the cheapest shoes on Namshi?|No. These are eight models covering the price bands and uses, not the whole store and not necessarily its cheapest.
 ::faq Why is the table price different from the crossed-out price on the product page?|Because the crossed-out figure is a pre-reduction price Namshi displays. The table takes the current price you pay.
