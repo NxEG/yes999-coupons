@@ -974,6 +974,20 @@
    "noon-grocery-saving-tips",
    "namshi-first-order-coupon-terms",
    "namshi-sizing-guide"
+  ],
+  "noon-gift-card-how-to-use": [
+   "noon-credits-expiry",
+   "noon-credits-withdrawal",
+   "noon-coupon-cashback-credits",
+   "how-to-use-yes999-noon",
+   "noon-payment-methods"
+  ],
+  "noon-credits-expiry": [
+   "noon-credits-withdrawal",
+   "noon-gift-card-how-to-use",
+   "noon-coupon-cashback-credits",
+   "noon-refunds-where-money-goes",
+   "noon-payment-methods"
   ]
  }
 }

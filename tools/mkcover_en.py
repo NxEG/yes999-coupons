@@ -3,6 +3,8 @@ sys.path.insert(0,'/downloads/yes999_v11');sys.path.insert(0,'/downloads/yes999_
 import render4
 
 TITLES={
+ 'noon-gift-card-how-to-use':'A noon <em>gift card</em>',
+ 'noon-credits-expiry':'Credits that <em>end</em>',
  'why-discount-code-not-working':'Why the <em>code</em> fails',
  'check-order-total-before-paying':'Read the <em>total</em> before you pay',
  'how-to-spot-a-real-discount':'Is the <em>discount</em> real?',
@@ -90,6 +92,8 @@ BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
 
 ICONS={
+ 'noon-gift-card-how-to-use':('giftcard','tag','check'),
+ 'noon-credits-expiry':('giftcard','hourglass','qmark'),
  'noon-order-tracking-statuses':('truck','clipboard','qmark'),
  'noon-refunds-where-money-goes':('receipt','return','bankcard'),
  'namshi-payment-methods':('bankcard','cart','tag'),
