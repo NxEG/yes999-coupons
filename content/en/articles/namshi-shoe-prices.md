@@ -31,7 +31,7 @@ Shoes are the item whose price moves most on Namshi, because season, size and co
 | 325 | «band» | 649 | Nike P-6000 for Women | [Open](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
 | 409 | «band» | 599 | Under Armour Black Tribase Reign 6 for Men | [Open](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
 
-**Price last checked: 27 December 2026, 12:59.** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**«checked».** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the product pages, with the colour and the gender as Namshi writes them, so you can search the same name.
 

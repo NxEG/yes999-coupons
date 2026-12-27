@@ -14,6 +14,7 @@ def url(p):return B+p
 DATE_FILE='data/page_dates.json'
 PINS_FILE='data/related_pins.json'
 import json as _json
+import datetime as _dt
 PINS=_json.load(open(PINS_FILE,encoding='utf-8')) if __import__('os').path.exists(PINS_FILE) else {'ar':{},'en':{}}
 try: DATES=json.load(open(DATE_FILE,encoding='utf-8'))
 except Exception: DATES={}
@@ -246,7 +247,28 @@ def band_cell(slug, price, lang='ar'):
             return ar if lang == 'ar' else en
     return ''
 
+# When the price table was actually read. The visible line is rendered from this file, and
+# a price page with no entry stops the build: a stamped time that comes from the template
+# would reassure a reader while the numbers under it are older than it claims.
+PRICE_CHECKED_FILE = 'data/price_checked.json'
+PRICE_CHECKED = _json.load(open(PRICE_CHECKED_FILE, encoding='utf-8'))['checked'] if __import__('os').path.exists(PRICE_CHECKED_FILE) else {}
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+def checked_line(slug, lang='ar'):
+    raw = PRICE_CHECKED.get(slug)
+    if not raw:
+        raise SystemExit('FAIL: %s has a price table but no read time in %s. Record when the '
+                         'prices were read; the build will not invent a date.'
+                         % (slug, PRICE_CHECKED_FILE))
+    dt = _dt.datetime.fromisoformat(raw)
+    if lang == 'ar':
+        return 'آخر فحص للسعر: %d %s %d — %02d:%02d' % (dt.day, AR_MONTHS[dt.month-1], dt.year, dt.hour, dt.minute)
+    return 'Price last checked: %d %s %d, %02d:%02d' % (dt.day, EN_MONTHS[dt.month-1], dt.year, dt.hour, dt.minute)
+
 def md(txt,st,slug_for_bands=None,lang='ar'):
+    if '«checked»' in txt:
+        txt=txt.replace('«checked»',checked_line(slug_for_bands,lang))
     out=[];fl=[];inl=False;toc=[]
     def cl():
         nonlocal inl

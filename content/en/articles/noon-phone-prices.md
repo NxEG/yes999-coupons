@@ -31,7 +31,7 @@ This page is not a ranking of the best phones. It is a price read. We opened the
 | 3,159.00 | «band» | Samsung Galaxy S25 Ultra AI Dual SIM Titanium Grey 12GB RAM 256GB 5G - Middle East Version | [Open](https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/) |
 | 4,489.00 | «band» | Apple iPhone 17 Pro Max 256 GB Cosmic Orange 5G (E-sim only) - Middle East Version | [Open](https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/) |
 
-**Price last checked: 27 December 2026, 12:59.** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**«checked».** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the product pages as they are written there, including the differences in style between one model and another, so you can search for the same name on Noon.
 

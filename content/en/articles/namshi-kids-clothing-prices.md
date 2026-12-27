@@ -31,7 +31,7 @@ Kids clothes are bought by the piece and settled by the size: a child outgrows t
 | 123 | Puma Kids Manchester City 25/26 Away Jersey | [Open](https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/) |
 | 164 | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [Open](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) |
 
-**Last checked for this table: 22 December 2026.** Prices move, and the piece page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**«checked».** Prices move, and the piece page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 ## What the numbers say
 

@@ -28,7 +28,7 @@ crumb: أسعار الأجهزة المنزلية الصغيرة
 | 699.00 | Philips All-in-1 Brew Drip Coffee Maker Up to 15 Cups with Built-In Grinder and Duo-Bean Container 1.25 L 1000 W HD7900/50 Black/Silver | [افتح](https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/) |
 | 1,268.00 | Philips Philips 5000 Series Dual Basket Airfryer 9 L 2750 W NA555/00 black | [افتح](https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/) |
 
-**آخر تحقق لهذا الجدول: 22 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة الجهاز هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
+**«checked».** الأسعار تتغير، ورقم صفحة الجهاز هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات الأجهزة، بما فيها تكرار كلمة Philips في اسمين، حتى تبحث بالاسم نفسه.
 

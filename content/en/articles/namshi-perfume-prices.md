@@ -32,7 +32,7 @@ Perfume is one of the hardest things to buy online: you cannot smell it before p
 | 720 | Lancome Idôle EDP - 100ml for Women | 100 ml | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
 | 810 | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 ml | [Open](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
 
-**Last checked for this table: 21 December 2026.** Prices move, and the perfume page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**«checked».** Prices move, and the perfume page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the perfume pages, with the size and the gender as Namshi writes them.
 

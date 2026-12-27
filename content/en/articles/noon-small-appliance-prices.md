@@ -31,7 +31,7 @@ Small appliances are the things people buy fast and regret fast: an iron, a kett
 | 699.00 | Philips All-in-1 Brew Drip Coffee Maker Up to 15 Cups with Built-In Grinder and Duo-Bean Container 1.25 L 1000 W HD7900/50 Black/Silver | [Open](https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/) |
 | 1,268.00 | Philips Philips 5000 Series Dual Basket Airfryer 9 L 2750 W NA555/00 black | [Open](https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/) |
 
-**Last checked for this table: 22 December 2026.** Prices move, and the appliance page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**«checked».** Prices move, and the appliance page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the appliance pages, including the doubled "Philips" in two of them, so you can search the same name.
 

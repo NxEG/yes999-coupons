@@ -28,7 +28,7 @@ crumb: أسعار الجوالات في نون
 | 3,159.00 | «band» | Samsung Galaxy S25 Ultra AI Dual SIM Titanium Grey 12GB RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/) |
 | 4,489.00 | «band» | Apple iPhone 17 Pro Max 256 GB Cosmic Orange 5G (E-sim only) - Middle East Version | [افتح](https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/) |
 
-**آخر فحص للسعر: 27 ديسمبر 2026 — 12:59.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
+**«checked».** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات المنتجات، بما فيها اختلافات الكتابة بين موديل وآخر، حتى تقدر تبحث بالاسم نفسه في نون.
 
