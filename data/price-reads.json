@@ -1,4 +1,13 @@
 {
  "note": "one record per product page per read: date, url, status. Written by the price refresh. A status of 403 counts toward the stop rule: more than a third of the requests in one refresh returning 403 means the refresh stops.",
- "reads": []
+ "reads": [
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/",
+   "status": 200,
+   "price": "929.00",
+   "note": "SAR, from the page's own price element; 1299.00 was the before-price and 829.00 the bank-offer price"
+  }
+ ]
 }
