@@ -180,8 +180,12 @@ MIN_COVERAGE = float(os.environ.get("SEO_MIN_COVERAGE", "95"))
 def main():
     base = _base_ref()
     label = base if base else "origin/main"
+    # Say which base it actually compared, not which one the workflow usually passes. In CI
+    # the base is the head of the last deploy that succeeded, so the comparison is between the
+    # bytes a reader is served and the bytes about to publish - the endpoints, not the commits
+    # in between. A run that passes a different BASE_REF must not print the old label.
     print(f"comparing against {label}"
-          + (" (github.event.before)" if base else " (no push base: this run has not committed yet)"))
+          + (" (the base given to this run)" if base else " (no push base: this run has not committed yet)"))
     bad = []
     warns = []
     back = 0
