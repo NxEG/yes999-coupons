@@ -1,7 +1,7 @@
 title: Small appliances on Noon: eight prices | YES999
 desc: Eight Philips small appliance pages on Noon Saudi Arabia read on 22 December 2026, with the price, the link for each, and what changes at checkout.
 date: 2026-12-22
-mod: 2026-12-22
+mod: 2026-12-27
 cluster: noon
 store: noon
 crumb: Small appliance prices
@@ -20,18 +20,18 @@ Small appliances are the things people buy fast and regret fast: an iron, a kett
 
 ## The prices
 
-| Price (SAR) · last checked 22 Dec 2026 | The appliance as Noon writes it | Appliance page |
-|---|---|---|
-| 65.00 | Philips Classic Dry Iron 1000 W HD1172 Grey | [Open](https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/) |
-| 133.00 | Philips 1000 Series 2-Slice Toaster With 6 Browning Settings, Two Wide Slots For A Variety Of Different Slices From Bread To Bagels 650 W HD2510/90/91 Grey | [Open](https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/) |
-| 134.00 | Philips 3000 Series Blender with 4 Star Blade Mill and MTP Sensor 1.9 L 450 W HR2041/10 White | [Open](https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/) |
-| 135.00 | Philips Electric Kettle 1.7 L 2200 W HD9350/92 grey/silver HD9350/92 | [Open](https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/) |
-| 176.00 | Philips Philips 3000 Series Hand blender 1000 W HR2560/00 black | [Open](https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/) |
-| 409.00 | Philips Airfryer L - Digital Interface, 13 Cooking Methods, 9 Preset Functions, Touchscreen, Rapid Air Technology, 4.2 L 1500 W NA229/00 Black | [Open](https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/) |
-| 699.00 | Philips All-in-1 Brew Drip Coffee Maker Up to 15 Cups with Built-In Grinder and Duo-Bean Container 1.25 L 1000 W HD7900/50 Black/Silver | [Open](https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/) |
-| 1,268.00 | Philips Philips 5000 Series Dual Basket Airfryer 9 L 2750 W NA555/00 black | [Open](https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/) |
+| Price (SAR) · «checked» | Band | The appliance as Noon writes it | Appliance page |
+|---|---|---|---|
+| 61 | «band» | Philips Classic Dry Iron 1000 W HD1172 Grey | [Open](https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/) |
+| 98 | «band» | Philips 1000 Series 2-Slice Toaster With 6 Browning Settings, Two Wide Slots For A Variety Of Different Slices From Bread To Bagels 650 W HD2510/90/91 Grey | [Open](https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/) |
+| 129 | «band» | Philips 3000 Series Blender with 4 Star Blade Mill and MTP Sensor 1.9 L 450 W HR2041/10 White | [Open](https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/) |
+| 132.21 | «band» | Philips Electric Kettle 1.7 L 2200 W HD9350/92 grey/silver HD9350/92 | [Open](https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/) |
+| 159.55 | «band» | Philips Philips 3000 Series Hand blender 1000 W HR2560/00 black | [Open](https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/) |
+| 349 | «band» | Philips Airfryer L - Digital Interface, 13 Cooking Methods, 9 Preset Functions, Touchscreen, Rapid Air Technology, 4.2 L 1500 W NA229/00 Black | [Open](https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/) |
+| 684.53 | «band» | Philips All-in-1 Brew Drip Coffee Maker Up to 15 Cups with Built-In Grinder and Duo-Bean Container 1.25 L 1000 W HD7900/50 Black/Silver | [Open](https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/) |
+| 1,369 | «band» | Philips Philips 5000 Series Dual Basket Airfryer 9 L 2750 W NA555/00 black | [Open](https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/) |
 
-**Last checked for this table: 22 December 2026.** Prices move, and the appliance page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**«checked».** Prices move, and the appliance page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the appliance pages, including the doubled "Philips" in two of them, so you can search the same name.
 

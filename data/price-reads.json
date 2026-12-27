@@ -90,7 +90,7 @@
    "was": "199",
    "bank": null,
    "read_at": "2026-12-27T12:59:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price both captured in the 12:59 read, from ProductPrice_value and ProductPrice_preReductionPrice; namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -101,7 +101,7 @@
    "was": "345",
    "bank": null,
    "read_at": "2026-12-27T12:59:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price both captured in the 12:59 read, from ProductPrice_value and ProductPrice_preReductionPrice; namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -112,7 +112,7 @@
    "was": "259",
    "bank": null,
    "read_at": "2026-12-27T12:59:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price both captured in the 12:59 read, from ProductPrice_value and ProductPrice_preReductionPrice; namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -123,7 +123,7 @@
    "was": "259",
    "bank": null,
    "read_at": "2026-12-27T13:12:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price were both captured in the 13:12 read, from ProductPrice_value and ProductPrice_preReductionPrice; the price was unchanged from the 12:59 read. namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -134,7 +134,7 @@
    "was": "499",
    "bank": null,
    "read_at": "2026-12-27T13:12:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price were both captured in the 13:12 read, from ProductPrice_value and ProductPrice_preReductionPrice; the price was unchanged from the 12:59 read. namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -145,7 +145,7 @@
    "was": "649",
    "bank": null,
    "read_at": "2026-12-27T13:12:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price were both captured in the 13:12 read, from ProductPrice_value and ProductPrice_preReductionPrice; the price was unchanged from the 12:59 read. namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -156,7 +156,7 @@
    "was": "629",
    "bank": null,
    "read_at": "2026-12-27T13:12:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price were both captured in the 13:12 read, from ProductPrice_value and ProductPrice_preReductionPrice; the price was unchanged from the 12:59 read. namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -167,7 +167,7 @@
    "was": "599",
    "bank": null,
    "read_at": "2026-12-27T13:12:00+02:00",
-   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+   "note": "price and before-price were both captured in the 13:12 read, from ProductPrice_value and ProductPrice_preReductionPrice; the price was unchanged from the 12:59 read. namshi has no 'best price with offers' element, so bank is null"
   },
   {
    "date": "2026-12-27",
@@ -256,6 +256,358 @@
    "bank": "4389.00",
    "read_at": "2026-12-27T13:01:00+02:00",
    "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/",
+   "status": 200,
+   "price": "61.00",
+   "was": null,
+   "bank": "51.85",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/",
+   "status": 200,
+   "price": "98.00",
+   "was": null,
+   "bank": "83.30",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/",
+   "status": 200,
+   "price": "129.00",
+   "was": null,
+   "bank": "109.65",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/",
+   "status": 200,
+   "price": "132.21",
+   "was": null,
+   "bank": "101.14",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/",
+   "status": 200,
+   "price": "159.55",
+   "was": null,
+   "bank": "135.62",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/",
+   "status": 200,
+   "price": "349.00",
+   "was": null,
+   "bank": "266.98",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/",
+   "status": 200,
+   "price": "684.53",
+   "was": null,
+   "bank": "584.53",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-small-appliance-prices",
+   "url": "https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/",
+   "status": 200,
+   "price": "1369.00",
+   "was": null,
+   "bank": "1132.10",
+   "read_at": "2026-12-27T13:20:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure shown beside the badge and must never be printed as the shelf price; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/",
+   "status": 200,
+   "price": "36.50",
+   "was": null,
+   "bank": "31.02",
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/",
+   "status": 200,
+   "price": "99.45",
+   "was": null,
+   "bank": "84.53",
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/",
+   "status": 200,
+   "price": "104.55",
+   "was": null,
+   "bank": "88.87",
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/",
+   "status": 200,
+   "price": "136.75",
+   "was": null,
+   "bank": "116.24",
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/",
+   "status": 200,
+   "price": "184.10",
+   "was": null,
+   "bank": "156.48",
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/",
+   "status": 200,
+   "price": "252.16",
+   "was": null,
+   "bank": "214.34",
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/",
+   "status": 200,
+   "price": "461.25",
+   "was": null,
+   "bank": "392.06",
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "price is the page's own structured-data offer price; bank is the 'Best Price with offers' figure; was is null because the page showed no before-price in this read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-lego-prices",
+   "url": "https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/",
+   "status": 200,
+   "price": null,
+   "was": null,
+   "bank": null,
+   "read_at": "2026-12-27T13:21:00+02:00",
+   "note": "could not read: the product page loads and the title renders, but no price appeared in the page's own structured data or in any price element, in two separate reads (12:53 and 13:21). Not a dead link; the row must not carry a number we did not read"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/",
+   "status": 200,
+   "price": "45",
+   "was": "50",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/",
+   "status": 200,
+   "price": "344",
+   "was": "485",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/",
+   "status": 200,
+   "price": "435",
+   "was": null,
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/",
+   "status": 200,
+   "price": "530",
+   "was": null,
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/",
+   "status": 200,
+   "price": "530",
+   "was": null,
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/",
+   "status": 200,
+   "price": "695",
+   "was": null,
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/",
+   "status": 200,
+   "price": "720",
+   "was": null,
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-perfume-prices",
+   "url": "https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/",
+   "status": 200,
+   "price": "810",
+   "was": null,
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-puma-kids-3-pack-ankle-socks/V9025FD2365F474077492V/p/",
+   "status": 200,
+   "price": "18",
+   "was": "49",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-styli-girls-winter-dropped-shoulder-hoodie-and-joggers-set-dark-pink/Z021319F811D85050811CZ/p/",
+   "status": 200,
+   "price": "55",
+   "was": "90",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-victor-and-jane-baby-girls-quilted-footed-onesies-2-piece-pack-with-bow-detail/ZCF21E43CE5533D8E16CFZ/p/",
+   "status": 200,
+   "price": "55",
+   "was": "85",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-adidas-al-ahly-h-jsy-y/VCA992A026F3BF217C2D5V/p/",
+   "status": 200,
+   "price": "90",
+   "was": "359",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-nike-kids-nsw-itz-french-terry-oversized-sweatshirt/V57D0A17E5CA6FC0FD529V/p/",
+   "status": 200,
+   "price": "98",
+   "was": "199",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-minoti-teen-boys-2-pack-pull-on-denim-shorts-blue-light-blue/ZA6A33785564F3EC16453Z/p/",
+   "status": 200,
+   "price": "104",
+   "was": "219",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/",
+   "status": 200,
+   "price": "123",
+   "was": "349",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "namshi-kids-clothing-prices",
+   "url": "https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/",
+   "status": 200,
+   "price": "156",
+   "was": "164",
+   "bank": null,
+   "read_at": "2026-12-27T13:22:00+02:00",
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

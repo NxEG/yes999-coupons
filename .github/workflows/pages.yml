@@ -98,6 +98,18 @@ jobs:
       - name: a build from the source reproduces the published bytes
         run: python3 scripts/check_build_reproduces.py
 
+      # A number on a price page must stand on its record: the price printed equals the
+      # record's price, the record carries a read_at, and the record is not older than the
+      # page it supports. Three failure modes, each proved on a copy before this was wired.
+      - name: every published price stands on its record
+        run: python3 scripts/check_prices_match_records.py
+
+      # A table read more than 24 hours ago must not ship as if it were today's price. Two
+      # ways out, both deliberate: read again, or withdraw the table and say the price has
+      # moved. Namshi moved inside two hours on 27 Dec 2026, so age is a property of the page.
+      - name: no price table older than a day ships as current
+        run: python3 scripts/check_price_age.py
+
       - name: structured data self-test (9 cases, 8 must fail)
         run: python3 tests/guard_cases.py
       - name: every page's structured data

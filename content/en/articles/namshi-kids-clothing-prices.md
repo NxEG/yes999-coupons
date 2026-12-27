@@ -1,7 +1,7 @@
 title: Namshi kids clothing: eight prices | YES999
 desc: Eight kids clothing pages on Namshi UAE read on 22 December 2026, with the price, the link for each piece, and how the size decides more than the price.
 date: 2026-12-22
-mod: 2026-12-22
+mod: 2026-12-27
 cluster: namshi
 store: namshi
 crumb: Kids clothing prices
@@ -20,18 +20,18 @@ Kids clothes are bought by the piece and settled by the size: a child outgrows t
 
 ## The prices
 
-| Price (AED) · last checked 22 Dec 2026 | The piece as Namshi writes it | Piece page |
-|---|---|---|
-| 18 | Puma pink / grey Kids 3 Pack Ankle Socks | [Open](https://www.namshi.com/uae-en/buy-puma-kids-3-pack-ankle-socks/V9025FD2365F474077492V/p/) |
-| 55 | Styli Girls Winter Dropped Shoulder Hoodie and Joggers Set - Dark Pink | [Open](https://www.namshi.com/uae-en/buy-styli-girls-winter-dropped-shoulder-hoodie-and-joggers-set-dark-pink/Z021319F811D85050811CZ/p/) |
-| 55 | Victor And Jane Baby Girls Quilted Footed Onesies 2-Piece Pack with Bow Detail | [Open](https://www.namshi.com/uae-en/buy-victor-and-jane-baby-girls-quilted-footed-onesies-2-piece-pack-with-bow-detail/ZCF21E43CE5533D8E16CFZ/p/) |
-| 90 | Adidas Al Ahly H JSY Y | [Open](https://www.namshi.com/uae-en/buy-adidas-al-ahly-h-jsy-y/VCA992A026F3BF217C2D5V/p/) |
-| 98 | Nike Kids Nsw Itz French Terry Oversized Sweatshirt | [Open](https://www.namshi.com/uae-en/buy-nike-kids-nsw-itz-french-terry-oversized-sweatshirt/V57D0A17E5CA6FC0FD529V/p/) |
-| 104 | Minoti Teen Boys 2-Pack Pull-On Denim Shorts - Blue & Light Blue | [Open](https://www.namshi.com/uae-en/buy-minoti-teen-boys-2-pack-pull-on-denim-shorts-blue-light-blue/ZA6A33785564F3EC16453Z/p/) |
-| 123 | Puma Kids Manchester City 25/26 Away Jersey | [Open](https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/) |
-| 164 | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [Open](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) |
+| Price (AED) · «checked» | Band | The piece as Namshi writes it | Piece page |
+|---|---|---|---|
+| 18 | «band» | Puma pink / grey Kids 3 Pack Ankle Socks | [Open](https://www.namshi.com/uae-en/buy-puma-kids-3-pack-ankle-socks/V9025FD2365F474077492V/p/) |
+| 55 | «band» | Styli Girls Winter Dropped Shoulder Hoodie and Joggers Set - Dark Pink | [Open](https://www.namshi.com/uae-en/buy-styli-girls-winter-dropped-shoulder-hoodie-and-joggers-set-dark-pink/Z021319F811D85050811CZ/p/) |
+| 55 | «band» | Victor And Jane Baby Girls Quilted Footed Onesies 2-Piece Pack with Bow Detail | [Open](https://www.namshi.com/uae-en/buy-victor-and-jane-baby-girls-quilted-footed-onesies-2-piece-pack-with-bow-detail/ZCF21E43CE5533D8E16CFZ/p/) |
+| 90 | «band» | Adidas Al Ahly H JSY Y | [Open](https://www.namshi.com/uae-en/buy-adidas-al-ahly-h-jsy-y/VCA992A026F3BF217C2D5V/p/) |
+| 98 | «band» | Nike Kids Nsw Itz French Terry Oversized Sweatshirt | [Open](https://www.namshi.com/uae-en/buy-nike-kids-nsw-itz-french-terry-oversized-sweatshirt/V57D0A17E5CA6FC0FD529V/p/) |
+| 104 | «band» | Minoti Teen Boys 2-Pack Pull-On Denim Shorts - Blue & Light Blue | [Open](https://www.namshi.com/uae-en/buy-minoti-teen-boys-2-pack-pull-on-denim-shorts-blue-light-blue/ZA6A33785564F3EC16453Z/p/) |
+| 123 | «band» | Puma Kids Manchester City 25/26 Away Jersey | [Open](https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/) |
+| 156 | «band» | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [Open](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) |
 
-**Last checked for this table: 22 December 2026.** Prices move, and the piece page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**«checked».** Prices move, and the piece page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 ## What the numbers say
 

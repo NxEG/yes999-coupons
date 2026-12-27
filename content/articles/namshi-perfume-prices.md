@@ -1,7 +1,7 @@
 title: أسعار العطور في نمشي: ثمانية عطور
 desc: قراءة يوم 21 ديسمبر 2026 لأسعار ثمانية عطور على نمشي الإمارات، مع الحجم وسعر المليلتر واللينك، وكيف يتغير الإجمالي مع الكود.
 date: 2026-12-21
-mod: 2026-12-21
+mod: 2026-12-27
 cluster: namshi
 store: namshi
 crumb: أسعار العطور في نمشي
@@ -18,18 +18,18 @@ crumb: أسعار العطور في نمشي
 
 ## الأسعار
 
-| السعر (درهم) · آخر تحقق 21 ديسمبر 2026 | العطر كما تكتبه نمشي | الحجم | صفحة العطر |
-|---|---|---|---|
-| 43 | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | مجموعة | [افتح](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) |
-| 398 | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) |
-| 435 | Armani Power of You Eau de Parfum 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) |
-| 530 | Lancome Idole EDP 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) |
-| 530 | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) |
-| 695 | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) |
-| 720 | Lancome Idôle EDP - 100ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
-| 810 | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 مل | [افتح](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
+| السعر (درهم) · «checked» | الفئة | العطر كما تكتبه نمشي | الحجم | صفحة العطر |
+|---|---|---|---|---|
+| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | مجموعة | [افتح](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) |
+| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) |
+| 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) |
+| 530 | «band» | Lancome Idole EDP 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) |
+| 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) |
+| 695 | «band» | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) |
+| 720 | «band» | Lancome Idôle EDP - 100ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
+| 810 | «band» | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 مل | [افتح](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
 
-**آخر تحقق لهذا الجدول: 21 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
+**«checked».** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات العطور، بالحجم والجنس كما تكتبهما نمشي.
 
