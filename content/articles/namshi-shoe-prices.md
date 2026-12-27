@@ -24,8 +24,8 @@ crumb: أسعار الأحذية في نمشي
 | 163 | 259 | Skechers white light blue Go Walk Joy for Women | [افتح](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
 | 168 | 259 | Adidas Galaxy 7 for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
 | 274 | 499 | Adidas Originals Handball Spezial for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
-| 380 | 649 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
 | 359 | 629 | Nike WHITE/WHITE Air Force 1 '07 for Men | [افتح](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
+| 380 | 649 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
 | 480 | 599 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
 
 **آخر تحقق لهذا الجدول: 27 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.

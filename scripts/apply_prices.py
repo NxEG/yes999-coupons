@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Put the recorded price reads into the price pages.
+"""Put the recorded price reads into the article sources, not into the built pages.
 
 data/price-reads.json is the record: one entry per product page per read, with the shelf
-price, the before-price and the best-price-with-offers figure. Until now nothing read it -
-the reads were logged, the page kept whatever number a person typed, and the two drifted
-apart in silence. On 27 Dec 2026 the article still carried 21 Dec prices while the record
-held eight fresh reads.
+price, the before-price and the best-price-with-offers figure. content/articles/*.md is the
+source, and build.py turns it into docs/.
 
-This writes the shelf price from the record into the row that links that product, in every
-page that links it. It touches only the first cell of that row (the price) and never the
-before-price or the offers figure, which the record keeps for a human to read.
+This script used to write the numbers straight into the built HTML. That left two sources of
+truth: on 27 Dec 2026 the published Namshi table was sorted by price while its source file was
+not, and the published phone table carried the 27 Dec reads while its source still carried the
+21 Dec ones. Any build from source would have silently restored the old numbers. It now writes
+the shelf price into the row that links that product, in the source file, and build.py produces
+the page from it. It touches only the price cell of that row, never the before-price or the
+offers figure, which the record keeps for a human to read.
 
 --dry-run prints what would change and writes nothing.
+--check exits 1 if any row disagrees with the record; writes nothing.
 """
+
 import argparse
 import glob
 import json
@@ -50,33 +54,29 @@ def main():
 
     reads = latest_reads()
     changed_total = 0
-    for path in sorted(glob.glob(os.path.join(ROOT, "docs", "**", "*.html"), recursive=True)):
-        html = open(path, encoding="utf-8").read()
+    # both languages: the English pages carry the same table and drift the same way
+    for path in sorted(glob.glob(os.path.join(ROOT, "content", "articles", "*.md"))
+                       + glob.glob(os.path.join(ROOT, "content", "en", "articles", "*.md"))):
         rel = os.path.relpath(path, ROOT)
-        out = html
-        changed = 0
-        for tr in rows(html):
-            url = re.search(r'href="(https://www\.noon\.com/[^"]+)"', tr)
-            if not url or url.group(1) not in reads:
-                continue
-            want = reads[url.group(1)]["price"]
-            cell = re.search(r"<td>([\d,.]+)</td>", tr)
-            if not cell:
-                continue
-            # keep the page's own number style: a row written with a thousands separator
-            # keeps one, so a price update stays a price change and is not a reformat
-            if "," in cell.group(1):
-                want = "{:,.2f}".format(float(want))
-            if cell.group(1) == want:
-                continue
-            new_tr = tr.replace("<td>%s</td>" % cell.group(1), "<td>%s</td>" % want, 1)
-            out = out.replace(tr, new_tr, 1)
-            changed += 1
-            print("%s  %s -> %s" % (rel, cell.group(1), want))
+        src = open(path, encoding="utf-8").read()
+        out_lines, changed = [], 0
+        for line in src.splitlines(True):
+            if line.startswith("|"):
+                url = re.search(r"\]\((https://www\.noon\.com/[^)]+)\)", line)
+                cell = re.match(r"\| *([\d,.]+) *\|", line)
+                if url and cell and url.group(1) in reads:
+                    want = reads[url.group(1)]["price"]
+                    if "," in cell.group(1):
+                        want = "{:,.2f}".format(float(want))
+                    if cell.group(1) != want:
+                        line = line.replace("| %s |" % cell.group(1), "| %s |" % want, 1)
+                        changed += 1
+                        print("%s  %s -> %s" % (rel, cell.group(1), want))
+            out_lines.append(line)
         if changed:
             changed_total += changed
             if not (args.dry_run or args.check):
-                open(path, "w", encoding="utf-8").write(out)
+                open(path, "w", encoding="utf-8").write("".join(out_lines))
     if args.check:
         print("%d row(s) disagree with data/price-reads.json" % changed_total)
         return 1 if changed_total else 0
