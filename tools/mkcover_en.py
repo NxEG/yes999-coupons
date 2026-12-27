@@ -80,6 +80,11 @@ TITLES={
  'noon-gift-shopping-guide':'Start from the <em>person</em>',
  'noon-home-appliances-guide':'Measure, then <em>choose</em>',
  'namshi-kids-clothing-guide':'Height, not <em>age</em> alone',
+ 'namshi-sportswear-guide':'Pick by <em>activity</em>',
+ 'namshi-modest-fashion-guide':'Fabric <em>first</em>',
+ 'noon-beauty-shopping-guide':'Authenticity <em>first</em>',
+ 'noon-furniture-home-decor-guide':'Measure, then <em>look</em>',
+ 'how-to-use-yes999-namshi':'Basket, code, <em>total</em>',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
@@ -155,6 +160,11 @@ ICONS={
  'noon-gift-shopping-guide':('gift','tag','check'),
  'noon-home-appliances-guide':('washer','tape','tag'),
  'namshi-kids-clothing-guide':('kidstee','tape','scale'),
+ 'namshi-sportswear-guide':('dumbbell','shirt','shoe'),
+ 'namshi-modest-fashion-guide':('dress','tape','tag'),
+ 'noon-beauty-shopping-guide':('lipstick','perfume','tag'),
+ 'noon-furniture-home-decor-guide':('sofa','tape','tag'),
+ 'how-to-use-yes999-namshi':('cart','tag','check'),
 }
 def ensure(slug):
     # an article with no cover entry in the Arabic data gets one, so the English
