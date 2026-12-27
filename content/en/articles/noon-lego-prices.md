@@ -26,10 +26,12 @@ LEGO is where price is easiest to get wrong: a set costing three times another c
 | 99.45 | «band» | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | [Open](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) |
 | 104.55 | «band» | LEGO Botanicals Petite Sunny Bouquet, Toy Flowers Set 10347 (Age 9+, 373 Pieces) | 373 | [Open](https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/) |
 | 136.75 | «band» | LEGO Fortnite Supply Llama Video Game Character Toy 77071 (Age 12+, 691 Pieces) | 691 | [Open](https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/) |
-| — | «band» | LEGO Speed Champions Ferrari SF90 XX Stradale Sports Car 77254 (Age 9+, 339 Pieces) | 339 | [Open](https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/) |
+| — not available | «band» | LEGO Speed Champions Ferrari SF90 XX Stradale Sports Car 77254 (Age 9+, 339 Pieces) | 339 | [Open](https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/) |
 | 184.10 | «band» | LEGO Classic Large Creative Brick Box Building Toy Set Holiday Gift 10698 (Age 4-99, 790 Pieces) | 790 | [Open](https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/) |
 | 252.16 | «band» | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | [Open](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) |
 | 461.25 | «band» | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | [Open](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) |
+
+en
 
 **«checked».** Prices move, and the set page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
