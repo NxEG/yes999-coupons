@@ -17,28 +17,25 @@ crumb: أسعار الأحذية في نمشي
 
 ## الأسعار
 
-| السعر (درهم) · آخر تحقق 27 ديسمبر 2026 | قبل التخفيض كما تكتبه نمشي | الحذاء كما تكتبه نمشي | صفحة المنتج |
-|---|---|---|---|
-| 120 | 199 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
-| 147 | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
-| 163 | 259 | Skechers white light blue Go Walk Joy for Women | [افتح](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
-| 168 | 259 | Adidas Galaxy 7 for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
-| 274 | 499 | Adidas Originals Handball Spezial for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
-| 359 | 629 | Nike WHITE/WHITE Air Force 1 '07 for Men | [افتح](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
-| 380 | 649 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
-| 480 | 599 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
+| السعر (درهم) · آخر تحقق 27 ديسمبر 2026 — 12:59 | الفئة | قبل التخفيض كما تكتبه نمشي | الحذاء كما تكتبه نمشي | صفحة المنتج |
+|---|---|---|---|---|
+| 115 | «band» | 199 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
+| 147 | «band» | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |
+| 154 | «band» | 259 | Skechers white light blue Go Walk Joy for Women | [افتح](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) |
+| 168 | «band» | 259 | Adidas Galaxy 7 for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) |
+| 274 | «band» | 499 | Adidas Originals Handball Spezial for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) |
+| 359 | «band» | 629 | Nike WHITE/WHITE Air Force 1 '07 for Men | [افتح](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) |
+| 325 | «band» | 649 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) |
+| 409 | «band» | 599 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) |
 
-**آخر تحقق لهذا الجدول: 27 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
+**آخر فحص للسعر: 27 ديسمبر 2026 — 12:59.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات المنتجات، باللون والجنس كما تكتبهما نمشي، حتى تبحث بالاسم نفسه.
 
 ## ما تقوله الأرقام
 
-- **تحت 200 درهم:** أربعة من الثمانية. فيكتوري ون سلايد بـ120، وألدو صنادل بـ147، وسكتشرز جو ووك جوي بـ163، وأديداس جالاكسي 7 بـ168. هذه الفئة فيها السلايد والصنادل وحذاء المشي والحذاء اليومي.
-- **بين 200 و400:** أديداس هاندبول سبشيال بـ274، وإير فورس 1 بـ359، ونايكي P-6000 بـ380.
-- **فوق 400:** أندر أرمور تريباس رين 6 بـ480، وهو الوحيد في هذه الفئة هنا.
 
-الثمانية كلهم معروضون الآن بأقل من سعرهم قبل التخفيض كما تكتبه صفحة المنتج، والفرق بين العمودين هو ما تعرضه نمشي في يوم القراءة، وليس حساباً منّا. والفرق بين أرخص واحد وأغلى واحد 360 درهماً، والأغلى يساوي أربعة أمثال الأرخص تماماً. وأكبر حركة في هذه القراءة كانت هاندبول سبشيال: من 174 إلى 274. ومن يقرأ الأسماء يلاحظ أن الفرق ليس في الجودة وحدها: السلايد والصنادل قطعة صيفية بسيطة، وأندر أرمور حذاء تدريب بغرض رياضي.
+الجدول مرتّب من الأرخص إلى الأغلى، وعمود الفئة يقسمه بحدود ثابتة لا تتحرك مع السعر. الثمانية معروضون الآن بأقل من سعرهم قبل التخفيض كما تكتبه صفحة المنتج، والفرق بين العمودين هو ما تعرضه نمشي في يوم القراءة، وليس حساباً منّا. ومن يقرأ الأسماء يلاحظ أن الفرق ليس في الجودة وحدها: السلايد والصنادل قطعة صيفية بسيطة، وأندر أرمور حذاء تدريب بغرض رياضي.
 
 ## أي نوع تحتاج
 
@@ -75,7 +72,7 @@ crumb: أسعار الأحذية في نمشي
 
 ## تحديث
 
-الأسعار مقروءة يوم 27 ديسمبر 2026، بعد قراءة أولى في 20 ديسمبر. في قراءة 27 ديسمبر تحرك سبعة من الثمانية لأعلى وثبت واحد. نعيد القراءة كل سبعة أيام ونحدّث ما تغير. إن اختلف الرقم في اللينك فصفحة نمشي هي الصحيحة، لا هذا الجدول.
+الأسعار مقروءة يوم 27 ديسمبر 2026، بعد قراءة أولى في 20 ديسمبر. نعيد القراءة كل سبعة أيام ونحدّث ما تغير. إن اختلف الرقم في اللينك فصفحة نمشي هي الصحيحة، لا هذا الجدول.
 
 ::faq هل هذه أرخص أحذية في نمشي؟|لا. هذه ثمانية موديلات تغطي الفئات والاستخدامات، وليست كل المتجر ولا أرخصه.
 ::faq لماذا السعر في الجدول مختلف عن السعر المشطوب في صفحة المنتج؟|لأن السعر المشطوب هو سعر قبل التخفيض تعرضه نمشي. الجدول يأخذ السعر الحالي الذي تدفعه.

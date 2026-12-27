@@ -217,7 +217,36 @@ def store_links(st):
     if st in('noon','both'):L+=[('نون السعودية','https://www.noon.com/saudi-ar/'),('نون الإمارات','https://www.noon.com/uae-ar/')]
     if st in('namshi','both'):L+=[('نمشي السعودية','https://www.namshi.com/saudi-ar/'),('نمشي الإمارات','https://www.namshi.com/uae-ar/')]
     return ''.join(f'<a class="btn ghost" href="{u}" rel="sponsored nofollow noopener" target="_blank">تسوق من {t}</a>' for t,u in L)
-def md(txt,st):
+# Fixed, declared price bands. Not computed from the spread of the day's prices: a band
+# that moves when a price moves is the same problem as a sentence that does. Declared here,
+# per article, so the table column and the reader see the same rule every day.
+PRICE_BANDS = {
+    'noon-phone-prices': [(1000, 'أقل من 1,000', 'under 1,000'),
+                          (2000, '1,000 إلى 2,000', '1,000 to 2,000'),
+                          (3000, '2,000 إلى 3,000', '2,000 to 3,000'),
+                          (None, 'أكثر من 3,000', 'above 3,000')],
+    'namshi-shoe-prices': [(200, 'أقل من 200', 'under 200'),
+                           (400, '200 إلى 400', '200 to 400'),
+                           (None, 'أكثر من 400', 'above 400')],
+}
+
+def _num(cell):
+    t = re.sub(r'[^0-9.]', '', cell)
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+def band_cell(slug, price, lang='ar'):
+    bands = PRICE_BANDS.get(slug)
+    if not bands:
+        return ''
+    for limit, ar, en in bands:
+        if limit is None or price < limit:
+            return ar if lang == 'ar' else en
+    return ''
+
+def md(txt,st,slug_for_bands=None,lang='ar'):
     out=[];fl=[];inl=False;toc=[]
     def cl():
         nonlocal inl
@@ -237,6 +266,9 @@ def md(txt,st):
             if not out or not out[-1].startswith('<tr') and not out[-1]=='<table>':
                 if not (out and out[-1].startswith('<tr')):out.append('<table>')
             tag='th' if out[-1]=='<table>' else 'td'
+            if tag=='td' and any(c=='«band»' for c in cells):
+                pv=_num(cells[0]) if cells else None
+                cells=[band_cell(slug_for_bands,pv,lang) if c=='«band»' else c for c in cells]
             out.append('<tr>'+''.join(f'<{tag}>{inline(c)}</{tag}>' for c in cells)+'</tr>')
         elif ln.startswith('::cta'):cl();out.append(cta(st))
         elif ln.startswith('::stores'):cl();out.append('<p>'+store_links(st)+'</p>')
@@ -293,7 +325,7 @@ for a in arts:
         _rl=('<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in _rel])) if _rel else ''
         h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}{_rl}</article>'''
         page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
-    body,fl,toc=md(a['b'],st)
+    body,fl,toc=md(a['b'],st,a['slug'],'ar')
     fh=''
     if fl:
         fh,fs=faqs(fl);sch.append(fs)
@@ -374,7 +406,7 @@ for a in EN_ARTS:
     p=EN_PREFIX+f"/blog/{a['slug']}/";EN_URLS.append(p)
     dc=ard_en(a.get('mod',a['date']))
     imn=a.get('img',a['slug'])
-    body,fl,toc=md(a['b'],a.get('store','both'))
+    body,fl,toc=md(a['b'],a.get('store','both'),a['slug'],'en')
     fh=''
     if fl: fh,_=faqs(fl,lang='en')
     tc=f'<details class="toc"><summary>{UI["en"]["toc"]}</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
