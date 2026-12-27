@@ -50,6 +50,36 @@
    "was": "1699.00",
    "bank": "849.00",
    "note": "44% off; 849.00 is 'Best Price with offers', not the shelf price"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/",
+   "status": 200,
+   "price": "4489.00",
+   "was": "5699.00",
+   "bank": "4389.00",
+   "note": "21% off; 4389.00 is 'Best Price with offers', not the shelf price"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/",
+   "status": 200,
+   "price": "2499.00",
+   "was": "2799.00",
+   "bank": "2399.00",
+   "note": "10% off; 2399.00 is 'Best Price with offers', not the shelf price"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/",
+   "status": 200,
+   "price": "1349.00",
+   "was": null,
+   "bank": "1249.00",
+   "note": "no before-price shown on the page at this read; 1249.00 is 'Best Price with offers', not the shelf price"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
