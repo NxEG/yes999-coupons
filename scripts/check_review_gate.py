@@ -149,7 +149,9 @@ def main():
                 continue
             text = article_text(open(p, encoding="utf-8").read())
             ok, why = qualifies(text)
+            raw = hashlib.sha256(open(p, "rb").read()).hexdigest()
             print("%s  %s%s" % (content_hash(text), rel_path(p), "  [%s]" % why if ok else ""))
+            print("   file_sha256 %s  (%d bytes)" % (raw, os.path.getsize(p)))
         return 0
 
     base = args.base or _base_ref()
@@ -167,20 +169,26 @@ def main():
             continue
         seen += 1
         h = content_hash(text)
+        raw_h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        # A reviewer who hashes the file itself gets a different digest from one who hashes
+        # the text the gate reads, and on 27 Dec 2026 that cost a review round: the sizes
+        # matched to the byte while the hashes could not. Either digest proves the same
+        # bytes, so a verdict recorded against either one counts.
         entry = next((e for e in manifest.get(rel, [])
-                      if e.get("content_sha256") == h and e.get("verdict") == "pass"
+                      if e.get("content_sha256") in (h, raw_h) and e.get("verdict") == "pass"
                       and e.get("reviewer") and e.get("evidence_message_id")), None)
         if entry:
             print("PASS %s - reviewed %s by %s" % (rel, entry.get("reviewed_at", "?"),
                                                    entry["reviewer"]))
         else:
-            needs.append((rel, h, why))
+            needs.append((rel, h, raw_h, why))
 
     if needs:
-        for rel, h, why in needs:
+        for rel, h, raw_h, why in needs:
             print("FAIL: %s changed and carries %s, but no independent review passed this text"
                   % (rel, why))
-            print("      record the verdict in review/approved.json with content_sha256 %s" % h)
+            print("      content_sha256 (the visible text the gate reads): %s" % h)
+            print("      file_sha256    (the raw bytes on disk):             %s" % raw_h)
         print("%d product-price page(s) need review before this can publish" % len(needs))
         sys.exit(1)
     print("%d product-price page(s) changed, all reviewed" % seen if seen
