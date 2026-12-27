@@ -6,6 +6,7 @@ history. The coupon case matters as much as the failure cases: if the gate fires
 daily coupon work it will be loosened, and a loosened gate protects nothing.
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -164,6 +165,33 @@ def main():
     # with origin/main - which already held that commit - and answered "no product-price
     # page changed" for every price table, including one published minutes earlier. The
     # guard existed, was called, and passed everything. This case reads the workflow.
+    # A gate with a narrow scope is not a failing gate - it is a gate that says "fine" about
+    # what it never looked at. On 27 Dec 2026 every English price page sat outside it because
+    # MONEY carried the Arabic currency words and the ISO codes but not "riyals". This case
+    # reads every currency form the site actually writes out of the repo and requires the gate
+    # to recognise each one, so a currency nobody added to MONEY fails here instead of
+    # publishing without a review.
+    import glob as _glob
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location("gate", os.path.join(ROOT, "scripts", "check_review_gate.py"))
+    _gate = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_gate)
+    forms = set()
+    for _p in _glob.glob(os.path.join(ROOT, "docs", "**", "*.html"), recursive=True):
+        _t = _gate.article_text(open(_p, encoding="utf-8").read())
+        for _m in re.finditer(r"\d[\d,.]*\s*([^\s\d,.،؛]{1,12})", _t):
+            _w = _m.group(1).strip("()[]<>«»\"'")
+            if re.fullmatch(r"(ريال\w*|درهم\w*|دولار\w*|جنيه\w*|SAR|AED|USD|EGP|\$|"
+                            r"riyals?|dirhams?|dollars?|pounds?)", _w, re.I):
+                forms.add(_w)
+    uncovered = [f for f in sorted(forms)
+                 if not _gate.qualifies("سعر iPhone 17 في نون 4,299 %s ومدة الاسترداد 14 يومًا." % f)[0]]
+    failures += 0 if not uncovered else 1
+    print("%-6s %-60s %s" % ("ok" if not uncovered else "WRONG",
+                             "every currency form the site writes is in the gate's scope",
+                             "%d forms covered" % len(forms) if not uncovered
+                             else "not recognised: %s" % uncovered))
+
     wf = os.path.join(ROOT, ".github", "workflows", "pages.yml")
     if os.path.exists(wf):
         text = open(wf, encoding="utf-8").read()

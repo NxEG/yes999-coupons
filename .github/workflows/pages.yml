@@ -47,6 +47,19 @@ jobs:
           # minutes earlier. The base is the commit the site is serving, as the other
           # guards already use.
           BASE_REF: ${{ steps.base.outputs.base }}
+      # A page may not state a date that contradicts its own dateModified. On 27 Dec 2026 the
+      # same date edit was made in six places on one page and one was missed on its English
+      # twin: the eye does not scale, counting does. scripts/check_page_dates.py is the
+      # reviewer's file, unchanged; it is given the pages this deploy actually changed.
+      - name: every date on a changed page is the page's own date
+        run: |
+          set -e
+          files=$(git diff --name-only "$BASE_REF" -- docs | grep -E '\.html$' || true)
+          if [ -z "$files" ]; then echo "no changed page"; exit 0; fi
+          python3 scripts/check_page_dates.py $files
+        env:
+          BASE_REF: ${{ steps.base.outputs.base }}
+
       # mod moved twice in a day on 24 Dec 2026 without a character of text changing, and on
       # 26 Dec the guard failed a deploy over a source edit the reader never saw. It now reads
       # the built page, which is the copy a crawler gets.

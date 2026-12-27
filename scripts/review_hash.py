@@ -13,6 +13,7 @@ immediately instead of after a review round.
 Usage: python3 scripts/review_hash.py [--commit REF] path [path ...]
 """
 import argparse
+import hashlib
 import importlib.util
 import os
 import subprocess
@@ -43,7 +44,11 @@ def main():
     for path in args.paths:
         raw = blob(sha, path)
         text = gate.article_text(raw.decode("utf-8"))
-        print("%s  %7d bytes  %s" % (gate.content_hash(text), len(raw), path))
+        print(path)
+        print("  file_sha256    %s  (%d bytes)   <- the one a verdict is recorded against"
+              % (hashlib.sha256(raw).hexdigest(), len(raw)))
+        print("  content_sha256 %s               (the visible text, information only)"
+              % gate.content_hash(text))
     return 0
 
 

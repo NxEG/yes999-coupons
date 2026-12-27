@@ -49,7 +49,7 @@ MANIFEST = os.path.join(ROOT, "review", "approved.json")
 # published with no review at all while its Arabic twin waited for one.
 MONEY = re.compile(
     r"(?:\$|USD|SAR|EGP|AED|﷼)\s?[\d٠-٩][\d,.٠-٩]*"
-    r"|[\d٠-٩][\d,.٠-٩]*\s?(?:\$|USD|SAR|EGP|AED|﷼|دولار|ريال|جنيه|riyals?|dirhams?)", re.I)
+    r"|[\d٠-٩][\d,.٠-٩]*\s?(?:\$|USD|SAR|EGP|AED|﷼|دولار|ريال|درهم|جنيه|ريالاً|درهماً|riyals?|dirhams?)", re.I)
 PRICE_WORD = re.compile(r"سعر|بكام|price", re.I)
 # A fee is not a product price. On 23 Dec 2026 this gate stopped six pages that were all
 # shipping, delivery, cash-on-delivery and checkout-total pages: the store's fee is not the
