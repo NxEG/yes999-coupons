@@ -73,9 +73,16 @@ def _base_ref():
 
 
 def _reference_blob(rel, base):
+    """The page's bytes at the base commit, or None when the base does not have it.
+
+    Bytes, not text: a price can move inside JSON-LD offers without one visible character
+    changing, and a change test that reads the visible text cannot see it. On 27 Dec 2026
+    that made the gate answer "no product-price page changed" for exactly the edit it
+    exists to stop.
+    """
     for ref in ([base] if base else ["origin/main", "HEAD"]):
         r = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (ref, rel)],
-                           capture_output=True, text=True)
+                           capture_output=True)
         if r.returncode == 0:
             return r.stdout
     return None
@@ -164,18 +171,25 @@ def main():
         ok, why = qualifies(text)
         if not ok:
             continue
+        raw = open(p, "rb").read()
         prev = _reference_blob(rel, base)
-        if prev is not None and article_text(prev) == text:
+        if prev is not None and prev == raw:
             continue
         seen += 1
         h = content_hash(text)
-        raw_h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        raw_h = hashlib.sha256(raw).hexdigest()
         # A reviewer who hashes the file itself gets a different digest from one who hashes
         # the text the gate reads, and on 27 Dec 2026 that cost a review round: the sizes
         # matched to the byte while the hashes could not. Either digest proves the same
         # bytes, so a verdict recorded against either one counts.
+        # The verdict must be against the file's bytes, never against the visible text:
+        # a price can move inside JSON-LD offers or og:description without one visible
+        # character changing, so a text-only signature would wave a hidden price change
+        # through. The text hash is printed so a reviewer can see whether the change was
+        # wording or structure; it is not a key that opens this gate.
         entry = next((e for e in manifest.get(rel, [])
-                      if e.get("content_sha256") in (h, raw_h) and e.get("verdict") == "pass"
+                      if (e.get("file_sha256") or e.get("content_sha256")) == raw_h
+                      and e.get("verdict") == "pass"
                       and e.get("reviewer") and e.get("evidence_message_id")), None)
         if entry:
             print("PASS %s - reviewed %s by %s" % (rel, entry.get("reviewed_at", "?"),

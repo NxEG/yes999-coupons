@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GATE = os.path.join(ROOT, "scripts", "check_review_gate.py")
 
-PRODUCT_PRICE = """<html><body><article>
+PRODUCT_PRICE = """<html><head><script type="application/ld+json">{"@type": "Product", "name": "iPhone 17", "offers": {"@type": "Offer", "price": "4499", "priceCurrency": "SAR"}}</script></head><body><article>
 <h1>سعر iPhone 17 في نون</h1>
 <p>سعر iPhone 17 في نون 4,299 ريال، ومدة الاسترداد 14 يومًا من يوم الاستلام.</p>
 </article></body></html>"""
@@ -66,7 +66,12 @@ def approval(d, rel, sha):
 
 
 def current_hash(d, rel):
-    return sh(["python3", GATE, "--hash", rel], d).stdout.strip().split()[0]
+    # the verdict is recorded against the file's bytes, so take the file_sha256 line
+    out = sh(["python3", GATE, "--hash", rel], d).stdout
+    for line in out.splitlines():
+        if "file_sha256" in line:
+            return line.split("file_sha256", 1)[1].split()[0]
+    raise SystemExit("no file_sha256 line for %s" % rel)
 
 
 cases = []
@@ -93,11 +98,24 @@ def _(d, base):
     return d, base
 
 
-@case("the same change, approved with the text's own hash", False)
+@case("the same change, approved with the file's own hash", False)
 def _(d, base):
     with open(os.path.join(d, "docs/blog/phone/index.html"), "a", encoding="utf-8") as f:
         f.write("<p>وسعره في أمازون 4,499 ريال.</p>")
     approval(d, "docs/blog/phone/index.html", current_hash(d, "docs/blog/phone/index.html"))
+    return d, base
+
+
+@case("a price moves only inside JSON-LD, so no visible word changes", True)
+def _(d, base):
+    # This is why the verdict is recorded against the file's bytes and not the visible text:
+    # the reader sees the same sentence, the structured data carries a new price, and a
+    # text-only signature would let it through.
+    p = os.path.join(d, "docs/blog/phone/index.html")
+    approval(d, "docs/blog/phone/index.html", current_hash(d, "docs/blog/phone/index.html"))
+    html = open(p, encoding="utf-8").read()
+    assert '"price": "4499"' in html, "fixture lost its offers.price"
+    open(p, "w", encoding="utf-8").write(html.replace('"price": "4499"', '"price": "3999"'))
     return d, base
 
 
