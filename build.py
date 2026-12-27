@@ -55,7 +55,7 @@ PG=json.load(open('data/pages_meta.json',encoding='utf-8'))
 def hero(slug,alt):
     return f'<figure class="hero-img"><img src="{B}/assets/posts/{slug}.webp" srcset="{B}/assets/posts/{slug}-600.webp 600w, {B}/assets/posts/{slug}.webp 1200w" sizes="(min-width:900px) 800px, 100vw" width="1200" height="630" alt="{E(alt)}" fetchpriority="high" decoding="async"></figure>'
 def codecard(ds):
-    return f'<div class="codecard"><div class="cc-t"><span class="cc-k">كود الخصم</span><bdi class="code cc-code">YES999</bdi><span class="cc-d">آخر تحديث: <bdi>{ds}</bdi></span><span class="cc-h">الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.</span></div><button class="btn lg" data-copy type="button">انسخ الكود</button></div>'
+    return f'<div class="codecard"><div class="cc-t"><span class="cc-k">كود الخصم</span><bdi class="code cc-code">YES999</bdi><span class="cc-h">الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.</span></div><button class="btn lg" data-copy type="button">انسخ الكود</button></div>'
 def postcard(slug,eager=False):
     m=PM.get(slug,{})
     img=f'<img src="{B}/assets/posts/{slug}-600.webp" srcset="{B}/assets/posts/{slug}-600.webp 600w, {B}/assets/posts/{slug}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(m.get("card_alt",m.get("alt","")))}"'+(' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"')+'>'
@@ -353,7 +353,7 @@ page('/',HM['title'],HM['desc'],home,[ORG,WS,fs],sbar='none')
 # ---------- English pages ----------
 def codecard_en(ds):
     U=UI['en']
-    return f'<div class="codecard"><div class="cc-t"><span class="cc-k">{U["cc_k"]}</span><bdi class="code cc-code">YES999</bdi><span class="cc-d">{U["cc_d"]}<bdi>{ds}</bdi></span><span class="cc-h">{U["cc_h"]}</span></div><button class="btn lg" data-copy type="button">{U["copy"]}</button></div>'
+    return f'<div class="codecard"><div class="cc-t"><span class="cc-k">{U["cc_k"]}</span><bdi class="code cc-code">YES999</bdi><span class="cc-h">{U["cc_h"]}</span></div><button class="btn lg" data-copy type="button">{U["copy"]}</button></div>'
 def cta_en():
     U=UI['en']
     return f'<div class="cta-inline"><p>{U["cta_p"]}</p><button class="btn" data-copy type="button">{U["copy"]}</button></div>'
