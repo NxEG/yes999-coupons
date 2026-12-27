@@ -112,6 +112,16 @@ jobs:
       - name: no price table older than a day ships as current
         run: python3 scripts/check_price_age.py
 
+      # On 27 Dec 2026 the refresh read 48 product pages between 12:59 and 13:22 and the
+      # record took 56 reads for that day. Every guard above passed, because none of them
+      # counted reads. A cap written in a note is not a limit: the writer is
+      # scripts/refresh_prices.py, which plans the day's slice and refuses to record more
+      # than the allowance or a burst inside one hour. This holds the record to it.
+      - name: price-read guard self-test (5 cases, 2 must fail)
+        run: python3 tests/price_read_cases.py
+      - name: the day's price reads stay inside the cap and out of one burst
+        run: python3 scripts/check_price_reads.py
+
       - name: structured data self-test (9 cases, 8 must fail)
         run: python3 tests/guard_cases.py
       - name: every page's structured data
