@@ -10,6 +10,16 @@
    "was": "1299.00",
    "bank": "829.00",
    "note": "price is what the page offers for sale; was is the before-price; bank is the 'best price with offers' figure, which is not the shelf price and must never be printed as one"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/",
+   "status": 200,
+   "price": "1298.00",
+   "was": "1599.00",
+   "bank": "1198.00",
+   "note": "shelf price 1298.00 with 18% off; 1599.00 is the before-price; 1198.00 is 'Best Price with offers', not the shelf price"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
