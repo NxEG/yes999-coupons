@@ -24,6 +24,8 @@ import os
 import re
 import sys
 
+from content import price_cell, same_price
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "data", "price-reads.json")
 
@@ -66,9 +68,8 @@ def main():
                 cell = re.match(r"\| *([\d,.]+) *\|", line)
                 if url and cell and url.group(1) in reads:
                     want = reads[url.group(1)]["price"]
-                    if "," in cell.group(1):
-                        want = "{:,.2f}".format(float(want))
-                    if cell.group(1) != want:
+                    if not same_price(cell.group(1), want):
+                        want = price_cell(want, cell.group(1))
                         line = line.replace("| %s |" % cell.group(1), "| %s |" % want, 1)
                         changed += 1
                         print("%s  %s -> %s" % (rel, cell.group(1), want))

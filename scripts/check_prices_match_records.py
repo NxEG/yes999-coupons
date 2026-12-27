@@ -14,16 +14,12 @@ by hand. This is the machine version, and it checks three things per published r
 """
 import argparse, json, os, re, sys, glob, datetime
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from content import price_value  # noqa: E402
+
 MONTHS = {"يناير":1,"فبراير":2,"مارس":3,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"أغسطس":8,
           "سبتمبر":9,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12}
 DATE_IN_TEXT = re.compile(r'(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})')
-
-
-def num(s):
-    try:
-        return float(re.sub(r'[^0-9.]', '', s))
-    except ValueError:
-        return None
 
 
 def page_date(html):
@@ -43,7 +39,7 @@ def rows(html):
         cells = re.findall(r'<td>(.*?)</td>', row, re.S)
         if len(cells) < 2:
             continue
-        price = num(re.sub(r'<[^>]+>', '', cells[0]))
+        price = price_value(re.sub(r'<[^>]+>', '', cells[0]))
         link = re.search(r'href="(https://www\.(?:noon|namshi)\.com[^"]+)"', row)
         if price is None or not link:
             continue
@@ -85,7 +81,7 @@ def main():
             if not rec.get('read_at'):
                 bad.append((f, 'record for %s has no read_at' % url))
                 continue
-            rp = num(str(rec.get('price', '')))
+            rp = price_value(str(rec.get('price', '')))
             if rp is None or abs(rp - price) > 0.005:
                 bad.append((f, 'published %.2f but the record says %s (%s)'
                             % (price, rec.get('price'), url)))

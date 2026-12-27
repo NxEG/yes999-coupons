@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from content import content_hash  # noqa: E402
+from content import price_cell, price_value, same_price  # noqa: E402
 
 PAGE = """<html><head></head><body><main><article>
 <h1>عنوان المقال</h1>
@@ -75,6 +76,32 @@ def main():
         ok = ok and good
         print("%-4s %-45s %s" % ("ok" if good else "FAIL", name,
                                  "changed" if got else "no change"))
+    # One definition of "the same price" for the two guards that compare a table cell with
+    # the record. On 27 Dec 2026 they disagreed on ten rows over a trailing .00 and the
+    # deploy stopped for a number that had not moved.
+    price_cases = [
+        ("1,369 states the record's 1369.00", "1,369", "1369.00", True),
+        ("61 states the record's 61.00", "61", "61.00", True),
+        ("132.21 states the record's 132.21", "132.21", "132.21", True),
+        ("61 does not state 65.00", "61", "65.00", False),
+        ("1,369 does not state 1,396", "1,369", "1396.00", False),
+    ]
+    for name, cell, record, want in price_cases:
+        good = same_price(cell, record) == want
+        ok = ok and good
+        print("%-4s %-45s %s" % ("ok" if good else "FAIL", name,
+                                 "same" if want else "different"))
+    shape_cases = [
+        ("a whole value in a comma column keeps the comma", "1369.00", "1,369", "1,369"),
+        ("a whole value in a plain column loses .00", "61.00", "61", "61"),
+        ("a decimal value keeps its decimals", "684.53", "684.53", "684.53"),
+        ("a new decimal in a comma column gets two", "132.2", "1,369", "132.20"),
+    ]
+    for name, record, like, want in shape_cases:
+        got = price_cell(record, like)
+        good = got == want
+        ok = ok and good
+        print("%-4s %-45s %s" % ("ok" if good else "FAIL", name, got))
     for script in ("check_mod.py", "check_sitemaps.py"):
         src = open(os.path.join(ROOT, "scripts", script), encoding="utf-8").read()
         if re.search(r"^def (visible_text|content_hash|_drop_related)\(", src, re.M):

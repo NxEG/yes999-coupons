@@ -94,3 +94,44 @@ def content_text(html):
 
 def content_hash(html):
     return hashlib.sha256(content_text(html).encode("utf-8")).hexdigest()
+
+
+def price_value(text):
+    """The number a price cell states, or None.
+
+    A table writes `1,369` where the record writes `1369.00`, and both state one price. On
+    27 Dec 2026 apply_prices.py compared those two strings, reported ten rows that disagreed
+    with the record, and blocked a deploy over a trailing `.00` - while
+    check_prices_match_records.py compared the values on the same rows and found nothing.
+    Two guards answering the same question with two definitions is the defect this module
+    exists for.
+    """
+    s = re.sub(r"[^0-9.]", "", text or "")
+    if not s or s.count(".") > 1:
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def same_price(a, b):
+    """Do these two cells state the same price? Formatting is not a price difference."""
+    va, vb = price_value(a), price_value(b)
+    return va is not None and vb is not None and va == vb
+
+
+def price_cell(record_price, like):
+    """Write the record's price in the shape the cell already uses.
+
+    Whole values lose the trailing zeros and keep the thousands separator the column has,
+    so applying a fresh read never changes how the table reads, only the number.
+    """
+    v = price_value(record_price)
+    if v is None:
+        return record_price
+    comma = "," in (like or "")
+    whole = v == int(v)
+    if comma:
+        return "{:,.0f}".format(v) if whole else "{:,.2f}".format(v)
+    return "%d" % int(v) if whole else "%.2f" % v
