@@ -99,7 +99,12 @@ def _without_date_modified(html):
     # The related-article cards show other articles' titles, so editing a title rewrote
     # them everywhere and moved dates that had no reader-visible reason to move. The
     # article is what this compares, not its neighbours.
-    html = re.sub(r'<h2>(?:مقالات ذات صلة|Related guides)</h2>\s*<div class="pcg">.*?</div>\s*(?:</article>)?',
+    # Strip the whole shelf, not just its first card: the old pattern stopped at the first
+    # nested </div>, so the remaining cards stayed in the compared body and any related-card
+    # edit moved a date that had no reader-visible reason to move. Both languages end the
+    # shelf with the disclosure line, so that is the boundary (the English shelf is a <ul>,
+    # which the old pattern never matched at all).
+    html = re.sub(r'<h2>(?:مقالات ذات صلة|Related guides)</h2>.*?(?=<p class="disc-line">)',
                   " ", html, flags=re.S)
     # The language switch and its hreflang tags appear the day an article is mirrored.
     # They are navigation, not content: mirroring an article must not move the date of
