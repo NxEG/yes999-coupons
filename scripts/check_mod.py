@@ -49,7 +49,7 @@ def repo_root():
     return r.stdout.strip() if r.returncode == 0 else os.getcwd()
 
 
-RELATED_HEAD = re.compile(r"<h2[^>]*>\s*مقالات ذات صلة\s*</h2>", re.I)
+RELATED_HEAD = re.compile(r"<h2[^>]*>\s*(?:مقالات ذات صلة|Related guides)\s*</h2>", re.I)
 
 
 def _drop_related(body):
@@ -69,7 +69,14 @@ def _drop_related(body):
     rest = body[m.start():]
     open_div = rest.find('<div class="pcg"')
     if open_div < 0:
-        return head
+        # The English shelf is a <ul> of links, not the Arabic .pcg grid, so it never matched
+        # and stayed inside the hash: publishing one new English article looked like a text
+        # change on every English neighbour. Same defect the sitemap guard had.
+        ul = rest.find("<ul")
+        if ul < 0:
+            return head
+        end = rest.find("</ul>", ul)
+        return head + (rest[end + 5:] if end >= 0 else "")
     depth = 0
     i = open_div
     while i < len(rest):
