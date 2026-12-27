@@ -1,4 +1,35 @@
 {
-  "note": "A claim about the price of a named product at a named store publishes only after an independent reviewer passed exactly this text. The hash is of the page's visible text; scripts/check_review_gate.py prints it with --hash. See review/README.md.",
-  "pages": {}
+ "note": "A claim about the price of a named product at a named store publishes only after an independent reviewer passed exactly these bytes. file_sha256 is the digest of the page file as it sits in the repo; scripts/review_hash.py prints it for any commit. The visible-text digest is printed beside it for information and is not a key. See review/README.md.",
+ "pages": {
+  "docs/blog/namshi-shoe-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2026-12-27T11:53:00+02:00",
+    "evidence_message_id": "agentmsg-01MAVENWSKW2KDSDGFZ3FQQSBS",
+    "file_sha256": "edc6ec16277ea9f440e9d73fdcaa4b41deeda7df41913381cf5a2273888b9b74",
+    "bytes": 29682
+   }
+  ],
+  "docs/en/blog/namshi-shoe-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2026-12-27T11:53:00+02:00",
+    "evidence_message_id": "agentmsg-01MAVENWSKW2KDSDGFZ3FQQSBS",
+    "file_sha256": "b8f4dfa6a95a49a5c68c84737e789e39765ea907e004d67e36261fc7ec5faef9",
+    "bytes": 22216
+   }
+  ],
+  "docs/blog/noon-phone-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2026-12-27T11:57:00+02:00",
+    "evidence_message_id": "agentmsg-01MAVEXS69YCP46979PCAJAWXM",
+    "file_sha256": "7c953ef7acb06dc453f374964ba31ee5359263d317bd35a7431b92d3f42bf9cb",
+    "bytes": 33806
+   }
+  ]
+ }
 }

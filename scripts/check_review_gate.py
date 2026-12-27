@@ -44,9 +44,12 @@ def _root():
 ROOT = _root()
 MANIFEST = os.path.join(ROOT, "review", "approved.json")
 
+# The English pages spell the currency out - "4,489 riyals", "13 dirhams" - and until
+# 27 Dec 2026 those words were missing here, so every /en/ price page was out of scope and
+# published with no review at all while its Arabic twin waited for one.
 MONEY = re.compile(
-    r"(?:\$|USD|SAR|EGP|﷼)\s?[\d٠-٩][\d,.٠-٩]*"
-    r"|[\d٠-٩][\d,.٠-٩]*\s?(?:\$|USD|SAR|EGP|﷼|دولار|ريال|جنيه)", re.I)
+    r"(?:\$|USD|SAR|EGP|AED|﷼)\s?[\d٠-٩][\d,.٠-٩]*"
+    r"|[\d٠-٩][\d,.٠-٩]*\s?(?:\$|USD|SAR|EGP|AED|﷼|دولار|ريال|جنيه|riyals?|dirhams?)", re.I)
 PRICE_WORD = re.compile(r"سعر|بكام|price", re.I)
 # A fee is not a product price. On 23 Dec 2026 this gate stopped six pages that were all
 # shipping, delivery, cash-on-delivery and checkout-total pages: the store's fee is not the
