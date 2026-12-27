@@ -20,6 +20,36 @@
    "was": "1599.00",
    "bank": "1198.00",
    "note": "shelf price 1298.00 with 18% off; 1599.00 is the before-price; 1198.00 is 'Best Price with offers', not the shelf price"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/",
+   "status": 200,
+   "price": "3159.00",
+   "was": "5399.00",
+   "bank": "3059.00",
+   "note": "41% off; 3059.00 is 'Best Price with offers', not the shelf price"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/",
+   "status": 200,
+   "price": "999.00",
+   "was": "1299.00",
+   "bank": "899.00",
+   "note": "23% off; 899.00 is 'Best Price with offers', not the shelf price"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/",
+   "status": 200,
+   "price": "949.00",
+   "was": "1699.00",
+   "bank": "849.00",
+   "note": "44% off; 849.00 is 'Best Price with offers', not the shelf price"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
