@@ -7,7 +7,10 @@
    "url": "https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/",
    "status": 200,
    "price": "929.00",
-   "note": "SAR, from the page's own price element; 1299.00 was the before-price and 829.00 the bank-offer price"
+   "was": "1299.00",
+   "bank": "829.00",
+   "note": "price is what the page offers for sale; was is the before-price; bank is the 'best price with offers' figure, which is not the shelf price and must never be printed as one"
   }
- ]
+ ],
+ "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
 }
