@@ -86,11 +86,11 @@
    "article": "namshi-shoe-prices",
    "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
    "status": 200,
-   "price": "120",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
+   "price": "115",
    "was": "199",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T12:59:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
   },
   {
    "date": "2026-12-27",
@@ -98,21 +98,21 @@
    "url": "https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/",
    "status": 200,
    "price": "147",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
    "was": "345",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T12:59:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
   },
   {
    "date": "2026-12-27",
    "article": "namshi-shoe-prices",
    "url": "https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/",
    "status": 200,
-   "price": "163",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
+   "price": "154",
    "was": "259",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T12:59:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
   },
   {
    "date": "2026-12-27",
@@ -120,10 +120,10 @@
    "url": "https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/",
    "status": 200,
    "price": "168",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
    "was": "259",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T13:12:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
   },
   {
    "date": "2026-12-27",
@@ -131,21 +131,21 @@
    "url": "https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/",
    "status": 200,
    "price": "274",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
    "was": "499",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T13:12:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
   },
   {
    "date": "2026-12-27",
    "article": "namshi-shoe-prices",
    "url": "https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/",
    "status": 200,
-   "price": "380",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
+   "price": "325",
    "was": "649",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T13:12:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
   },
   {
    "date": "2026-12-27",
@@ -153,21 +153,109 @@
    "url": "https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/",
    "status": 200,
    "price": "359",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
    "was": "629",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T13:12:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
   },
   {
    "date": "2026-12-27",
    "article": "namshi-shoe-prices",
    "url": "https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/",
    "status": 200,
-   "price": "480",
-   "how": "cloud browser, config-h, product page loaded, price taken from the page's own Product/Offer structured data (priceCurrency AED, availability InStock)",
+   "price": "409",
    "was": "599",
    "bank": null,
-   "note": "price is ProductPrice_value, the figure the page sells at; was is ProductPrice_preReductionPrice, the before-price the page shows; no 'best price with offers' element exists on the page, so bank is null and was not guessed. Both reads agree: the visible element and the page's own structured data give the same price."
+   "read_at": "2026-12-27T13:12:00+02:00",
+   "note": "price is ProductPrice_value, was is ProductPrice_preReductionPrice, both read from the product page's own elements; namshi shows no 'best price with offers' element, so bank is null and was not guessed"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/",
+   "status": 200,
+   "price": "929.00",
+   "was": "1299.00",
+   "bank": "829.00",
+   "read_at": "2026-12-27T13:00:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/",
+   "status": 200,
+   "price": "949.00",
+   "was": "1699.00",
+   "bank": "849.00",
+   "read_at": "2026-12-27T13:00:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/",
+   "status": 200,
+   "price": "1014.20",
+   "was": "1299.00",
+   "bank": "914.20",
+   "read_at": "2026-12-27T13:00:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/",
+   "status": 200,
+   "price": "1298.00",
+   "was": "1599.00",
+   "bank": "1198.00",
+   "read_at": "2026-12-27T13:00:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/",
+   "status": 200,
+   "price": "1349.00",
+   "was": null,
+   "bank": "1249.00",
+   "read_at": "2026-12-27T13:00:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/",
+   "status": 200,
+   "price": "2499.00",
+   "was": "2799.00",
+   "bank": "2399.00",
+   "read_at": "2026-12-27T13:01:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/",
+   "status": 200,
+   "price": "3159.00",
+   "was": "5399.00",
+   "bank": "3059.00",
+   "read_at": "2026-12-27T13:01:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
+  },
+  {
+   "date": "2026-12-27",
+   "article": "noon-phone-prices",
+   "url": "https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/",
+   "status": 200,
+   "price": "4489.00",
+   "was": "5699.00",
+   "bank": "4389.00",
+   "read_at": "2026-12-27T13:01:00+02:00",
+   "note": "price is the page's own structured-data offer price, read from the product page; bank is the 'Best Price with offers' figure the page shows beside the badge and must never be printed as the shelf price; was is the page's before-price, null when the page shows none"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

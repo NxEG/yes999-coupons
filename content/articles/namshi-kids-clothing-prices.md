@@ -28,7 +28,7 @@ crumb: أسعار ملابس الأطفال في نمشي
 | 123 | Puma Kids Manchester City 25/26 Away Jersey | [افتح](https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/) |
 | 164 | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [افتح](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) |
 
-**«checked».** الأسعار تتغير، ورقم صفحة القطعة هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
+**آخر تحقق لهذا الجدول: 22 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة القطعة هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 ## ما تقوله الأرقام
 

@@ -31,7 +31,7 @@ LEGO is where price is easiest to get wrong: a set costing three times another c
 | 252.16 | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | [Open](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) |
 | 461.25 | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | [Open](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) |
 
-**«checked».** Prices move, and the set page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+**Last checked for this table: 21 December 2026.** Prices move, and the set page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the set pages, with the age range and piece count as Noon writes them.
 

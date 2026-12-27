@@ -247,24 +247,53 @@ def band_cell(slug, price, lang='ar'):
             return ar if lang == 'ar' else en
     return ''
 
-# When the price table was actually read. The visible line is rendered from this file, and
-# a price page with no entry stops the build: a stamped time that comes from the template
-# would reassure a reader while the numbers under it are older than it claims.
-PRICE_CHECKED_FILE = 'data/price_checked.json'
-PRICE_CHECKED = _json.load(open(PRICE_CHECKED_FILE, encoding='utf-8'))['checked'] if __import__('os').path.exists(PRICE_CHECKED_FILE) else {}
+# When the price table was actually read. The visible line is rendered from the read records
+# themselves (max read_at for that article), never from a date written in the markdown: a
+# stamped time that comes from the template would reassure a reader while the numbers under
+# it are older than it claims. A price page with no record stops the build.
+READS = _json.load(open('data/price-reads.json', encoding='utf-8'))['reads'] if __import__('os').path.exists('data/price-reads.json') else []
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
+def last_read(slug):
+    stamps = [r['read_at'] for r in READS if r.get('article') == slug and r.get('read_at')]
+    if not stamps:
+        raise SystemExit('FAIL: %s has no read record with a read_at in data/price-reads.json. '
+                         'Record the read; the build will not invent a time.' % slug)
+    return _dt.datetime.fromisoformat(max(stamps))
+
 def checked_line(slug, lang='ar'):
-    raw = PRICE_CHECKED.get(slug)
-    if not raw:
-        raise SystemExit('FAIL: %s has a price table but no read time in %s. Record when the '
-                         'prices were read; the build will not invent a date.'
-                         % (slug, PRICE_CHECKED_FILE))
-    dt = _dt.datetime.fromisoformat(raw)
+    dt = last_read(slug)
     if lang == 'ar':
         return 'آخر فحص للسعر: %d %s %d — %02d:%02d' % (dt.day, AR_MONTHS[dt.month-1], dt.year, dt.hour, dt.minute)
     return 'Price last checked: %d %s %d, %02d:%02d' % (dt.day, EN_MONTHS[dt.month-1], dt.year, dt.hour, dt.minute)
+
+
+def sort_price_rows(html):
+    """Sort a price table's rows by the price in the first cell, at build time.
+
+    The order is a fact about the numbers, not a decision to be typed by hand: on 27 Dec 2026
+    a price edit left the shoe table reading 359 above 325 while the page promised it ran
+    from the cheapest to the dearest. Sorting here makes that impossible.
+    """
+    def one(m):
+        inner = m.group(1)
+        rows = re.findall(r'<tr>.*?</tr>', inner, re.S)
+        if len(rows) < 3:
+            return m.group(0)
+        head = [r for r in rows if '<th' in r]
+        body = [r for r in rows if '<th' not in r]
+        def key(r):
+            c = re.search(r'<td>([^<]*)</td>', r)
+            t = re.sub(r'[^0-9.]', '', c.group(1)) if c else ''
+            try:
+                return float(t)
+            except ValueError:
+                return 1e18
+        if not body or sum(1 for r in body if key(r) < 1e17) < 3:
+            return m.group(0)
+        return '<table>' + ''.join(head) + ''.join(sorted(body, key=key)) + '</table>'
+    return re.sub(r'<table>(.*?)</table>', one, html, flags=re.S)
 
 def md(txt,st,slug_for_bands=None,lang='ar'):
     if '«checked»' in txt:
@@ -303,7 +332,7 @@ def md(txt,st,slug_for_bands=None,lang='ar'):
     s='\n'.join(out)
     # close tables
     s=re.sub(r'((?:<tr>.*?</tr>\n?)+)',lambda m:m.group(1)+'</table>',s)
-    return s,fl,toc
+    return sort_price_rows(s),fl,toc
 def inline(t):
     t=E(t)
     t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)

@@ -29,7 +29,7 @@ crumb: أسعار العطور في نمشي
 | 720 | Lancome Idôle EDP - 100ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
 | 810 | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 مل | [افتح](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
 
-**«checked».** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
+**آخر تحقق لهذا الجدول: 21 ديسمبر 2026.** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات العطور، بالحجم والجنس كما تكتبهما نمشي.
 
