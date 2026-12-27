@@ -229,6 +229,18 @@ PRICE_BANDS = {
     'namshi-shoe-prices': [(200, 'أقل من 200', 'under 200'),
                            (400, '200 إلى 400', '200 to 400'),
                            (None, 'أكثر من 400', 'above 400')],
+    'noon-lego-prices': [(100, 'أقل من 100', 'under 100'),
+                         (250, '100 إلى 250', '100 to 250'),
+                         (None, 'أكثر من 250', 'above 250')],
+    'namshi-perfume-prices': [(100, 'أقل من 100', 'under 100'),
+                              (400, '100 إلى 400', '100 to 400'),
+                              (None, 'أكثر من 400', 'above 400')],
+    'namshi-kids-clothing-prices': [(50, 'أقل من 50', 'under 50'),
+                                    (120, '50 إلى 120', '50 to 120'),
+                                    (None, 'أكثر من 120', 'above 120')],
+    'noon-small-appliance-prices': [(100, 'أقل من 100', 'under 100'),
+                                    (400, '100 إلى 400', '100 to 400'),
+                                    (None, 'أكثر من 400', 'above 400')],
 }
 
 def _num(cell):
@@ -242,6 +254,8 @@ def band_cell(slug, price, lang='ar'):
     bands = PRICE_BANDS.get(slug)
     if not bands:
         return ''
+    if price is None:
+        return '—'
     for limit, ar, en in bands:
         if limit is None or price < limit:
             return ar if lang == 'ar' else en
@@ -255,27 +269,42 @@ READS = _json.load(open('data/price-reads.json', encoding='utf-8'))['reads'] if 
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
-def last_read(slug):
-    stamps = [r['read_at'] for r in READS if r.get('article') == slug and r.get('read_at')]
+def read_stamps(slug):
+    stamps = sorted(r['read_at'] for r in READS if r.get('article') == slug and r.get('read_at'))
     if not stamps:
         raise SystemExit('FAIL: %s has no read record with a read_at in data/price-reads.json. '
                          'Record the read; the build will not invent a time.' % slug)
-    return _dt.datetime.fromisoformat(max(stamps))
+    return [_dt.datetime.fromisoformat(x) for x in stamps]
+
+def read_date(slug, lang='ar'):
+    d = read_stamps(slug)[0]
+    if lang == 'ar':
+        return '%d %s %d' % (d.day, AR_MONTHS[d.month - 1], d.year)
+    return '%d %s %d' % (d.day, EN_MONTHS[d.month - 1], d.year)
 
 def checked_line(slug, lang='ar'):
-    dt = last_read(slug)
-    if lang == 'ar':
-        return 'آخر فحص للسعر: %d %s %d — %02d:%02d' % (dt.day, AR_MONTHS[dt.month-1], dt.year, dt.hour, dt.minute)
-    return 'Price last checked: %d %s %d, %02d:%02d' % (dt.day, EN_MONTHS[dt.month-1], dt.year, dt.hour, dt.minute)
+    """The line says the OLDEST read in the table, not the newest.
 
+    On 27 Dec 2026 three Namshi rows were read at 12:59 and five at 13:12; printing 13:12
+    told the reader the whole table was that fresh, which it was not. The oldest read is the
+    binding one. A spread of more than an hour is printed as a range, so the line never
+    claims more freshness than the stalest row has.
+    """
+    stamps = read_stamps(slug)
+    first, last = stamps[0], stamps[-1]
+    fmt = ('%d %s %d — %02d:%02d' if lang == 'ar' else '%d %s %d, %02d:%02d')
+    months = AR_MONTHS if lang == 'ar' else EN_MONTHS
+    def one(d):
+        return fmt % (d.day, months[d.month - 1], d.year, d.hour, d.minute)
+    if (last - first).total_seconds() > 3600:
+        if lang == 'ar':
+            return 'آخر فحص للسعر: من %s إلى %s' % (one(first), one(last))
+        return 'Price last checked: between %s and %s' % (one(first), one(last))
+    head = 'آخر فحص للسعر: ' if lang == 'ar' else 'Price last checked: '
+    return head + one(first)
 
 def sort_price_rows(html):
-    """Sort a price table's rows by the price in the first cell, at build time.
-
-    The order is a fact about the numbers, not a decision to be typed by hand: on 27 Dec 2026
-    a price edit left the shoe table reading 359 above 325 while the page promised it ran
-    from the cheapest to the dearest. Sorting here makes that impossible.
-    """
+    """Sort a price table's rows by the price in the first cell, at build time."""
     def one(m):
         inner = m.group(1)
         rows = re.findall(r'<tr>.*?</tr>', inner, re.S)
@@ -298,6 +327,8 @@ def sort_price_rows(html):
 def md(txt,st,slug_for_bands=None,lang='ar'):
     if '«checked»' in txt:
         txt=txt.replace('«checked»',checked_line(slug_for_bands,lang))
+    if '«readdate»' in txt:
+        txt=txt.replace('«readdate»',read_date(slug_for_bands,lang))
     out=[];fl=[];inl=False;toc=[]
     def cl():
         nonlocal inl
@@ -317,9 +348,25 @@ def md(txt,st,slug_for_bands=None,lang='ar'):
             if not out or not out[-1].startswith('<tr') and not out[-1]=='<table>':
                 if not (out and out[-1].startswith('<tr')):out.append('<table>')
             tag='th' if out[-1]=='<table>' else 'td'
-            if tag=='td' and any(c=='«band»' for c in cells):
+            if tag=='td' and any(c in ('«band»','«perpiece»','«perml»') for c in cells):
                 pv=_num(cells[0]) if cells else None
-                cells=[band_cell(slug_for_bands,pv,lang) if c=='«band»' else c for c in cells]
+                def unit(kind):
+                    if pv is None:
+                        return '—'
+                    if kind=='«perpiece»':
+                        q=None
+                        for c in cells[1:]:
+                            t=c.strip()
+                            if t.isdigit():
+                                q=float(t); break
+                        return ('%.3f' % (pv/q)).replace('.', '.') if q else '—'
+                    m=re.search(r'(\d+)\s*(?:ml|مل)', ' '.join(cells))
+                    if not m:
+                        return '—'
+                    ml=float(m.group(1))
+                    return '%.2f' % (pv/ml) if ml else '—'
+                cells=[band_cell(slug_for_bands,pv,lang) if c=='«band»'
+                       else unit(c) if c in ('«perpiece»','«perml»') else c for c in cells]
             out.append('<tr>'+''.join(f'<{tag}>{inline(c)}</{tag}>' for c in cells)+'</tr>')
         elif ln.startswith('::cta'):cl();out.append(cta(st))
         elif ln.startswith('::stores'):cl();out.append('<p>'+store_links(st)+'</p>')

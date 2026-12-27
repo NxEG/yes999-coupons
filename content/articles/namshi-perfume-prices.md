@@ -1,12 +1,12 @@
 title: أسعار العطور في نمشي: ثمانية عطور
-desc: قراءة يوم 21 ديسمبر 2026 لأسعار ثمانية عطور على نمشي الإمارات، مع الحجم وسعر المليلتر واللينك، وكيف يتغير الإجمالي مع الكود.
+desc: قراءة يوم «readdate» لأسعار ثمانية عطور على نمشي الإمارات، مع الحجم وسعر المليلتر واللينك، وكيف يتغير الإجمالي مع الكود.
 date: 2026-12-21
 mod: 2026-12-27
 cluster: namshi
 store: namshi
 crumb: أسعار العطور في نمشي
 ---
-العطر من أصعب المشتريات أونلاين: لا تشمه قبل الدفع، والسعر يتغير مع الحجم والعرض. هذه الصفحة قراءة أسعار لا ترتيب: فتحنا صفحة كل عطر من الثمانية على متجر نمشي الإمارات في 21 ديسمبر 2026، ونقلنا السعر والحجم كما تكتبهما الصفحة، مع اللينك.
+العطر من أصعب المشتريات أونلاين: لا تشمه قبل الدفع، والسعر يتغير مع الحجم والعرض. هذه الصفحة قراءة أسعار لا ترتيب: فتحنا صفحة كل عطر من الثمانية على متجر نمشي الإمارات في «readdate»، ونقلنا السعر والحجم كما تكتبهما الصفحة، مع اللينك.
 
 ## ماذا يقيس الرقم في هذا الجدول
 
@@ -18,34 +18,22 @@ crumb: أسعار العطور في نمشي
 
 ## الأسعار
 
-| السعر (درهم) · «checked» | الفئة | العطر كما تكتبه نمشي | الحجم | صفحة العطر |
-|---|---|---|---|---|
-| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | مجموعة | [افتح](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) |
-| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) |
-| 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) |
-| 530 | «band» | Lancome Idole EDP 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) |
-| 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) |
-| 695 | «band» | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) |
-| 720 | «band» | Lancome Idôle EDP - 100ml for Women | 100 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
-| 810 | «band» | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 مل | [افتح](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
+| السعر (درهم) · «checked» | الفئة | العطر كما تكتبه نمشي | الحجم | صفحة العطر | سعر المليلتر (درهم) — حسابنا |
+|---|---|---|---|---|---|
+| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | مجموعة | «perml» | [افتح](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) |
+| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 مل | «perml» | [افتح](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) |
+| 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 مل | «perml» | [افتح](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) |
+| 530 | «band» | Lancome Idole EDP 50ml for Women | 50 مل | «perml» | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) |
+| 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 مل | «perml» | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) |
+| 695 | «band» | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 مل | «perml» | [افتح](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) |
+| 720 | «band» | Lancome Idôle EDP - 100ml for Women | 100 مل | «perml» | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
+| 810 | «band» | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 مل | «perml» | [افتح](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
 
 **«checked».** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات العطور، بالحجم والجنس كما تكتبهما نمشي.
 
 ## سعر المليلتر: الرقم الذي يقارن فعلاً
-
-حسابنا على الأسعار والأحجام أعلاه، وليس رقماً من نمشي:
-
-- كلوي 50 مل بـ398 درهماً: 7.96 درهم للمليلتر.
-- أرماني 50 مل بـ435: 8.70 للمليلتر.
-- لانكوم إيدول 50 مل بـ530: 10.60 للمليلتر.
-- لانكوم إيدول نو 50 مل بـ530: 10.60 للمليلتر.
-- فالنتينو 100 مل بـ695: 6.95 للمليلتر.
-- لانكوم إيدول 100 مل بـ720: 7.20 للمليلتر.
-- برادا 90 مل بـ810: 9.00 للمليلتر.
-
-النتيجة التي تفاجئ كثيرين: القارورة الكبيرة أرخص للمليلتر من الصغيرة في نفس العلامة. لانكوم إيدول 100 مل بـ7.20 للمليلتر، و50 مل بـ10.60. أي أن مضاعفة الحجم توفر نحو الثلث لكل مليلتر، وهذا يفسر لماذا تكون القارورة الكبيرة أرخص في الاستخدام اليومي حتى لو كان سعرها أعلى في الفاتورة.
 
 ## ماذا تشتري في كل فئة
 
@@ -82,7 +70,7 @@ crumb: أسعار العطور في نمشي
 
 ## تحديث
 
-الأسعار مقروءة يوم 21 ديسمبر 2026. نعيد القراءة كل سبعة أيام ونحدّث ما تغير. إن اختلف الرقم في اللينك فصفحة نمشي هي الصحيحة، لا هذا الجدول.
+الأسعار مقروءة يوم «readdate». نعيد القراءة كل سبعة أيام ونحدّث ما تغير. إن اختلف الرقم في اللينك فصفحة نمشي هي الصحيحة، لا هذا الجدول.
 
 ::faq هل هذه أرخص عطور في نمشي؟|لا. هذه ثمانية عطور تغطي الفئات والأحجام، وليست كل المتجر ولا أرخصه.
 ::faq لماذا القارورة الكبيرة أرخص للمليلتر؟|لأن سعر المليلتر ينخفض مع الحجم في نفس العلامة. في القراءة: لانكوم إيدول 100 مل بـ7.20 درهم للمليلتر، و50 مل بـ10.60.

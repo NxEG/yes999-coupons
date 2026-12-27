@@ -1,5 +1,5 @@
 title: LEGO prices on Noon: eight sets, one read | YES999
-desc: Eight LEGO set pages on Noon Saudi Arabia read on 21 December 2026, with piece counts, the link for each, and the price per piece.
+desc: Eight LEGO set pages on Noon Saudi Arabia read on «readdate», with piece counts, the link for each, and the price per piece.
 date: 2026-12-21
 mod: 2026-12-27
 cluster: noon
@@ -9,7 +9,7 @@ alt: YES999 guide to LEGO prices on Noon: bricks, a price tag and a cart
 blurb: Eight sets, one read
 img: noon-lego-prices-en
 ---
-LEGO is where price is easiest to get wrong: a set costing three times another can still be the cheaper one per piece. This page is a price read, not a ranking: we opened the page of each of eight sets on Noon Saudi Arabia on 21 December 2026, and copied the price and the piece count as the page writes them, with the link.
+LEGO is where price is easiest to get wrong: a set costing three times another can still be the cheaper one per piece. This page is a price read, not a ranking: we opened the page of each of eight sets on Noon Saudi Arabia on «readdate», and copied the price and the piece count as the page writes them, with the link.
 
 ## What the number in the table measures
 
@@ -20,16 +20,18 @@ LEGO is where price is easiest to get wrong: a set costing three times another c
 
 ## The prices
 
-| Price (SAR) · «checked» | Band | The set as Noon writes it | Pieces | Set page |
-|---|---|---|---|---|
-| 36.50 | «band» | LEGO Technic Backhoe Loader Construction Vehicle Toy 42197 (Age 7+, 104 Pieces) | 104 | [Open](https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/) |
-| 99.45 | «band» | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | [Open](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) |
-| 104.55 | «band» | LEGO Botanicals Petite Sunny Bouquet, Toy Flowers Set 10347 (Age 9+, 373 Pieces) | 373 | [Open](https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/) |
-| 136.75 | «band» | LEGO Fortnite Supply Llama Video Game Character Toy 77071 (Age 12+, 691 Pieces) | 691 | [Open](https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/) |
-| — not available | «band» | LEGO Speed Champions Ferrari SF90 XX Stradale Sports Car 77254 (Age 9+, 339 Pieces) | 339 | [Open](https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/) |
-| 184.10 | «band» | LEGO Classic Large Creative Brick Box Building Toy Set Holiday Gift 10698 (Age 4-99, 790 Pieces) | 790 | [Open](https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/) |
-| 252.16 | «band» | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | [Open](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) |
-| 461.25 | «band» | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | [Open](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) |
+| Price (SAR) · «checked» | Band | The set as Noon writes it | Pieces | Set page | Price per piece (AED) — ours |
+|---|---|---|---|---|---|
+| 36.50 | «band» | LEGO Technic Backhoe Loader Construction Vehicle Toy 42197 (Age 7+, 104 Pieces) | 104 | «perpiece» | [Open](https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/) |
+| 99.45 | «band» | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | «perpiece» | [Open](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) |
+| 104.55 | «band» | LEGO Botanicals Petite Sunny Bouquet, Toy Flowers Set 10347 (Age 9+, 373 Pieces) | 373 | «perpiece» | [Open](https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/) |
+| 136.75 | «band» | LEGO Fortnite Supply Llama Video Game Character Toy 77071 (Age 12+, 691 Pieces) | 691 | «perpiece» | [Open](https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/) |
+| — not available | «band» | LEGO Speed Champions Ferrari SF90 XX Stradale Sports Car 77254 (Age 9+, 339 Pieces) | 339 | «perpiece» | [Open](https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/) |
+| 184.10 | «band» | LEGO Classic Large Creative Brick Box Building Toy Set Holiday Gift 10698 (Age 4-99, 790 Pieces) | 790 | «perpiece» | [Open](https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/) |
+| 252.16 | «band» | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | «perpiece» | [Open](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) |
+| 461.25 | «band» | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | «perpiece» | [Open](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) |
+
+**"not available" means we could not read a price on that set's page in today's read. It does not mean the set has stopped selling. The Noon page is the reference for the current figure.**
 
 en
 
@@ -38,17 +40,6 @@ en
 The names are copied from the set pages, with the age range and piece count as Noon writes them.
 
 ## Price per piece: the number that shows the difference
-
-Our calculation on the prices and piece counts above, not a figure from Noon:
-
-- Classic Large box at 131.51 riyals and 790 pieces: 0.166 riyals a piece.
-- Classic Medium box at 99.45 and 484 pieces: 0.205.
-- Fortnite at 121.40 and 691 pieces: 0.176.
-- Botanicals bouquet at 102.83 and 373 pieces: 0.276.
-- Technic backhoe loader at 38.19 and 104 pieces: 0.367.
-- Speed Champions Ferrari at 126.10 and 339 pieces: 0.372.
-- Technic BMW at 252.16 and 747 pieces: 0.338.
-- Marvel Avengers at 461.25 and 846 pieces: 0.545.
 
 The result is plain: the dearest set in the table is also the dearest per piece, and the cheapest set is not the cheapest per piece. The Classic Large box gives 790 pieces for less than half the Marvel price, and the difference comes from licensed sets carrying the cost of the brand.
 
@@ -86,7 +77,7 @@ We did not check whether every set is in stock in every city, nor installment pr
 
 ## Update
 
-The prices were read on 21 December 2026 and checked again the same morning. We read again every seven days and update what changed. If the figure at the link differs, the Noon page is right and this table is not.
+The prices were read on «readdate» and checked again the same morning. We read again every seven days and update what changed. If the figure at the link differs, the Noon page is right and this table is not.
 
 ::faq Are these the cheapest LEGO sets on Noon?|No. These are eight sets covering the price bands, not the whole store and not necessarily its cheapest.
 ::faq Why LEGO sets and not the toys category?|Because Noon's toys category is full of third-party sellers with unfamiliar names and unstable prices, while the LEGO brand page has a known seller and a known set.

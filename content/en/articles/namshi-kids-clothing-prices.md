@@ -1,5 +1,5 @@
 title: Namshi kids clothing: eight prices | YES999
-desc: Eight kids clothing pages on Namshi UAE read on 22 December 2026, with the price, the link for each piece, and how the size decides more than the price.
+desc: Eight kids clothing pages on Namshi UAE read on «readdate», with the price, the link for each piece, and how the size decides more than the price.
 date: 2026-12-22
 mod: 2026-12-27
 cluster: namshi
@@ -9,7 +9,7 @@ alt: YES999 guide to kids clothing prices on Namshi: a kids t-shirt, a price tag
 blurb: Eight pieces, one read
 img: namshi-kids-clothing-prices-en
 ---
-Kids clothes are bought by the piece and settled by the size: a child outgrows the item faster than it wears out, so the cheap piece is no bargain if the size lasts two months. This page is a price read, not a ranking: we opened the page of each of eight pieces on the Namshi UAE store on 22 December 2026 and copied the price as the page writes it, with the link.
+Kids clothes are bought by the piece and settled by the size: a child outgrows the item faster than it wears out, so the cheap piece is no bargain if the size lasts two months. This page is a price read, not a ranking: we opened the page of each of eight pieces on the Namshi UAE store on «readdate» and copied the price as the page writes it, with the link.
 
 ## What the number in the table measures
 
@@ -48,7 +48,7 @@ The gap between the cheapest and the dearest is 146 dirhams, eight times. The ga
 - **Sports pieces:** a team jersey at 90 to 123. The price follows the brand and the team more than the fabric.
 - **The winter jacket:** 164 dirhams. The dearest piece here, and seasonal: bought for the cold and worn for a year or two at most.
 
-## Size matters more than price
+## Size often matters more than price
 
 A growing child means the cheapest piece can be the worst deal if it does not fit now. Before buying:
 
@@ -76,7 +76,7 @@ We did not check whether every size is available for every piece, nor the shippi
 
 ## Update
 
-The prices were read on 22 December 2026. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
+The prices were read on «readdate». We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
 
 ::faq Are these the cheapest kids clothes on Namshi?|No. These are eight pieces covering the bands, not the whole store and not necessarily its cheapest.
 ::faq Why do some names say "for Women" on kids clothes?|Because Namshi product pages append a generic gender tag to the name. We copied the name as the listing writes it and did not change it.

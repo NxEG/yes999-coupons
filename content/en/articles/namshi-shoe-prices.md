@@ -20,7 +20,7 @@ Shoes are the item whose price moves most on Namshi, because season, size and co
 
 ## The prices
 
-| Price (AED) · last checked 27 Dec 2026, 12:59 | Band | Before reduction, as Namshi writes it | The shoe as Namshi writes it | Product page |
+| Price (AED) · «checked» | Band | Before reduction, as Namshi writes it | The shoe as Namshi writes it | Product page |
 |---|---|---|---|---|
 | 115 | «band» | 199 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [Open](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
 | 147 | «band» | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [Open](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |

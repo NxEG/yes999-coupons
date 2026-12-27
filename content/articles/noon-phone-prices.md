@@ -17,7 +17,7 @@ crumb: أسعار الجوالات في نون
 
 ## الأسعار
 
-| السعر (ريال) · آخر تحقق 27 ديسمبر 2026 — 12:59 | الفئة | الجوال كما تكتبه نون | صفحة المنتج |
+| السعر (ريال) · «checked» | الفئة | الجوال كما تكتبه نون | صفحة المنتج |
 |---|---|---|---|
 | 929.00 | «band» | Samsung Galaxy A36 5G Dual SIM Awesome Black 6GB RAM 128GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/) |
 | 949.00 | «band» | Infinix Note Edge AI Dual SIM Lunar Titanium 16GB(8+8)RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/) |

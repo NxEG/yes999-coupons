@@ -20,7 +20,7 @@ This page is not a ranking of the best phones. It is a price read. We opened the
 
 ## The prices
 
-| Price (SAR) · last checked 27 Dec 2026, 12:59 | Band | The phone as Noon writes it | Product page |
+| Price (SAR) · «checked» | Band | The phone as Noon writes it | Product page |
 |---|---|---|---|
 | 929.00 | «band» | Samsung Galaxy A36 5G Dual SIM Awesome Black 6GB RAM 128GB - Middle East Version | [Open](https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/) |
 | 949.00 | «band» | Infinix Note Edge AI Dual SIM Lunar Titanium 16GB(8+8)RAM 256GB 5G - Middle East Version | [Open](https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/) |

@@ -17,7 +17,7 @@ crumb: أسعار الأحذية في نمشي
 
 ## الأسعار
 
-| السعر (درهم) · آخر تحقق 27 ديسمبر 2026 — 12:59 | الفئة | قبل التخفيض كما تكتبه نمشي | الحذاء كما تكتبه نمشي | صفحة المنتج |
+| السعر (درهم) · «checked» | الفئة | قبل التخفيض كما تكتبه نمشي | الحذاء كما تكتبه نمشي | صفحة المنتج |
 |---|---|---|---|---|
 | 115 | «band» | 199 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) |
 | 147 | «band» | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) |

@@ -1,5 +1,5 @@
 title: Small appliances on Noon: eight prices | YES999
-desc: Eight Philips small appliance pages on Noon Saudi Arabia read on 22 December 2026, with the price, the link for each, and what changes at checkout.
+desc: Eight Philips small appliance pages on Noon Saudi Arabia read on «readdate», with the price and the link for each.
 date: 2026-12-22
 mod: 2026-12-27
 cluster: noon
@@ -9,7 +9,7 @@ alt: YES999 guide to small appliance prices on Noon: a washer, a price tag and a
 blurb: Eight appliances, one read
 img: noon-small-appliance-prices-en
 ---
-Small appliances are the things people buy fast and regret fast: an iron, a kettle, a blender, an air fryer. This page is a price read, not a ranking: we opened the page of each of eight appliances on Noon Saudi Arabia on 22 December 2026 and copied the price shown there, with the link.
+Small appliances are the things people buy fast and regret fast: an iron, a kettle, a blender, an air fryer. This page is a price read, not a ranking: we opened the page of each of eight appliances on Noon Saudi Arabia on «readdate» and copied the price shown there, with the link.
 
 ## What the number in the table measures
 
@@ -77,7 +77,7 @@ We did not check whether each appliance is in stock in every city, nor installme
 
 ## Update
 
-The prices were read on 22 December 2026. We read again every seven days and update what changed. If the figure at the link differs, the Noon page is right and this table is not.
+The prices were read on «readdate». We read again every seven days and update what changed. If the figure at the link differs, the Noon page is right and this table is not.
 
 ::faq Are these the cheapest small appliances on Noon?|No. These are eight Philips appliances covering the bands, not the whole store and not necessarily its cheapest.
 ::faq Why all Philips?|Because Noon's general category list holds third-party sellers with unreliable prices, while the brand page has a known seller and a known appliance.
