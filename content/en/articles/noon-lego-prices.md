@@ -20,7 +20,7 @@ LEGO is where price is easiest to get wrong: a set costing three times another c
 
 ## The prices
 
-| Price (SAR) · «checked» | Band | The set as Noon writes it | Pieces | Set page | Price per piece (AED) — ours |
+| Price (SAR) · «checked» | Band | The set as Noon writes it | Pieces | Set page | Price per piece (SAR) — ours |
 |---|---|---|---|---|---|
 | 36.50 | «band» | LEGO Technic Backhoe Loader Construction Vehicle Toy 42197 (Age 7+, 104 Pieces) | 104 | «perpiece» | [Open](https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/) |
 | 99.45 | «band» | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | «perpiece» | [Open](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) |
@@ -61,7 +61,6 @@ On the Noon cart page you see a line reading "Have a code?" with a field and an 
 
 The total at checkout is not the price of the set. Noon's help page on cash on delivery, read on 7 December 2026, says the amount shown includes the product price, shipping and carrier fees, and that the cash on delivery fee is 19 riyals in Saudi Arabia and 13 dirhams in the UAE. Choosing cash on delivery lifts the total above the set's price, and the fee may not appear as its own line.
 
-A small toy can carry shipping that is a large share of its price. A 38.19-riyal set with shipping and the cash fee can come close to a bigger set, so calculate the total rather than the price alone.
 
 ## Five checks before you confirm
 

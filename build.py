@@ -140,6 +140,15 @@ def codetoday(lang='ar'):
 ENM={1:'January',2:'February',3:'March',4:'April',5:'May',6:'June',7:'July',8:'August',9:'September',10:'October',11:'November',12:'December'}
 def ard_en(iso):
     y,m,d=iso.split('-');return f'{int(d)} {ENM[int(m)]} {y}'
+def fill_tokens(text, slug, lang='ar'):
+    if not text:
+        return text
+    if '«checked»' in text:
+        text=text.replace('«checked»',checked_line(slug,lang))
+    if '«readdate»' in text:
+        text=text.replace('«readdate»',read_date(slug,lang))
+    return text
+
 def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imgalt=None,sbar=None,stampkey=None,stampdate=None,lang='ar',ar_path=None):
     U=UI[lang]
     canon=url(path)
@@ -411,7 +420,7 @@ for a in arts:
     cl=a.get('crumb',a['title'])
     cr=[('/','الرئيسية'),(None,cl)] if a.get('flat')=='1' else [('/','الرئيسية'),('/blog/','المدونة'),(None,cl)]
     bc,bs=crumbs(cr,a.get('crumbschema',a['title']))
-    sch=[bs,{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"ar","mainEntityOfPage":url(p),"image":[B+"/assets/og.png"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+    sch=[bs,{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":fill_tokens(a['desc'],a['slug'],'ar'),"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"ar","mainEntityOfPage":url(p),"image":[B+"/assets/og.png"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
     if a.get('raw')=='1':
         fs=faqschema(a['b'])
         if fs:sch.append(fs)
@@ -422,7 +431,7 @@ for a in arts:
         _rel=rels(arts,a,lang='ar')
         _rl=('<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in _rel])) if _rel else ''
         h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}{_rl}</article>'''
-        page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
+        page(p,fill_tokens(a.get('seo',a['title']),a['slug'],'ar')+' | YES999',fill_tokens(a['desc'],a['slug'],'ar'),h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
     body,fl,toc=md(a['b'],st,a['slug'],'ar')
     fh=''
     if fl:
@@ -434,7 +443,7 @@ for a in arts:
     if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
     h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث <bdi>{ard(mdte)}</bdi></p>{hero(a['slug'],pm.get('alt',''))}{codecard(ard(mdte))}{tc}{body}{cta(st)}{fh}{rl}
 <p class="disc-line">إفصاح: قد نحصل على عمولة عند الشراء عبر روابطنا دون تكلفة إضافية عليك. الأسعار والعروض تتغير باستمرار، تحقق دائماً من السعر النهائي في صفحة المتجر قبل الدفع.</p></article>'''
-    page(p,a.get('seo',a['title'])+' | YES999',a['desc'],h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']))
+    page(p,fill_tokens(a.get('seo',a['title']),a['slug'],'ar')+' | YES999',fill_tokens(a['desc'],a['slug'],'ar'),h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']))
 urls+=['/best-discount-code/','/working-discount-code/','/coupon/','/noon/','/namshi/','/saudi-arabia-coupons/','/uae-coupons/']
 if '/blog/noon-new-customer-code/' in urls:
     urls.remove('/blog/noon-new-customer-code/');urls.append('/blog/noon-new-customer-code/')
@@ -508,7 +517,7 @@ for a in EN_ARTS:
     fh=''
     if fl: fh,_=faqs(fl,lang='en')
     tc=f'<details class="toc"><summary>{UI["en"]["toc"]}</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
-    sch=[{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"en","mainEntityOfPage":url(p),"image":[B+f"/assets/posts/{imn}.jpg"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+    sch=[{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":fill_tokens(a['desc'],a['slug'],'en'),"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"en","mainEntityOfPage":url(p),"image":[B+f"/assets/posts/{imn}.jpg"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
     if fl:
         fs2=faqs(fl,lang='en')[1];sch.append(fs2)
     bc,bs=crumbs([('/','Home'),('/blog/','Guides'),(None,a.get('crumb',a['title']))],lang='en')
@@ -518,7 +527,7 @@ for a in EN_ARTS:
         rl=f'<h2>{UI["en"]["rel"]}</h2><ul>'+''.join(f'<li><a href="{B}{EN_PREFIX}/blog/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel)+'</ul>'
     h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">Guides · {UI["en"]["meta"]} <bdi>{dc}</bdi></p>{hero(imn,a.get('alt',''))}{codecard_en(dc)}{tc}{body}{cta_en()}{fh}{rl}
 <p class="disc-line">{UI["en"]["disc"]}</p></article>'''
-    page(p,a['title'],a['desc'],h,sch,'article',img=B+f"/assets/posts/{imn}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=a.get('mod',a['date']))
+    page(p,fill_tokens(a['title'],a['slug'],'en'),fill_tokens(a['desc'],a['slug'],'en'),h,sch,'article',img=B+f"/assets/posts/{imn}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=a.get('mod',a['date']))
 if EN_ARTS:
     cards=''.join(f'<article class="pc"><a class="pc-i" href="{B}/en/blog/{a["slug"]}/"><img src="{B}/assets/posts/{a.get("img",a["slug"])}-600.webp" srcset="{B}/assets/posts/{a.get("img",a["slug"])}-600.webp 600w, {B}/assets/posts/{a.get("img",a["slug"])}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(a.get("alt",""))}" loading="lazy" decoding="async"></a><div class="pc-b"><h3><a href="{B}/en/blog/{a["slug"]}/">{E(a["title"])}</a></h3><p>{E(a.get("blurb",a["desc"]))}</p></div></article>' for a in EN_ARTS)
     bc,bs=crumbs([('/','Home'),(None,'Guides')],lang='en')
@@ -550,3 +559,24 @@ open('docs/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar"
 # files that must survive a rebuild (search-console verification, etc.)
 if os.path.isdir('static'):shutil.copytree('static','docs',dirs_exist_ok=True)
 print(len(arts),'articles',len(urls),'urls')
+
+
+# A token that survives the build is a placeholder a reader can see: on 27 Dec 2026
+# «readdate» reached the meta description, the og card and the JSON-LD of eight pages, so
+# search results and social cards read the placeholder itself. The build now fails instead.
+_leaks = []
+for _dp, _dirs, _files in os.walk('docs'):
+    for _f in _files:
+        if not _f.endswith(('.html', '.xml')):
+            continue
+        _p = os.path.join(_dp, _f)
+        _t = open(_p, encoding='utf-8').read()
+        # Only the build's own token names: «» is also the site's normal Arabic quotation
+        # mark, so a blanket match would flag half the corpus and teach everyone to ignore it.
+        for _tok in ('«checked»', '«readdate»', '«band»', '«perpiece»', '«perml»'):
+            if _tok in _t:
+                _leaks.append((_p, _tok))
+if _leaks:
+    for _p, _tok in _leaks[:10]:
+        print('FAIL: %s still carries the placeholder %s' % (_p, _tok))
+    raise SystemExit('FAIL: %d built file(s) carry a placeholder; a reader would see it' % len(_leaks))
