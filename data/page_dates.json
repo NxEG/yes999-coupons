@@ -20,8 +20,8 @@
 "h": "ea19ed6d27413f982995228f7c7dde26c7712887d1bcbf4c399106874e0c8153"
 },
 "/blog/": {
-"d": "2026-12-27",
-"h": "081329ef01301f64cbd68cd098647cc1c55834a73eb97458be5941ee7639b227"
+"d": "2026-12-28",
+"h": "2675717c671b29e2f1555a300a21a210b332269ddfe1f8951951e14f6c40ebe5"
 },
 "/blog/app-or-website/": {
 "d": "2026-12-16",
@@ -110,6 +110,10 @@
 "/blog/namshi-customer-service/": {
 "d": "2026-12-24",
 "h": "1b196914ba7fd01fc12139db1a972289d3d2ed75a1f3d4ec4612fd958cbb5f73"
+},
+"/blog/namshi-exchange-process/": {
+"d": "2026-12-28",
+"h": "d95df540fb327bf33f86ef693efe2e4a7e5511aadc9acfbedd25fdab9fa43e3f"
 },
 "/blog/namshi-first-order-coupon-terms/": {
 "d": "2026-12-05",
@@ -230,6 +234,10 @@
 "/blog/noon-global-store-import-fees/": {
 "d": "2026-12-09",
 "h": "c65d2fee530a6a596d187962626ff1b44d0d87b5302a2b0b283869a69d914a85"
+},
+"/blog/noon-global-store-return/": {
+"d": "2026-12-28",
+"h": "6a06dd18343e50e727b030462d5ce785ab9616ec25b33c104a6293b061d2e002"
 },
 "/blog/noon-grocery-saving-tips/": {
 "d": "2026-12-01",
