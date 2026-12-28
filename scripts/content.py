@@ -76,10 +76,19 @@ def _drop_related(body):
     return head
 
 
+# The "code today" widget prints a date beside the code. It carries no label, so the date
+# patterns below never saw it, and moving it read as a content change: on 28 Dec 2026 fixing
+# the widget to print the page's date instead of the build day made check_sitemaps report
+# "body changed but dateModified stayed" on ten pages. It is a date, so it leaves the text
+# before anything else looks at it.
+CODE_DATE = re.compile(r'<bdi class="ct-date"[^>]*>[^<]*</bdi>')
+
+
 def visible_text(html):
     m = re.search(r"<main[^>]*>(.*?)</main>", html, re.S)
     body = m.group(1) if m else re.search(r"<body[^>]*>(.*?)</body>", html, re.S)
     body = body.group(1) if hasattr(body, "group") else (body or html)
+    body = CODE_DATE.sub(" ", body)
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
     body = _drop_related(body)
     text = re.sub(r"<[^>]+>", " ", body)
