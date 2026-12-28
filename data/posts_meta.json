@@ -506,11 +506,11 @@
  "namshi-exchange-process": {
   "alt": "YES999 دليل الاستبدال في نمشي: قطعتان بسهم تبديل وشاحنة",
   "blurb": "الخطوات والمدة لكل بلد وشروط القطعة",
-  "card_alt": "YES999 الاستبدال في نمشي: سهم تبديل وشاحنة"
+  "card_alt": "YES999 exchanging on Namshi: swap arrows and a van"
  },
  "noon-global-store-return": {
   "alt": "YES999 دليل إرجاع المتجر العالمي في نون: متجر وشاحنة عائدة",
   "blurb": "15 يوماً وثلاث مراحل حتى يعود المبلغ",
-  "card_alt": "YES999 إرجاع المتجر العالمي: متجر وشاحنة"
+  "card_alt": "YES999 returning a Global Store item: a store and a van"
  }
 }
