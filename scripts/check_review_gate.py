@@ -214,8 +214,15 @@ def main():
         # character changing, so a text-only signature would wave a hidden price change
         # through. The text hash is printed so a reviewer can see whether the change was
         # wording or structure; it is not a key that opens this gate.
+        # A pass is recorded against what the page CLAIMS, not against the bytes around it:
+        # the footer prints a site date, so a chrome edit rewrote all twelve price pages and
+        # threw away twelve signatures that were still true (28 Dec 2026). claim_hash covers
+        # the article text and the JSON-LD, so a price moving inside offers.price still
+        # changes it. The old file/content keys keep working, so no verdict is lost.
+        claim_h = claim_hash(raw)
         same_bytes = [e for e in manifest.get(rel, [])
-                      if (e.get("file_sha256") or e.get("content_sha256")) == raw_h]
+                      if (e.get("file_sha256") or e.get("content_sha256")) == raw_h
+                      or e.get("claim_sha256") == claim_h]
         entry = next((e for e in same_bytes
                       if e.get("verdict") == "pass"
                       and e.get("reviewer") and e.get("evidence_message_id")), None)

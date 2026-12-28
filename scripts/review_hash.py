@@ -49,6 +49,10 @@ def main():
               % (hashlib.sha256(raw).hexdigest(), len(raw)))
         print("  content_sha256 %s               (the visible text, information only)"
               % gate.content_hash(text))
+        # The key a verdict should now be recorded against: the article text plus the
+        # JSON-LD, which is what the gate compares. A footer or nav edit does not move it.
+        print("  claim_sha256   %s               <- record the verdict against this"
+              % gate.claim_hash(raw))
     return 0
 
 
