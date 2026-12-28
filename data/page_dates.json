@@ -380,12 +380,16 @@
 "h": "391a147be3ffdc5cb4db860697fbe1ac2303c472f9454208f8c541509338a4cf"
 },
 "/en/": {
-"d": "2026-12-27",
-"h": "e32baabb5f20f50731c9da03172c4a0f4d1a18aac6ce8b5f04a43eba5c041018"
+"d": "2026-12-28",
+"h": "4651f30401a19dc22e2d609edc2d30ee4f3c0c19a70278fe02a852d7d6b5fc59"
 },
 "/en/about/": {
 "d": "2026-12-10",
 "h": "b96b84d1f9de80f0a1e5a006ed6a737c475178c1fc4546dd356e98f80e8c5c47"
+},
+"/en/author/": {
+"d": "2026-12-28",
+"h": "2f9cac199def7638939f9f8c14de1c8939aa4fabd846b63d5eb3cdba0057e962"
 },
 "/en/best-discount-code/": {
 "d": "2026-12-10",
