@@ -23,12 +23,21 @@ GUARD = os.path.join(ROOT, "scripts", "check_visible_dates.py")
 PAGE = """<html><head><script type="application/ld+json">{"@type": "BlogPosting",
 "dateModified": "%(mod)s"}</script></head><body><article>
 <p class="meta">مقارنات وأدلة · آخر تحديث <bdi>%(meta)s</bdi></p>
-<div class="codecard"><span class="cc-d">آخر تحديث: <bdi>1 ديسمبر 2026</bdi></span></div>
+<div class="codecard"><span class="cc-d">آخر تحديث: <bdi>1 ديسمبر 2026</bdi></span></div>%(card)s
 </article><footer class="ft"><p class="ftn">قد نحصل على عمولة. %(label)s: <bdi>%(foot)s</bdi></p></footer></body></html>"""
 
 
-def page(mod, meta, foot=None, label="آخر تحديث للموقع"):
-    return PAGE % {"mod": mod, "meta": meta, "foot": foot or meta, "label": label}
+# The code card's own date: when the codes were last checked, from data/price-reads.json.
+CARD_OK = ('<div class="codetoday"><span class="ct-v">آخر تحقّق من الأكواد: '
+           '<bdi class="ct-verified" data-ct-verified>27 ديسمبر 2026</bdi></span></div>')
+CARD_WRONG = ('<div class="codetoday"><span class="ct-v">آخر تحقّق من الأكواد: '
+              '<bdi class="ct-verified" data-ct-verified>20 ديسمبر 2026</bdi></span></div>')
+CARD_UNLABELLED = ('<div class="codetoday"><span class="ct-d">الصقه في السلة · '
+                   '<bdi class="ct-date" data-ct-date>27 ديسمبر 2026</bdi></span></div>')
+
+
+def page(mod, meta, foot=None, label="آخر تحديث للموقع", card=CARD_OK):
+    return PAGE % {"mod": mod, "meta": meta, "foot": foot or meta, "label": label, "card": card}
 
 
 def run(pages):
@@ -61,6 +70,14 @@ CASES = [
         ("b/index.html", page("2026-12-10", "10 ديسمبر 2026", foot="1 ديسمبر 2026"))], 1),
     ("a footer date with no word saying it is the site's", [
         ("a/index.html", page("2026-12-24", "24 ديسمبر 2026", label="آخر تحديث"))], 1),
+    # The third date: the code card says when the codes were last checked, and that value
+    # comes from the price reads, not from the page.
+    ("the code card prints the last price read and says what it is", [
+        ("a/index.html", page("2026-12-24", "24 ديسمبر 2026"))], 0),
+    ("the code card prints a date that is not the last price read", [
+        ("a/index.html", page("2026-12-24", "24 ديسمبر 2026", card=CARD_WRONG))], 1),
+    ("the code card prints a date with no label saying what it is", [
+        ("a/index.html", page("2026-12-24", "24 ديسمبر 2026", card=CARD_UNLABELLED))], 1),
 ]
 
 failures = 0

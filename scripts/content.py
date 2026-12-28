@@ -27,6 +27,11 @@ DATE_IN_TEXT = [
     # 26 Dec 2026 and stamped 9,220 pages in one run.
     re.compile(r"\b\d{1,2}/\d{1,2}/\d{4}\b"),
     re.compile(r"[\u0660-\u0669]{1,2}/[\u0660-\u0669]{1,2}/[\u0660-\u0669]{4}"),
+    # The code card's verification date, both languages, and any date inside a <bdi>: the
+    # source-side hash runs on HTML, where «آخر تحقّق من الأكواد: <bdi>27 ديسمبر 2026</bdi>»
+    # is split by a tag, so a label pattern alone cannot see the date.
+    re.compile(r"آخر تحقّق من الأكواد\s*:?\s*(?:<bdi[^>]*>)?\s*\d{1,2}\s+\S+\s+20\d\d"),
+    re.compile(r"codes last checked\s*:?\s*(?:<bdi[^>]*>)?\s*\d{1,2}\s+\w+\s+20\d\d", re.I),
 ]
 
 

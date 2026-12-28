@@ -40,12 +40,22 @@ DM = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 VISIBLE = [
     re.compile(r'<p class="meta">[^<]*آخر تحديث[^<]*<bdi>([^<]+)</bdi>'),
     re.compile(r'<p class="meta">[^<]*Last updated[^<]*<bdi>([^<]+)</bdi>'),
+    # the home pages print the same line in a tk-d paragraph
+    re.compile(r'<p class="tk-d">[^<]*آخر تحديث[^<]*<bdi[^>]*>([^<]+)</bdi>'),
+    re.compile(r'<p class="tk-d">[^<]*Last updated[^<]*<bdi[^>]*>([^<]+)</bdi>'),
 ]
 
 
 # The site footer: one date for the whole site, so it is compared against the newest
 # dateModified anywhere in the tree, not against the page's own.
 FOOTER = re.compile(r'<p class="ftn">([^<]*)<bdi>([^<]+)</bdi>')
+
+# The code card carries a third date: when the codes were last checked, which is the last
+# read in data/price-reads.json. Until 28 Dec 2026 it printed the page's own date with no
+# label, so ten pages showed two dates a reader could not tell apart. It must now say what it
+# is and match the price reads, not the page.
+CODE = re.compile(r'<span class="ct-v">([^<]*?)(?:<bdi class="ct-verified"[^>]*>([^<]+)</bdi>)?</span>')
+CODE_WORD = ('آخر تحقّق من الأكواد', 'codes last checked')
 # Anything else that prints a date is listed by class, so the guard declares what it does not
 # cover instead of reporting clean over the part it never read.
 DATEY = re.compile(r'(\d{1,2})\s+(\S+)\s+(\d{4})')
@@ -132,6 +142,35 @@ def main():
             foot_word.append((path, label.strip()[-50:]))
     dates_seen = sorted({t.strip() for _, _, t in foot})
 
+    # The code card's date is when the codes were last checked: the last read in
+    # data/price-reads.json. It is a third fact, so it gets its own comparison.
+    verified = None
+    try:
+        import json
+        reads = json.load(open('data/price-reads.json', encoding='utf-8'))['reads']
+        newest = max([r.get('date') for r in reads if r.get('date')] or [None])
+        verified = dt.date.fromisoformat(newest) if newest else None
+    except Exception:
+        verified = None
+    code_bad, code_word = [], []
+    CARDBDI = re.compile(r'<bdi class="ct-(?:verified|date)"[^>]*>([^<]+)</bdi>')
+    for path in walk:
+        html = open(path, encoding='utf-8').read()
+        for m in CARDBDI.finditer(html):
+            before = html[max(0, m.start() - 200):m.start()]
+            # inside the code card only: the home page's own update line carries the same
+            # class in a tk-d paragraph, and that one IS the page's date.
+            if 'class="ct-' not in before:
+                continue
+            got = parse_visible(m.group(1))
+            if got is None:
+                unreadable.append((path, m.group(1)))
+                continue
+            if verified and got != verified:
+                code_bad.append((path, got.isoformat(), verified.isoformat()))
+            if not any(w.lower() in before.lower() for w in CODE_WORD):
+                code_word.append((path, ' '.join(before[-45:].split())))
+
     print('pages: %d · with dateModified: %d · with both a visible update date and dateModified: %d'
           % (pages, dated, compared))
     print('  newest dateModified on the site: %s' % (site_max or 'none'))
@@ -167,11 +206,23 @@ def main():
         for path, got, want, text in foot_bad[:5]:
             print('  %s footer says %s (%r) but the newest dateModified is %s' % (path, got, text, want))
         return 1
+    if code_bad or code_word:
+        for path, got, want in code_bad[:5]:
+            print('  %s code card says %s but the last price read is %s' % (path, got, want))
+        for path, word in code_word[:5]:
+            print('  %s code card prints a date without saying it is the verification date (%r)'
+                  % (path, word))
+        print('FAIL: %d code-card date(s) are wrong and %d are unlabelled'
+              % (len(code_bad), len(code_word)))
+        print('The code card prints when the codes were last checked, from '
+              'data/price-reads.json, and says so.')
+        return 1
     if compared == 0:
         print('FAIL: nothing was compared - a zero here means the guard measured nothing, not that '
               'the pages are clean')
         return 1
     outside = {}
+    _ = code_bad
     for path in walk:
         rest = re.sub(r'<p class="meta">.*?</p>', '', FOOTER.sub('', open(path, encoding='utf-8').read()), flags=re.S)
         for cls, inner in re.findall(r'class="([a-z][a-z0-9 -]*)"[^>]*>([^<]{0,140})', rest):

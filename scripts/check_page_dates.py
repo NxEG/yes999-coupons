@@ -247,6 +247,12 @@ def check_page(path, allow_for_page, verbose=False):
         # modification date, even though it sits in the page.
         left = re.sub(r"<[^>]+>", " ", masked[max(0, start - 140):start])
         left = re.sub(r"\s+", " ", left).strip().lower()
+        # «آخر تحقّق من الأكواد» names its own source: the price reads. It is a different fact
+        # from the page's date and says so; check_visible_dates.py checks the value against
+        # data/price-reads.json.
+        if any(k in left for k in ("آخر تحقّق من الأكواد", "codes last checked")):
+            allowed.append((line_of(masked, start), raw, "code-verification label (price reads)"))
+            continue
         if any(k in left for k in ("تاريخ النشر", "published", "نُشر", "posted on", "datepublished")):
             allowed.append((line_of(masked, start), raw, "publication date label"))
             continue
