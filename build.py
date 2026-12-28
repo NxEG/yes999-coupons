@@ -146,10 +146,25 @@ UI={
 }
 TODAY=__import__('datetime').datetime.now().strftime('%Y-%m-%d')
 STORE_PATHS={'/','/noon-sa/','/noon-ae/','/namshi-sa/','/namshi-ae/'}
+def _verify_ar():
+    """The code's own date, labelled, or no date at all when none is recorded."""
+    if VERIFIED:
+        return ('<span class="ct-v">آخر تحقّق من الأكواد: '
+                '<bdi class="ct-verified" data-ct-verified>%s</bdi></span>' % ard(VERIFIED))
+    return '<span class="ct-v">الأكواد متحقّقة</span>'
+
+
+def _verify_en():
+    if VERIFIED:
+        return ('<span class="ct-v">Codes last checked: '
+                '<bdi class="ct-verified" data-ct-verified>%s</bdi></span>' % ard_en(VERIFIED))
+    return '<span class="ct-v">Codes checked</span>'
+
+
 def codetoday(lang='ar',iso=None):
     if lang=='en':
-        return f'<div class="codetoday"><span class="ct-k">The YES999 code today</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">Copy code</button><span class="ct-d">Paste it in the coupon field in your cart; the terms show before you pay · <bdi class="ct-date" data-ct-date>{ard_en(iso or TODAY)}</bdi></span></div>'
-    return f'<div class="codetoday"><span class="ct-k">كود YES999 النهاردة</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">انسخ الكود</button><span class="ct-d">الصقه في خانة القسيمة بالسلة، والشروط تظهر لك قبل الدفع · <bdi class="ct-date" data-ct-date>{ard(iso or TODAY)}</bdi></span></div>'
+        return f'<div class="codetoday"><span class="ct-k">The YES999 code today</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">Copy code</button><span class="ct-d">Paste it in the coupon field in your cart; the terms show before you pay</span>{_verify_en()}</div>'
+    return f'<div class="codetoday"><span class="ct-k">كود YES999 النهاردة</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">انسخ الكود</button><span class="ct-d">الصقه في خانة القسيمة بالسلة، والشروط تظهر لك قبل الدفع</span>{_verify_ar()}</div>'
 ENM={1:'January',2:'February',3:'March',4:'April',5:'May',6:'June',7:'July',8:'August',9:'September',10:'October',11:'November',12:'December'}
 def ard_en(iso):
     y,m,d=iso.split('-');return f'{int(d)} {ENM[int(m)]} {y}'
@@ -446,6 +461,14 @@ if EN_ARTS: EN_EXISTS.add('/blog/')
 # 2026-12-28, so every page told the reader 1 December and the crawler December 28.
 SITE_UPD=max([UP]+[v.get('d','') for v in DATES.values() if v.get('d')]
              +[a.get('mod',a['date']) for a in arts+EN_ARTS])
+# The code card's date is not the page's date: it is when the codes were last checked, which
+# lives in data/price-reads.json. Until 28 Dec 2026 the card printed the page date under no
+# label, so ten pages showed two dates and a reader could not tell which was which.
+try:
+    _READS=json.load(open('data/price-reads.json',encoding='utf-8'))['reads']
+except Exception:
+    _READS=[]
+VERIFIED=max([r.get('date') for r in _READS if r.get('date')] or [None], key=lambda x: x or '')
 urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/author/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
 for a in arts:
     p=f"/blog/{a['slug']}/";urls.append(p);st=a.get('store','both')
