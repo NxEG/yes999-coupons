@@ -59,6 +59,13 @@ CASES = [
      "2026-12-16",
      "Last updated 5 November 2026.",
      1),
+    # The sentence the guard failed on 28 Dec 2026: the source is named between the verb and
+    # the date, so "read in" is the same claim as "read on". A bare date with no verb must
+    # still fail - that is the case below it in this list.
+    ("the source named between the verb and the date",
+     "2026-12-28",
+     "Read in Noon&#x27;s help pages on 10 December 2026: the terms show before you pay.",
+     0),
 ]
 
 

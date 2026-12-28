@@ -80,6 +80,10 @@ READ_VERBS = (
     "رأيناه", "رأيناها", "رأينا", "قرأناه", "قرأناها", "قرأنا", "اطّلعنا", "اطُّلعت", "اطلعت",
     "نقلنا", "we saw", "we read", "read on", "read between", "we checked", "taken from",
     "fetched", "pulled from", "quoted from",
+    # "Read in Noon's help pages on 10 December 2026" is the same sentence as "read on":
+    # the source is named between the verb and the date. Without it the guard failed
+    # /en/noon-sa/ on 28 Dec 2026 for a date that is explained on the page.
+    "read in", "re-read in", "reread in",
 )
 
 # Passive "taken from a source" only counts when the same sentence names the source, so
