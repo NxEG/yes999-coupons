@@ -50,6 +50,16 @@ VISIBLE = [
 # dateModified anywhere in the tree, not against the page's own.
 FOOTER = re.compile(r'<p class="ftn">([^<]*)<bdi>([^<]+)</bdi>')
 
+# Pages that carry no footer at all, named one by one on purpose. A general "skip pages
+# without a footer" rule silently excuses any new page that ships without one, which is the
+# same blindness this guard exists to remove. A page that is not in this list and prints no
+# footer date FAILS until someone adds it here by decision.
+FOOTER_EXEMPT = {
+    'docs/404.html',
+    'docs/map/index.html',
+    'docs/google447d39e0b46a848d.html',
+}
+
 # The code card carries a third date: when the codes were last checked, which is the last
 # read in data/price-reads.json. Until 28 Dec 2026 it printed the page's own date with no
 # label, so ten pages showed two dates a reader could not tell apart. It must now say what it
@@ -89,12 +99,14 @@ def main():
                 continue
             walk.append(os.path.join(base, fn))
     foot = []
+    foot_paths = set()
     for path in walk:
         pages += 1
         html = open(path, encoding='utf-8').read()
         fm = FOOTER.search(html)
         if fm:
             foot.append((path, fm.group(1), fm.group(2)))
+            foot_paths.add(path)
         m = DM.search(html)
         seen = []
         for pat in VISIBLE:
@@ -180,10 +192,10 @@ def main():
     print('  footer date on %d page(s), %d distinct: %s'
           % (len(foot), len(dates_seen), ', '.join(dates_seen)[:100]))
     if no_schema:
-        print('  %d page(s) carry a visible update line but no dateModified: %s'
+        print('  %d page(s) carry dateModified but no visible update line: %s'
               % (len(no_schema), ', '.join(sorted(no_schema)[:5])))
     if no_line:
-        print('  %d page(s) carry dateModified but no visible update line: %s'
+        print('  %d page(s) carry a visible update line but no dateModified: %s'
               % (len(no_line), ', '.join(sorted(no_line)[:5])))
     if unreadable:
         print('  %d visible date(s) could not be parsed: %s'
@@ -194,6 +206,15 @@ def main():
             print('  %s prints %s (%r) but dateModified is %s' % (path, got, text, want))
         print('The visible line is stamped in build.py from the same field; a literal date in a '
               'body is the bug.')
+        return 1
+    foot_missing = sorted(p for p in walk if p not in foot_paths and p not in FOOTER_EXEMPT)
+    if foot_missing:
+        print('FAIL: %d page(s) print no footer date and are not declared as footer-less:'
+              % len(foot_missing))
+        for path in foot_missing:
+            print('  %s has no <p class="ftn"> footer date' % path)
+        print('A page the guard cannot read is not a clean page. Add the page to FOOTER_EXEMPT '
+              'with a reason, or give it a footer.')
         return 1
     if foot_word:
         print('FAIL: %d footer(s) print a date without saying it is the site\'s: %s'
@@ -228,9 +249,14 @@ def main():
         for cls, inner in re.findall(r'class="([a-z][a-z0-9 -]*)"[^>]*>([^<]{0,140})', rest):
             if DATEY.search(inner):
                 outside[cls] = outside.get(cls, 0) + 1
-    if outside:
-        print('  outside this guard, declared not ignored: '
-              + ', '.join('%s x%d' % (k, v) for k, v in sorted(outside.items())))
+    outside_bits = ['%s x%d' % (k, v) for k, v in sorted(outside.items())]
+    declared = sorted(p for p in FOOTER_EXEMPT if os.path.exists(p))
+    if declared:
+        outside_bits.append('no-footer x%d: %s' % (len(declared), ', '.join(declared)))
+    if outside_bits:
+        print('  outside this guard, declared not ignored: ' + ', '.join(outside_bits))
+    print('  the count closes: %d pages = %d compared + %d with dateModified but no visible line '
+          '+ %d with neither' % (pages, compared, len(no_schema), pages - compared - len(no_schema)))
     if not a.quiet:
         print('visible dates ok: every compared page prints its own dateModified')
     return 0
