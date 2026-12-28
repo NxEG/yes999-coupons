@@ -118,7 +118,7 @@ UI={
   'fl':[('/noon-sa/','نون السعودية'),('/noon-ae/','نون الإمارات'),('/namshi-sa/','نمشي السعودية'),('/namshi-ae/','نمشي الإمارات'),('/saudi-arabia-coupons/','كوبون السعودية'),('/uae-coupons/','كوبون الإمارات'),('/noon/','أدلة نون'),('/namshi/','أدلة نمشي')],
   'gl':[('/how-to-use/','طريقة الاستخدام'),('/best-discount-code/','أفضل كود خصم'),('/working-discount-code/','كود خصم شغال'),('/coupon/','كوبون خصم'),('/blog/','المدونة'),('/faq/','الأسئلة الشائعة'),('/methodology/','منهجيتنا'),('/noon-first-order/','كود أول طلب'),('/namshi-first-order/','كود أول طلب في نمشي'),('/namshi-sizes/','مقاسات نمشي'),('/namshi-size-chart/','جدول مقاسات نمشي')],
   'al':[('/about/','من نحن'),('/author/','الكاتب'),('/disclosure/','الإفصاح'),('/privacy/','الخصوصية'),('/contact/','اتصل بنا')],
-  'ftn':'قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث: ',
+  'ftn':'قد نحصل على عمولة عند الشراء عبر الروابط دون تكلفة إضافية عليك. آخر تحديث للموقع: ',
   'cc_k':'كود الخصم','cc_d':'آخر تحديث: ','cc_h':'الصقه في خانة القسيمة بالسلة، وقارن إجمالي سلتك قبل الدفع.',
   'cta_p':'<strong>كود الخصم <bdi class="code">YES999</bdi></strong><br>الصقه في خانة القسيمة في السلة قبل الدفع، وقارن الإجمالي قبل التأكيد.',
   'store_n':'نون السعودية','store_nu':'نون الإمارات','store_m':'نمشي السعودية','store_mu':'نمشي الإمارات',
@@ -135,7 +135,7 @@ UI={
   'fl':[('/noon-sa/','Noon Saudi Arabia'),('/noon-ae/','Noon UAE'),('/namshi-sa/','Namshi Saudi Arabia'),('/namshi-ae/','Namshi UAE'),('/saudi-arabia-coupons/','Saudi Arabia coupons'),('/uae-coupons/','UAE coupons'),('/noon/','Noon guides'),('/namshi/','Namshi guides')],
   'gl':[('/how-to-use/','How to use the code'),('/best-discount-code/','Best discount code'),('/working-discount-code/','A code that works'),('/coupon/','Coupon or promo code'),('/blog/','All guides'),('/faq/','FAQ'),('/methodology/','Our method'),('/noon-first-order/','Noon first order'),('/namshi-first-order/','Namshi first order'),('/namshi-sizes/','Namshi sizes'),('/namshi-size-chart/','Namshi size chart')],
   'al':[('/about/','About'),('/disclosure/','Affiliate disclosure'),('/privacy/','Privacy'),('/contact/','Contact')],
-  'ftn':'We may earn a commission on purchases made through our links, at no extra cost to you. Last updated: ',
+  'ftn':'We may earn a commission on purchases made through our links, at no extra cost to you. Site last updated: ',
   'cc_k':'Discount code','cc_d':'Last updated: ','cc_h':'Paste it in the coupon field in your cart, then compare your basket total before paying.',
   'cta_p':'<strong>Discount code <bdi class="code">YES999</bdi></strong><br>Paste it in the coupon field in your cart before checkout, and compare the total before confirming.',
   'store_n':'Noon Saudi Arabia','store_nu':'Noon UAE','store_m':'Namshi Saudi Arabia','store_mu':'Namshi UAE',
@@ -224,7 +224,7 @@ def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imga
 <div class="sbar" id="sbar"><span><bdi class="code">YES999</bdi></span><button class="btn" data-copy type="button">{U['copy']}</button>{sb}</div>
 <footer class="ft"><div class="w"><div class="ftg"><div class="ftb"><a class="logo" href="{B}{pre}/" aria-label="YES999">{LOGO}<span>YES<b>999</b></span></a><p>{U['blurb']}</p></div>
 {ft_cols}</div>
-<p class="ftn">{U['ftn']}<bdi>{dt(UP)}</bdi></p></div></footer>
+<p class="ftn">{U['ftn']}<bdi>{dt(SITE_UPD)}</bdi></p></div></footer>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="{B}/assets/app.js" defer></script></body></html>'''
     d=os.path.join('docs',path.strip('/'));os.makedirs(d,exist_ok=True)
@@ -440,6 +440,12 @@ for f in sorted(glob.glob('content/en/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;EN_ARTS.append(m);EN_EXISTS.add('/blog/'+m['slug']+'/')
 EN_ARTS.sort(key=lambda a:a['date'],reverse=True)
 if EN_ARTS: EN_EXISTS.add('/blog/')
+# The footer prints one date for the whole site, so it is the newest dateModified anywhere in
+# the tree - computed from the same fields that fill dateModified, never typed. Until 28 Dec
+# 2026 it was the literal S['updated'] (2026-12-01) on all 222 pages while dateModified ran to
+# 2026-12-28, so every page told the reader 1 December and the crawler December 28.
+SITE_UPD=max([UP]+[v.get('d','') for v in DATES.values() if v.get('d')]
+             +[a.get('mod',a['date']) for a in arts+EN_ARTS])
 urls=['/','/blog/','/how-to-use/','/faq/','/methodology/','/about/','/author/','/disclosure/','/privacy/','/contact/']+[f'/{h}/' for h in HUBS]
 for a in arts:
     p=f"/blog/{a['slug']}/";urls.append(p);st=a.get('store','both')

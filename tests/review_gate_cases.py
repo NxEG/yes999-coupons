@@ -92,6 +92,19 @@ def _(d, base):
     return d, base
 
 
+@case("the site footer date changes on a price page: chrome, not a new claim", False)
+def _(d, base):
+    # The footer prints the site's date on every page. When that line stopped being a literal
+    # it changed the bytes of all 222 pages and re-opened the gate on twelve price pages that
+    # nobody had edited. A footer date tells no one a new price, so it is not a new claim.
+    p = os.path.join(d, "docs/blog/phone/index.html")
+    html = open(p, encoding="utf-8").read()
+    open(p, "w", encoding="utf-8").write(html.replace(
+        "</body>",
+        '<footer class="ft"><p class="ftn">آخر تحديث للموقع: <bdi>28 ديسمبر 2026</bdi></p></footer></body>'))
+    return d, base
+
+
 @case("a product-price claim changes with no review entry", True)
 def _(d, base):
     with open(os.path.join(d, "docs/blog/phone/index.html"), "a", encoding="utf-8") as f:

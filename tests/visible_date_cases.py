@@ -21,10 +21,14 @@ ROOT = os.path.dirname(HERE)
 GUARD = os.path.join(ROOT, "scripts", "check_visible_dates.py")
 
 PAGE = """<html><head><script type="application/ld+json">{"@type": "BlogPosting",
-"dateModified": "%s"}</script></head><body><article>
-<p class="meta">مقارنات وأدلة · آخر تحديث <bdi>%s</bdi></p>
+"dateModified": "%(mod)s"}</script></head><body><article>
+<p class="meta">مقارنات وأدلة · آخر تحديث <bdi>%(meta)s</bdi></p>
 <div class="codecard"><span class="cc-d">آخر تحديث: <bdi>1 ديسمبر 2026</bdi></span></div>
-</article></body></html>"""
+</article><footer class="ft"><p class="ftn">قد نحصل على عمولة. %(label)s: <bdi>%(foot)s</bdi></p></footer></body></html>"""
+
+
+def page(mod, meta, foot=None, label="آخر تحديث للموقع"):
+    return PAGE % {"mod": mod, "meta": meta, "foot": foot or meta, "label": label}
 
 
 def run(pages):
@@ -39,13 +43,24 @@ def run(pages):
 
 CASES = [
     ("the page prints its own dateModified", [
-        ("a/index.html", PAGE % ("2026-12-24", "24 ديسمبر 2026"))], 0),
+        ("a/index.html", page("2026-12-24", "24 ديسمبر 2026"))], 0),
     ("the page prints an older date", [
-        ("a/index.html", PAGE % ("2026-12-24", "1 ديسمبر 2026"))], 1),
+        ("a/index.html", page("2026-12-24", "1 ديسمبر 2026"))], 1),
     ("the code card's date is not the page's date", [
-        ("a/index.html", PAGE % ("2026-12-10", "10 ديسمبر 2026"))], 0),
+        ("a/index.html", page("2026-12-10", "10 ديسمبر 2026"))], 0),
     ("nothing to compare is a failure, not a pass", [
         ("a/index.html", "<html><body><p>no dates at all</p></body></html>")], 1),
+    # The footer prints the site's date, not the page's: an older page under a newer site
+    # date is correct, which is the whole point of the wording.
+    ("an older page under a newer site date in the footer", [
+        ("a/index.html", page("2026-12-28", "28 ديسمبر 2026")),
+        ("b/index.html", page("2026-12-10", "10 ديسمبر 2026", foot="28 ديسمبر 2026"))], 0),
+    # The bug of 28 Dec 2026: a literal footer date on every page while the site moved on.
+    ("a footer date that is not the newest dateModified on the site", [
+        ("a/index.html", page("2026-12-28", "28 ديسمبر 2026")),
+        ("b/index.html", page("2026-12-10", "10 ديسمبر 2026", foot="1 ديسمبر 2026"))], 1),
+    ("a footer date with no word saying it is the site's", [
+        ("a/index.html", page("2026-12-24", "24 ديسمبر 2026", label="آخر تحديث"))], 1),
 ]
 
 failures = 0

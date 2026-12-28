@@ -128,6 +128,25 @@ def qualifies(text):
     return False, ""
 
 
+LD = re.compile(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', re.S | re.I)
+
+
+def claim_hash(page):
+    """What the page claims: the reader-visible article words plus its structured data.
+
+    Chrome is not part of the claim. On 28 Dec 2026 the site footer started printing the
+    site's own date instead of a literal, which changed the bytes of all 222 pages and
+    re-opened the gate on twelve price pages nobody had touched - the same trap as a guard
+    that blocks a correct date fix. A footer date tells no one a new price.
+
+    Structured data stays inside the claim on purpose: a price can move inside offers.price
+    with no visible character changing, and that must still need a review.
+    """
+    html = page.decode("utf-8") if isinstance(page, bytes) else page
+    parts = [article_text(html)] + [m.strip() for m in LD.findall(html)]
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
+
+
 def content_hash(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -179,7 +198,9 @@ def main():
             continue
         raw = open(p, "rb").read()
         prev = _reference_blob(rel, base)
-        if prev is not None and prev == raw:
+        # Unchanged means the claim is unchanged, not the bytes: a site-wide footer date
+        # rewrites every page without changing what any of them says about a price.
+        if prev is not None and claim_hash(prev) == claim_hash(raw):
             continue
         seen += 1
         h = content_hash(text)

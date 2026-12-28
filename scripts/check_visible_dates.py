@@ -11,6 +11,11 @@ The fix is in build.py: the visible line is stamped from the same field that fil
 dateModified. This guard holds the built pages to it - it reads what the reader sees and what
 the crawler is told, and fails when they disagree.
 
+The footer carries a second date: the site's, not the page's. Until 28 Dec 2026 that line was a
+literal «آخر تحديث: 1 ديسمبر 2026» on all 222 pages while dateModified ran to 2026-12-28, so the
+site told the reader one thing and the crawler another. The footer is now stamped from the
+newest dateModified on the site and says «آخر تحديث للموقع»; this guard holds it to both.
+
 Pages with no dateModified, or with no visible update line, are counted and reported rather
 than passed silently: a page the guard could not read is not a clean page.
 
@@ -38,6 +43,14 @@ VISIBLE = [
 ]
 
 
+# The site footer: one date for the whole site, so it is compared against the newest
+# dateModified anywhere in the tree, not against the page's own.
+FOOTER = re.compile(r'<p class="ftn">([^<]*)<bdi>([^<]+)</bdi>')
+# Anything else that prints a date is listed by class, so the guard declares what it does not
+# cover instead of reporting clean over the part it never read.
+DATEY = re.compile(r'(\d{1,2})\s+(\S+)\s+(\d{4})')
+
+
 def parse_visible(text):
     text = text.strip()
     m = re.fullmatch(r'(\d{1,2})\s+(\S+)\s+(\d{4})', text)
@@ -59,40 +72,74 @@ def main():
     pages = dated = compared = 0
     no_line, no_schema, unreadable = [], [], []
     bad = []
+    walk = []
     for base, _, files in os.walk(a.root):
         for fn in files:
             if not fn.endswith('.html'):
                 continue
-            path = os.path.join(base, fn)
-            pages += 1
-            html = open(path, encoding='utf-8').read()
-            m = DM.search(html)
-            seen = []
-            for pat in VISIBLE:
-                seen += pat.findall(html)
-            if not m:
-                if seen:
-                    no_line.append(path)
+            walk.append(os.path.join(base, fn))
+    foot = []
+    for path in walk:
+        pages += 1
+        html = open(path, encoding='utf-8').read()
+        fm = FOOTER.search(html)
+        if fm:
+            foot.append((path, fm.group(1), fm.group(2)))
+        m = DM.search(html)
+        seen = []
+        for pat in VISIBLE:
+            seen += pat.findall(html)
+        if not m:
+            if seen:
+                no_line.append(path)
+            continue
+        dated += 1
+        if not seen:
+            no_schema.append(path)
+            continue
+        want = dt.date.fromisoformat(m.group(1))
+        parsed = 0
+        for text in seen:
+            got = parse_visible(text)
+            if got is None:
+                unreadable.append((path, text))
                 continue
-            dated += 1
-            if not seen:
-                no_schema.append(path)
-                continue
-            want = dt.date.fromisoformat(m.group(1))
-            parsed = 0
-            for text in seen:
-                got = parse_visible(text)
-                if got is None:
-                    unreadable.append((path, text))
-                    continue
-                parsed += 1
-                if got != want:
-                    bad.append((path, got.isoformat(), want.isoformat(), text.strip()))
-            if parsed:
-                compared += 1
+            parsed += 1
+            if got != want:
+                bad.append((path, got.isoformat(), want.isoformat(), text.strip()))
+        if parsed:
+            compared += 1
+
+    # The newest dateModified in the tree is what the footer must print.
+    site_max = ''
+    for path in walk:
+        m = DM.search(open(path, encoding='utf-8').read())
+        if m and m.group(1) > site_max:
+            site_max = m.group(1)
+
+    # The footer prints one date for the whole site, so it is compared against the newest
+    # dateModified in the tree, and its label has to say whose date it is.
+    want_foot = dt.date.fromisoformat(site_max) if site_max else None
+    foot_bad, foot_word = [], []
+    for path, label, text in foot:
+        got = parse_visible(text)
+        if got is None:
+            unreadable.append((path, text))
+            continue
+        if want_foot and got != want_foot:
+            foot_bad.append((path, got.isoformat(), want_foot.isoformat(), text.strip()))
+        if 'للموقع' not in label and 'Site last updated' not in label:
+            foot_word.append((path, label.strip()[-50:]))
+    dates_seen = sorted({t.strip() for _, _, t in foot})
 
     print('pages: %d · with dateModified: %d · with both a visible update date and dateModified: %d'
           % (pages, dated, compared))
+    print('  newest dateModified on the site: %s' % (site_max or 'none'))
+    if not foot:
+        print('FAIL: no page carries a footer date, so the footer was not measured')
+        return 1
+    print('  footer date on %d page(s), %d distinct: %s'
+          % (len(foot), len(dates_seen), ', '.join(dates_seen)[:100]))
     if no_schema:
         print('  %d page(s) carry a visible update line but no dateModified: %s'
               % (len(no_schema), ', '.join(sorted(no_schema)[:5])))
@@ -109,10 +156,30 @@ def main():
         print('The visible line is stamped in build.py from the same field; a literal date in a '
               'body is the bug.')
         return 1
+    if foot_word:
+        print('FAIL: %d footer(s) print a date without saying it is the site\'s: %s'
+              % (len(foot_word), ', '.join('%s %r' % w for w in foot_word[:3])))
+        print('The footer date is not the page date; the label has to say so.')
+        return 1
+    if foot_bad:
+        print('FAIL: %d footer(s) print a date that is not the newest dateModified on the site'
+              % len(foot_bad))
+        for path, got, want, text in foot_bad[:5]:
+            print('  %s footer says %s (%r) but the newest dateModified is %s' % (path, got, text, want))
+        return 1
     if compared == 0:
         print('FAIL: nothing was compared - a zero here means the guard measured nothing, not that '
               'the pages are clean')
         return 1
+    outside = {}
+    for path in walk:
+        rest = re.sub(r'<p class="meta">.*?</p>', '', FOOTER.sub('', open(path, encoding='utf-8').read()), flags=re.S)
+        for cls, inner in re.findall(r'class="([a-z][a-z0-9 -]*)"[^>]*>([^<]{0,140})', rest):
+            if DATEY.search(inner):
+                outside[cls] = outside.get(cls, 0) + 1
+    if outside:
+        print('  outside this guard, declared not ignored: '
+              + ', '.join('%s x%d' % (k, v) for k, v in sorted(outside.items())))
     if not a.quiet:
         print('visible dates ok: every compared page prints its own dateModified')
     return 0
