@@ -147,7 +147,7 @@ UI={
 }
 TODAY=__import__('datetime').datetime.now().strftime('%Y-%m-%d')
 STORE_PATHS={'/','/noon-sa/','/noon-ae/','/namshi-sa/','/namshi-ae/'}
-def codetoday(lang='ar'):
+def codetoday(lang='ar',iso=None):
     if lang=='en':
         return f'<div class="codetoday"><span class="ct-k">The YES999 code today</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">Copy code</button><span class="ct-d">Paste it in the coupon field in your cart; the terms show before you pay</span></div>'
     return f'<div class="codetoday"><span class="ct-k">كود YES999 النهاردة</span><bdi class="code ct-code">YES999</bdi><button class="btn" data-copy type="button">انسخ الكود</button><span class="ct-d">الصقه في خانة القسيمة بالسلة، والشروط تظهر لك قبل الدفع</span></div>'
@@ -495,7 +495,7 @@ def static(path,title,desc,inner,wrap='page',crumb=None,h1=None,sbar=None):
         page(path,title+' | YES999',desc,f'{bc}<article class="post"><h1>{title}</h1>{inner}</article>',sch,'article',img=cov,imgalt=pm.get('alt'))
     elif wrap=='hub':
         fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
-        ct=codetoday() if path in STORE_PATHS else ''
+        ct=codetoday(iso=DATES.get(path,{}).get('d',UP)) if path in STORE_PATHS else ''
         page(path,title+('' if title.endswith('YES999') else ' | YES999'),desc,f'{bc}<div class="wrap store">{ct}<h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
     else:
         fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
@@ -517,7 +517,7 @@ ARLIST=''.join(f'<a href="{B}{r[0]}"><span class="t">{E(r[5] if len(r)>5 and r[5
 # hops from the only page that gets crawled. One link here puts all of them at two.
 ARLIST='<a href="'+B+'/en/blog/"><span class="t">All English guides</span><span class="c">English blog</span></a>'+'<a href="'+B+'/blog/"><span class="t">كل المقالات والأدلة</span><span class="c">المدونة</span></a>'+ARLIST
 home=home.replace('{{ARLIST}}',ARLIST)
-home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(DATES.get('/',{}).get('d',UP))).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO).replace('{{CODETODAY}}',codetoday())
+home=home.replace('{{B}}',B).replace('{{CARDS}}',cards).replace('{{FAQ}}',fh).replace('{{ARD}}',ard(DATES.get('/',{}).get('d',UP))).replace('{{UP}}',UP).replace('{{N}}',str(len(arts))).replace('{{LOGO}}',LOGO).replace('{{CODETODAY}}',codetoday(iso=DATES.get('/',{}).get('d',UP)))
 page('/',HM['title'],HM['desc'],home,[ORG,WS,fs],sbar='none')
 # ---------- English pages ----------
 def codecard_en(ds):
@@ -532,7 +532,7 @@ def static_en(r):
     bc,bs=crumbs([('/','Home'),(None,r.get('crumb',r['title']))],lang='en')
     h1=r.get('h1',r['title']);fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
     if wrap=='hub':
-        ct=codetoday('en') if r['path'] in STORE_PATHS else ''
+        ct=codetoday('en',iso=DATES.get(EN_PREFIX+r['path'],{}).get('d',UP)) if r['path'] in STORE_PATHS else ''
         page(p,r['title'],r['desc'],f'{bc}<div class="wrap store">{ct}<h1>{E(h1)}</h1>{inner}</div>',sch,sbar=r.get('sbar'),lang='en',ar_path=r['path'])
     else:
         page(p,r['title'],r['desc'],f'{bc}<div class="page"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=r.get('sbar','none'),lang='en',ar_path=r['path'])
@@ -572,7 +572,7 @@ if os.path.exists('data/home_en.html'):
     fsch=faqs(hf,lang='en')[1]
     ENLIST=('<a href="'+B+'/en/blog/"><span class="t">All English guides</span><span class="c">Guides</span></a>' if EN_ARTS else '')+''.join(f'<a href="{B}/en{r["path"]}"><span class="t">{E(r.get("crumb",r["title"]))}</span><span class="c">Guide</span></a>' for r in EN_STATIC)
     hb=hb.replace('{{ENLIST}}',ENLIST)
-    hb=hb.replace('{{B}}',B).replace('{{FAQ}}',fhh).replace('{{ARD}}',ard_en(DATES.get('/',{}).get('d',UP))).replace('{{LOGO}}',LOGO).replace('{{N}}',str(len(arts))).replace('{{CODETODAY}}',codetoday('en'))
+    hb=hb.replace('{{B}}',B).replace('{{FAQ}}',fhh).replace('{{ARD}}',ard_en(DATES.get('/en/',{}).get('d',UP))).replace('{{LOGO}}',LOGO).replace('{{N}}',str(len(arts))).replace('{{CODETODAY}}',codetoday('en',iso=DATES.get('/en/',{}).get('d',UP)))
     page(EN_PREFIX+'/',HE['title'],HE['desc'],hb,[ORG,WS,fsch],sbar='none',lang='en',ar_path='/')
     EN_URLS.append(EN_PREFIX+'/')
 urls+=EN_URLS
