@@ -58,6 +58,14 @@ jobs:
       # same date edit was made in six places on one page and one was missed on its English
       # twin: the eye does not scale, counting does. scripts/check_page_dates.py is the
       # reviewer's file, unchanged; it is given the pages this deploy actually changed.
+      # Six pages printed «آخر تحديث 1 ديسمبر 2026» while their JSON-LD said 24 or 10 December:
+      # the visible line was a literal in the body, dateModified came from the record. The line
+      # is stamped from the field now, and this holds every page to it - including pages this
+      # commit did not touch, because the sixth page was written before the fix and nobody read it.
+      - name: visible-date guard self-test (4 cases, 2 must fail)
+        run: python3 tests/visible_date_cases.py
+      - name: every page prints its own dateModified
+        run: python3 scripts/check_visible_dates.py
       - name: every date on a changed page is the page's own date
         run: |
           set -e

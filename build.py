@@ -140,6 +140,21 @@ def codetoday(lang='ar'):
 ENM={1:'January',2:'February',3:'March',4:'April',5:'May',6:'June',7:'July',8:'August',9:'September',10:'October',11:'November',12:'December'}
 def ard_en(iso):
     y,m,d=iso.split('-');return f'{int(d)} {ENM[int(m)]} {y}'
+
+# The visible "last updated" line and dateModified are the same fact printed twice. On 28 Dec
+# 2026 six pages printed 1 December while their JSON-LD said 24 or 10 December, because the
+# visible date was a literal typed into the body while dateModified came from the record. Six
+# pages were the symptom; a literal date in a body was the cause, and the next body written
+# would have been born wrong. The line is now stamped from the field, and
+# scripts/check_visible_dates.py fails the deploy when the two disagree.
+META_AR=re.compile(r'(<p class="meta">[^<]*آخر تحديث[^<]*<bdi>)[^<]*(</bdi>)')
+META_EN=re.compile(r'(<p class="meta">[^<]*Last updated[^<]*<bdi>)[^<]*(</bdi>)')
+def stamp_meta(html, iso, lang='ar'):
+    if not iso:
+        return html
+    pat=META_AR if lang=='ar' else META_EN
+    text=ard(iso) if lang=='ar' else ard_en(iso)
+    return pat.sub(lambda m: m.group(1)+text+m.group(2), html, count=1)
 def fill_tokens(text, slug, lang='ar'):
     if not text:
         return text
@@ -430,7 +445,8 @@ for a in arts:
         if a.get('h1'):sch[1]['headline']=a['h1']
         _rel=rels(arts,a,lang='ar')
         _rl=('<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in _rel])) if _rel else ''
-        h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{a['b'].strip().replace('{{B}}',B)}{_rl}</article>'''
+        _rawbody=stamp_meta(a['b'].strip().replace('{{B}}',B),a.get('mod',a['date']),'ar')
+        h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{_rawbody}{_rl}</article>'''
         page(p,fill_tokens(a.get('seo',a['title']),a['slug'],'ar')+' | YES999',fill_tokens(a['desc'],a['slug'],'ar'),h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
     body,fl,toc=md(a['b'],st,a['slug'],'ar')
     fh=''
@@ -498,7 +514,7 @@ def cta_en():
     return f'<div class="cta-inline"><p>{U["cta_p"]}</p><button class="btn" data-copy type="button">{U["copy"]}</button></div>'
 def static_en(r):
     p=EN_PREFIX+r['path'];wrap=r.get('wrap','page')
-    inner=r['body'].replace('{{B}}',B)
+    inner=stamp_meta(r['body'].replace('{{B}}',B),DATES.get(p,{}).get('d',UP),'en')
     bc,bs=crumbs([('/','Home'),(None,r.get('crumb',r['title']))],lang='en')
     h1=r.get('h1',r['title']);fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
     if wrap=='hub':
