@@ -246,7 +246,7 @@ def main():
 
     if needs:
         for rel, h, raw_h, why, missing in needs:
-            print("FAIL: %s changed and carries %s, but no independent review passed these bytes"
+            print("FAIL: %s changed and carries %s, but no independent review passed this claim"
                   % (rel, why))
             if missing:
                 print("      %s" % missing)
@@ -254,8 +254,11 @@ def main():
             print("      file_sha256    (the raw bytes on disk):             %s" % raw_h)
         print("%d product-price page(s) need review before this can publish" % len(needs))
         sys.exit(1)
+    # The gate opens on what the page CLAIMS (article text plus JSON-LD), so a footer or nav
+    # edit that leaves the claim alone passes. Saying "no product-price page changed" over a
+    # file that did change is the wrong words over a right answer.
     print("%d product-price page(s) changed, all reviewed" % seen if seen
-          else "no product-price page changed")
+          else "no product-price claim changed")
 
 
 if __name__ == "__main__":
