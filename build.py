@@ -18,6 +18,7 @@ import datetime as _dt
 PINS=_json.load(open(PINS_FILE,encoding='utf-8')) if __import__('os').path.exists(PINS_FILE) else {'ar':{},'en':{}}
 try: DATES=json.load(open(DATE_FILE,encoding='utf-8'))
 except Exception: DATES={}
+from scripts.content import DATE_IN_TEXT
 import datetime,hashlib,re,os
 TODAY=datetime.date.today().isoformat()
 CARD=re.compile(r'(<h2>(?:مقالات ذات صلة|Related guides)</h2>)?<div class="pcg">.*?</div></article>|(<h2>(?:مقالات ذات صلة|Related guides)</h2>)?<div class="pcg">.*?</div>\s*$',re.S)
@@ -30,10 +31,23 @@ def article_body(body):
     card is spending it on nothing. So the hash covers the article, not its neighbours.
     """
     return CARD.sub('',body)
+def _date_free(text):
+    """The date lines are not content: strip them before hashing.
+
+    On 28 Dec 2026 six pages printed a date that disagreed with dateModified; stamping the
+    line from the field fixed it, but the stamped date changed the body, so the hash moved
+    and dateModified jumped to the build day - a date-only fix moving the date it was fixing.
+    scripts/check_mod.py already hashes the published text with the dates removed; this is
+    the same rule applied to the source side.
+    """
+    for pat in DATE_IN_TEXT:
+        text=pat.sub('',text)
+    return text
+
 def stamp(path,title,desc,body,default=None):
     """Remember the date a page's own content last changed, so sitemap lastmod
     only moves when the page really changes (the global footer date is excluded)."""
-    h=hashlib.sha256((title+'\n'+desc+'\n'+article_body(body)).encode('utf-8')).hexdigest()
+    h=hashlib.sha256((title+'\n'+desc+'\n'+_date_free(article_body(body))).encode('utf-8')).hexdigest()
     if os.environ.get('MIGRATE_HASHES')=='1':
         rec=DATES.setdefault(path,{'h':h,'d':default or TODAY})
         rec['h']=h
