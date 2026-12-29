@@ -43,6 +43,11 @@ def sources_for(root, path):
     """The files whose content produces this page."""
     parts = path.strip("/").split("/")
     slug = parts[-1] if parts and parts[-1] else ""
+    # The blog index is built from the articles themselves: its cards are the article set,
+    # so publishing two articles changes that page. Without this the index was mapped to
+    # data/static.json and failed on 29 Dec 2026 for a change it really had.
+    if parts in (["blog"], ["en", "blog"]):
+        return ["content/articles", "content/en/articles"]
     if "blog" in parts and slug:
         cands = ["content/articles/%s.md" % slug, "content/en/articles/%s.md" % slug]
         if any(os.path.exists(os.path.join(root, c)) for c in cands):
