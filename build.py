@@ -242,7 +242,7 @@ def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imga
 <p class="ftn">{U['ftn']}<bdi>{dt(SITE_UPD)}</bdi></p></div></footer>
 <div id="live" class="sr" aria-live="polite"></div>
 <script src="{B}/assets/app.js" defer></script></body></html>'''
-    d=os.path.join('docs',path.strip('/'));os.makedirs(d,exist_ok=True)
+    d=os.path.join(OUT,path.strip('/'));os.makedirs(d,exist_ok=True)
     h=h.replace('__WEB3FORMS_KEY__',S.get('web3forms_key','__WEB3FORMS_KEY__'))
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(h)
     stamp(path,title,desc,stampkey if stampkey is not None else body,stampdate)
@@ -324,7 +324,18 @@ def read_stamps(slug):
     if not stamps:
         raise SystemExit('FAIL: %s has no read record with a read_at in data/price-reads.json. '
                          'Record the read; the build will not invent a time.' % slug)
-    return [_dt.datetime.fromisoformat(x) for x in stamps]
+    # One shape for every stamp. The record holds three: aware timestamps from the writer,
+    # bare 'YYYY-MM-DDTHH:MM' from an earlier path, and rows with no read_at at all whose day
+    # comes from 'date'. Mixing them raised "can't subtract offset-naive and offset-aware
+    # datetimes" and took the whole build down, which stopped the site publishing on 29 Dec
+    # 2026. A stamp with no offset is read as Cairo time, which is where these reads happen.
+    out = []
+    for x in stamps:
+        d = _dt.datetime.fromisoformat(x)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=_dt.timezone(_dt.timedelta(hours=2)))
+        out.append(d)
+    return out
 
 def read_date(slug, lang='ar'):
     d = read_stamps(slug)[0]
@@ -440,8 +451,9 @@ def parse(f):
     for l in hd.strip().split('\n'):
         k,v=l.split(':',1);m[k.strip()]=v.strip()
     return m,body
-if os.path.exists('docs'):shutil.rmtree('docs')
-shutil.copytree('assets','docs/assets');open('docs/.nojekyll','w').write('')
+OUT='docs.new'
+shutil.rmtree(OUT, ignore_errors=True)
+shutil.copytree('assets',OUT+'/assets');open(OUT+'/.nojekyll','w').write('')
 arts=[]
 for f in sorted(glob.glob('content/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;arts.append(m)
@@ -602,18 +614,18 @@ if os.path.exists('data/home_en.html'):
     page(EN_PREFIX+'/',HE['title'],HE['desc'],hb,[ORG,WS,fsch],sbar='none',lang='en',ar_path='/')
     EN_URLS.append(EN_PREFIX+'/')
 urls+=EN_URLS
-open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(u)}</loc><lastmod>{DATES.get(u,{}).get("d",UP)}</lastmod></url>' for u in urls)+'</urlset>')
-open('docs/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}/sitemap.xml\nSitemap: {B}/sitemap-hubs.xml\n')
+open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{url(u)}</loc><lastmod>{DATES.get(u,{}).get("d",UP)}</lastmod></url>' for u in urls)+'</urlset>')
+open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {B}/sitemap.xml\nSitemap: {B}/sitemap-hubs.xml\n')
 # A two-URL sitemap whose only job is to be a fresh, clean fetch for the two hub pages
 # that link every article. Google has not read our main sitemap since 21 Dec, so this
 # is a new entry point rather than an edit to a file whose status is stuck.
-open('docs/sitemap-hubs.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+open(OUT+'/sitemap-hubs.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
   +''.join(f'<url><loc>{url(u)}</loc><lastmod>{DATES.get(u,{}).get("d",UP)}</lastmod></url>' for u in ('/blog/','/en/blog/'))
   +'</urlset>')
 json.dump(DATES,open(DATE_FILE,'w',encoding='utf-8'),ensure_ascii=False,indent=0,sort_keys=True)
-open('docs/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة غير موجودة | YES999</title><meta name="robots" content="noindex"><body style="font-family:sans-serif;text-align:center;padding:60px"><h1>الصفحة غير موجودة</h1><p><a href="'+B+'/">العودة للرئيسية</a></p></body></html>')
+open(OUT+'/404.html','w',encoding='utf-8').write('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>الصفحة غير موجودة | YES999</title><meta name="robots" content="noindex"><body style="font-family:sans-serif;text-align:center;padding:60px"><h1>الصفحة غير موجودة</h1><p><a href="'+B+'/">العودة للرئيسية</a></p></body></html>')
 # files that must survive a rebuild (search-console verification, etc.)
-if os.path.isdir('static'):shutil.copytree('static','docs',dirs_exist_ok=True)
+if os.path.isdir('static'):shutil.copytree('static',OUT,dirs_exist_ok=True)
 print(len(arts),'articles',len(urls),'urls')
 
 
@@ -621,7 +633,7 @@ print(len(arts),'articles',len(urls),'urls')
 # «readdate» reached the meta description, the og card and the JSON-LD of eight pages, so
 # search results and social cards read the placeholder itself. The build now fails instead.
 _leaks = []
-for _dp, _dirs, _files in os.walk('docs'):
+for _dp, _dirs, _files in os.walk(OUT):
     for _f in _files:
         if not _f.endswith(('.html', '.xml')):
             continue
@@ -636,3 +648,19 @@ if _leaks:
     for _p, _tok in _leaks[:10]:
         print('FAIL: %s still carries the placeholder %s' % (_p, _tok))
     raise SystemExit('FAIL: %d built file(s) carry a placeholder; a reader would see it' % len(_leaks))
+
+# The swap, not the build, is what publishes. Until 29 Dec 2026 the build deleted docs/ first
+# and then wrote into it, so a crash half way left the repo with an empty site and the next
+# push published the emptiness. Now the build writes docs.new, and docs/ is replaced only
+# after every check above passed and the new tree has at least as many pages as the old one.
+_new = sum(1 for _d, _s, _f in os.walk(OUT) for _x in _f if _x.endswith('.html'))
+_old = sum(1 for _d, _s, _f in os.walk('docs') for _x in _f if _x.endswith('.html')) if os.path.isdir('docs') else 0
+if _old and _new < _old:
+    raise SystemExit('FAIL: the new tree has %d page(s) and the live one has %d; docs/ was left '
+                     'untouched and %s kept for inspection' % (_new, _old, OUT))
+shutil.rmtree('docs.old', ignore_errors=True)
+if os.path.isdir('docs'):
+    os.rename('docs', 'docs.old')
+os.rename(OUT, 'docs')
+shutil.rmtree('docs.old', ignore_errors=True)
+print('published: %d page(s) in docs/ (the previous tree had %d)' % (_new, _old))

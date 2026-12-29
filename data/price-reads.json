@@ -608,6 +608,94 @@
    "bank": null,
    "read_at": "2026-12-27T13:22:00+02:00",
    "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/",
+   "status": 200,
+   "price": "86",
+   "was": "345",
+   "bank": null,
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null",
+   "article": "namshi-shoe-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
+   "status": 200,
+   "price": "115",
+   "was": "199",
+   "bank": null,
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null",
+   "article": "namshi-shoe-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/",
+   "status": 200,
+   "price": "154",
+   "was": "259",
+   "bank": null,
+   "note": "price is ProductPrice_value; was is ProductPrice_preReductionPrice, null when the page shows no before-price; namshi has no 'best price with offers' element, so bank is null",
+   "article": "namshi-shoe-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/",
+   "status": 200,
+   "price": "1298",
+   "was": "1599",
+   "bank": null,
+   "note": "price is what the page offers for sale; was is the before-price; bank is the 'best price with offers' figure, which is not the shelf price and must never be printed as one",
+   "article": "noon-phone-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/",
+   "status": 200,
+   "price": "929",
+   "was": "1299",
+   "bank": null,
+   "note": "price is what the page offers for sale; was is the before-price; bank is the 'best price with offers' figure, which is not the shelf price and must never be printed as one",
+   "article": "noon-phone-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/",
+   "status": 200,
+   "price": "1013.1",
+   "was": "1299",
+   "bank": null,
+   "note": "price is what the page offers for sale; was is the before-price; bank is the 'best price with offers' figure, which is not the shelf price and must never be printed as one",
+   "article": "noon-phone-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/",
+   "status": 200,
+   "price": "949",
+   "was": "1699",
+   "bank": null,
+   "note": "price is what the page offers for sale; was is the before-price; bank is the 'best price with offers' figure, which is not the shelf price and must never be printed as one",
+   "article": "noon-phone-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/",
+   "status": 200,
+   "price": "1349",
+   "was": null,
+   "bank": null,
+   "note": "price is what the page offers for sale; was is the before-price; bank is the 'best price with offers' figure, which is not the shelf price and must never be printed as one",
+   "article": "noon-phone-prices",
+   "date": "2026-12-28",
+   "read_at": "2026-12-28T20:19:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
