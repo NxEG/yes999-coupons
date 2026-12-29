@@ -275,6 +275,34 @@ def row_stamp(row):
     return None
 
 
+def site_offset(reads):
+    """The clock the record's stamps are written in.
+
+    Every read_at carries the site's offset ("+02:00"), and the build judges a row's age against
+    that clock. On 29 Dec 2026 this guard used the machine's clock instead: CI runs in UTC, so a
+    row the build had correctly warned about looked 46 hours old to the guard, which then failed
+    the deploy for a warning that should not have been there. The record knows the offset; the
+    guard takes it from the record rather than assuming where it runs.
+    """
+    for r in reversed(reads):
+        stamp = r.get("read_at") or ""
+        if len(stamp) > 19:
+            try:
+                return datetime.datetime.fromisoformat(stamp).utcoffset()
+            except ValueError:
+                continue
+    return datetime.timedelta(hours=2)
+
+
+def now_for(reads, forced=None):
+    """The site's local time, naive, so it compares with a row stamp."""
+    if forced:
+        return datetime.datetime.fromisoformat(forced)
+    return (datetime.datetime.now(datetime.timezone.utc)
+            .astimezone(datetime.timezone(site_offset(reads)))
+            .replace(tzinfo=None))
+
+
 def newest_reads(record):
     """url -> newest read_at as a naive datetime, from the record of reads."""
     out = {}
@@ -467,11 +495,12 @@ def main(argv=None):
         return 2
 
     allow = load_allow(args.allow_file)
-    now = datetime.datetime.fromisoformat(args.now) if args.now else datetime.datetime.now()
-    reads = {}
+    raw_reads = []
     if os.path.exists(args.record):
         with open(args.record, encoding="utf-8") as f:
-            reads = newest_reads(json.load(f)["reads"])
+            raw_reads = json.load(f)["reads"]
+    reads = newest_reads(raw_reads)
+    now = now_for(raw_reads, args.now)
     total_tokens = total_viol = checked = skipped = rows_seen = 0
     for path in files:
         res = check_page(path, allow.get(os.path.normpath(path), []), args.verbose)

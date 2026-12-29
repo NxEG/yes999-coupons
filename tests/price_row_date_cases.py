@@ -12,6 +12,8 @@ fails a correct page gets switched off.
 
 Run: python3 tests/price_row_date_cases.py
 """
+import datetime
+import importlib.util
 import json
 import os
 import subprocess
@@ -64,7 +66,35 @@ CASES = [
      [row(FRESH_WARNED)], ["2026-12-29T13:00:00"], "2026-12-29T13:30", 1),
 ]
 
+# The guard must judge a row's age on the clock the record is written in, not the clock of the
+# machine it runs on. It used the machine's clock on 29 Dec 2026, CI runs in UTC, and a row the
+# build had correctly warned about looked 46 hours old - so the guard failed the deploy for a
+# warning that was right. These three checks hold the clock to the record.
+spec = importlib.util.spec_from_file_location("cpd", GUARD)
+cpd = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cpd)
+
 failures = 0
+CLOCK_CASES = [
+    ("the clock comes from the record's +02:00 stamps",
+     cpd.site_offset([{"read_at": "2026-12-27T13:21:00+02:00"}]), datetime.timedelta(hours=2)),
+    ("a UTC record gets a UTC clock",
+     cpd.site_offset([{"read_at": "2026-12-27T13:21:00+00:00"}]), datetime.timedelta(0)),
+    ("a record with no offset falls back to the site's two hours",
+     cpd.site_offset([]), datetime.timedelta(hours=2)),
+]
+for name, got, want in CLOCK_CASES:
+    ok = got == want
+    print(("ok    " if ok else "WRONG ") + name + " (got %s, wanted %s)" % (got, want))
+    failures += 0 if ok else 1
+cairo_now = (datetime.datetime.now(datetime.timezone.utc)
+             .astimezone(datetime.timezone(datetime.timedelta(hours=2))).replace(tzinfo=None))
+got = cpd.now_for([{"read_at": "2026-12-27T13:21:00+02:00"}])
+ok = abs((got - cairo_now).total_seconds()) < 120
+print(("ok    " if ok else "WRONG ") + "the guard's now is the site's now (got %s, site %s)"
+      % (got.strftime("%H:%M"), cairo_now.strftime("%H:%M")))
+failures += 0 if ok else 1
+
 for name, rows, stamps, now, want in CASES:
     d = tempfile.mkdtemp(prefix="prd-y999-")
     page = os.path.join(d, "index.html")
@@ -84,5 +114,5 @@ for name, rows, stamps, now, want in CASES:
         print("      the guard did not say how many price rows it checked")
         failures += 1
 
-print("%d case(s), %d failure(s)" % (len(CASES), failures))
+print("%d case(s), %d failure(s)" % (len(CASES) + len(CLOCK_CASES) + 1, failures))
 sys.exit(1 if failures else 0)
