@@ -212,7 +212,8 @@ def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imga
     sb=('' if sbar=='none' else (sbar.replace('{{B}}',B).replace('{{P}}',pre) if sbar else f'<a class="btn ghost" href="{B}{pre}/#stores">{U["sbar_store"]}</a>'))
     ogi=img or (B+'/assets/og.png')
     ogx=f'<meta property="og:image" content="{ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-    if imgalt:ogx+=f'<meta property="og:image:alt" content="{E(imgalt)}"><meta property="og:image:type" content="image/jpeg">'
+    ogx+=f'<meta property="og:image:alt" content="{E(imgalt or title)}">'
+    if imgalt:ogx+=f'<meta property="og:image:type" content="image/jpeg">'
     def keep(items):
         return [(h,t) for h,t in items if lang!='en' or h in EN_EXISTS]
     nav=''.join(f'<a href="{B}{pre}{h}">{t}</a>' for h,t in keep(U['nav']))
