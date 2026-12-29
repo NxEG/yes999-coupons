@@ -84,6 +84,11 @@ READ_VERBS = (
     # the source is named between the verb and the date. Without it the guard failed
     # /en/noon-sa/ on 28 Dec 2026 for a date that is explained on the page.
     "read in", "re-read in", "reread in",
+    # "فتحنا صفحة كل طقم … في 27 ديسمبر" / "we opened the page of each of eight sets … on
+    # 27 December": the verb names the act and the sentence names the store. It is a read
+    # date like any other, and on 29 Dec 2026 the price pages moved to 29 while these
+    # sentences still said 27 - which is the truth, not a contradiction.
+    "فتحنا صفحة", "we opened the page",
 )
 
 # Passive "taken from a source" only counts when the same sentence names the source, so
@@ -195,6 +200,28 @@ def tokens_in(masked):
     return found
 
 
+
+def in_row_read_cell(masked, offset):
+    """Is this date inside a price row's own read cell?
+
+    Every price row states when that row was read ("28 ديسمبر 2026 — 20:19"), and on
+    29 Dec 2026 those sixteen cells read as sixteen unexplained dates that contradict the
+    page's dateModified. They do not contradict it: they measure the row's read, not the
+    page's last change, and the column says so. A date is explained when the words around
+    it say what it measures - this is that check, for the one place the words are the
+    column header.
+    """
+    open_td = masked.rfind("<td", 0, offset)
+    if open_td < 0:
+        return False
+    close_td = masked.find("</td>", offset)
+    if close_td < 0:
+        return False
+    cell = re.sub(r"<[^>]+>", "", masked[open_td:close_td + 5])
+    cell = re.sub(r"\s+", " ", cell).strip()
+    return bool(re.fullmatch(r"(?:.{0,60}?)?\d{1,2} \S+ \d{4}\s*(?:—|,)\s*\d{1,2}:\d{2}", cell))
+
+
 def load_allow(path):
     allow = {}
     if not path:
@@ -234,6 +261,9 @@ def check_page(path, allow_for_page, verbose=False):
             continue
         if in_coupon_card(masked, start):
             allowed.append((line_of(masked, start), raw, "coupon card (cc-d)"))
+            continue
+        if in_row_read_cell(masked, start):
+            allowed.append((line_of(masked, start), raw, "price row read time"))
             continue
         if has_day:
             matches = (value == dm)

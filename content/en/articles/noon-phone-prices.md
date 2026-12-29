@@ -1,5 +1,5 @@
 title: Noon phone prices: eight models, one read | YES999
-desc: Eight Noon Saudi phone pages read on 27 December 2026: the price shown on each, the link, and what the code does to the cart total.
+desc: Eight Noon Saudi phone pages the price shown on each, the link, and what the code does to the cart total.
 date: 2026-12-20
 mod: 2026-12-27
 cluster: noon
@@ -31,7 +31,7 @@ This page is not a ranking of the best phones. It is a price read. We opened the
 | 3,159.00 | «band» | Samsung Galaxy S25 Ultra AI Dual SIM Titanium Grey 12GB RAM 256GB 5G - Middle East Version | [Open](https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/) | «readat» |
 | 4,489.00 | «band» | Apple iPhone 17 Pro Max 256 GB Cosmic Orange 5G (E-sim only) - Middle East Version | [Open](https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/) | «readat» |
 
-**«checked».** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the product pages as they are written there, including the differences in style between one model and another, so you can search for the same name on Noon.
 
@@ -93,7 +93,7 @@ We did not check whether each model is in stock in every city, nor installment p
 
 ## Update
 
-The prices were read on 27 December 2026. We read again every seven days and update what changed. If the figure at the link differs, the page is right and this table is not.
+Every row in the table states its own read date. We read again every seven days and update what changed. If the figure at the link differs, the page is right and this table is not.
 
 ::faq Are these the cheapest phones on Noon?|No. These are eight models chosen to cover the price bands, not the whole store and not necessarily its cheapest.
 ::faq Why is the table price higher than the big number on the product page?|Because the lower figure carries a "Best Price with offers" badge, meaning it is conditional on offers. The table takes the ordinary purchase price.

@@ -28,12 +28,22 @@ PAGE = """<html><head><script type="application/ld+json">{"@type": "BlogPosting"
 
 
 # The code card's own date: when the codes were last checked, from data/price-reads.json.
+# It is read from the record, not typed: the fixtures said 27 December and went stale the
+# moment a read landed on the 28th, failing three cases that were describing a real page.
+import json as _json, os as _os
+_AR_M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس',
+         'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+_root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_reads = _json.load(open(_os.path.join(_root, 'data', 'price-reads.json'), encoding='utf-8'))['reads']
+_d = max(r['date'] for r in _reads if r.get('date'))
+_y, _m, _dd = (int(x) for x in _d.split('-'))
+CARD_DATE = '%d %s %d' % (_dd, _AR_M[_m - 1], _y)
 CARD_OK = ('<div class="codetoday"><span class="ct-v">آخر تحقّق من الأكواد: '
-           '<bdi class="ct-verified" data-ct-verified>27 ديسمبر 2026</bdi></span></div>')
+           '<bdi class="ct-verified" data-ct-verified>%s</bdi></span></div>' % CARD_DATE)
 CARD_WRONG = ('<div class="codetoday"><span class="ct-v">آخر تحقّق من الأكواد: '
               '<bdi class="ct-verified" data-ct-verified>20 ديسمبر 2026</bdi></span></div>')
 CARD_UNLABELLED = ('<div class="codetoday"><span class="ct-d">الصقه في السلة · '
-                   '<bdi class="ct-date" data-ct-date>27 ديسمبر 2026</bdi></span></div>')
+                   '<bdi class="ct-date" data-ct-date>%s</bdi></span></div>' % CARD_DATE)
 
 
 def page(mod, meta, foot=None, label="آخر تحديث للموقع", card=CARD_OK):

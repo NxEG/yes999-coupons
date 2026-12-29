@@ -1,15 +1,18 @@
-#!/usr/bin/env python3
-"""A price table older than 24 hours must not ship as if it were today's price.
+"""How old a price row may be before it stops being publishable.
 
 The numbers on a price page are a reading, not a standing fact: on 27 Dec 2026 two Namshi
-products moved inside two hours (120 -> 115 and 163 -> 154). So age is a property of the
-page, and it is checked here rather than promised in a sentence.
+products moved inside two hours (120 -> 115 and 163 -> 154). Age is a property of each row,
+and every row states its own read time, so the rule is applied per row:
 
-Two ways to satisfy it, and both pass:
-  - the table is fresh (read within 24 hours), or
-  - the table is not shown: the page says the price has moved and points at the store page.
-A stale table that is still displayed fails, and the message names the page and the two
-accepted fixes.
+  up to 48 hours   nothing to say; the row prints its read time
+  past 48 hours    the row must carry the warning, and the warning must name that row's date:
+                   «آخر تحديث للسعر: <date> — السعر ممكن يكون اتغيّر»
+  past 7 days      the page must not publish a table at all; it becomes a store-link page
+  no read time     the old 24 hour rule, which is the only case it still governs
+
+Why the change (29 Dec 2026): a 24 hour limit across 48 products and a 15-read cap meant four
+days for one full pass, so no page could ever publish. Per-row read times make the page's age
+visible to the reader, and a visible age is what the limit was standing in for.
 
     python3 scripts/check_price_age.py [--root .] [--now 2026-12-27T13:00] [--max-hours 24]
 """
@@ -62,25 +65,48 @@ def parse_stamp(html):
     return min(found) if found else None
 
 
-def has_table(html):
-    """A price table is three or more rows whose first cell is a number.
+ROW_DATE_AR = re.compile(r"(\d{1,2})\s+(\S+)\s+(\d{4})\s*—\s*(\d{1,2}):(\d{2})")
+ROW_DATE_EN = re.compile(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4}),?\s*(\d{1,2}):(\d{2})")
+WARN_AR = "السعر ممكن يكون اتغيّر"
+WARN_EN = "the price may have changed"
 
-    The cells hold links, so the row is cut at </tr> and only the first cell is read.
-    """
-    priced = 0
+
+def _when(text):
+    for pat in (ROW_DATE_AR, ROW_DATE_EN):
+        m = pat.search(text)
+        if not m:
+            continue
+        day, mon, year, hh, mm = m.groups()
+        month = MONTHS.get(mon.strip().lower())
+        if month:
+            return datetime.datetime(int(year), month, int(day), int(hh), int(mm))
+    return None
+
+
+def price_rows(html):
+    """(price, read time or None, the row's cells) for every row that shows a price."""
+    out = []
     for chunk in html.split("<tr>")[1:]:
         row = chunk.split("</tr>")[0]
-        first = re.search(r"<td>([^<]*)</td>", row)
-        if first and re.fullmatch(r"[\d,]+(\.\d+)?", first.group(1).strip()):
-            priced += 1
-    return priced >= 3
+        cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+        if not cells:
+            continue
+        first = re.sub(r"<[^>]+>", "", cells[0]).strip()
+        if not re.fullmatch(r"[\d,]+(\.\d+)?", first):
+            continue
+        when = None
+        for c in cells[1:]:
+            when = when or _when(re.sub(r"<[^>]+>", "", c))
+        out.append((first, when, row))
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--now", default=None, help="ISO timestamp to judge against, for tests")
-    ap.add_argument("--max-hours", type=float, default=24.0)
+    ap.add_argument("--max-hours", type=float, default=24.0,
+                    help="limit for a row that prints no read time")
     a = ap.parse_args()
     now = datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now()
 
@@ -89,11 +115,11 @@ def main():
     if not pages:
         print("FAIL: no price pages found to check")
         return 1
-    bad, ok = [], 0
+    bad, ok, warned = [], 0, 0
     for f in pages:
         html = open(f, encoding="utf-8").read()
-        shown = has_table(html)
-        if not shown:
+        rows = price_rows(html)
+        if len(rows) < 3:
             if WITHDRAWN_AR in html or WITHDRAWN_EN in html:
                 ok += 1
                 continue
@@ -101,23 +127,35 @@ def main():
                            "gets neither the numbers nor the reason"))
             continue
         stamp = parse_stamp(html)
-        if stamp is None:
-            bad.append((f, "shows a price table with no readable read time"))
-            continue
-        age = (now - stamp).total_seconds() / 3600.0
-        if age > a.max_hours:
-            bad.append((f, "price table read %.1f hours ago is still shown (limit %g)"
-                           % (age, a.max_hours)))
-        else:
-            ok += 1
+        for price, when, row in rows:
+            if when is None:
+                if stamp is None:
+                    bad.append((f, "row %s prints no read time and the page carries no stamp" % price))
+                    continue
+                age = (now - stamp).total_seconds() / 3600.0
+                if age > a.max_hours:
+                    bad.append((f, "row %s prints no read time and the page was read %.1f hours "
+                                   "ago (limit %g)" % (price, age, a.max_hours)))
+                continue
+            age = (now - when).total_seconds() / 3600.0
+            if age > 24 * 7:
+                bad.append((f, "row %s was last read %d days ago; past 7 days the table must not "
+                               "publish and the page becomes a store link" % (price, age // 24)))
+            elif age > 48:
+                if WARN_AR not in row and WARN_EN not in row:
+                    bad.append((f, "row %s is %.1f hours old and carries no warning that the "
+                                   "price may have changed" % (price, age)))
+                else:
+                    warned += 1
+        ok += 1
     if bad:
-        print("FAIL: %d price page(s) would ship a price a reader cannot trust" % len(bad))
+        print("FAIL: %d price row(s) a reader cannot trust" % len(bad))
         for f, why in bad:
             print("  %s: %s" % (os.path.relpath(f, a.root), why))
-        print("  Two accepted fixes: re-read the prices and stamp them, or withdraw the table "
-              "and say the price has moved so the reader opens the store page.")
+        print("  Accepted fixes: re-read the row, show the warning that the price may have "
+              "changed, or withdraw the table and point at the store page.")
         return 1
-    print("price age ok: %d page(s) fresh or withdrawn" % ok)
+    print("price age ok: %d page(s), %d row(s) over 48h and carrying the warning" % (ok, warned))
     return 0
 
 

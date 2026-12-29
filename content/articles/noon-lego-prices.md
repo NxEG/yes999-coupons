@@ -1,5 +1,5 @@
 title: أسعار الليغو في نون: ثمانية أطقم بأسعارها
-desc: قراءة يوم «readdate» لأسعار ثمانية أطقم ليغو على نون السعودية، مع عدد القطع وسعر الطقم واللينك، وسعر القطعة الواحدة.
+desc: لأسعار ثمانية أطقم ليغو على نون السعودية، مع عدد القطع وسعر الطقم واللينك، وسعر القطعة الواحدة.
 date: 2026-12-21
 mod: 2026-12-27
 cluster: noon
@@ -17,22 +17,22 @@ crumb: أسعار الليغو في نون
 
 ## الأسعار
 
-| السعر (ريال) · «checked» | الفئة | الطقم كما تكتبه نون | القطع | صفحة الطقم | سعر القطعة (ريال) — حسابنا |
+| السعر (ريال) | الفئة | الطقم كما تكتبه نون | القطع | صفحة الطقم | سعر القطعة (ريال) — حسابنا | آخر قراءة |
 |---|---|---|---|---|---|
-| 36.50 | «band» | LEGO Technic Backhoe Loader Construction Vehicle Toy 42197 (Age 7+, 104 Pieces) | 104 | «perpiece» | [افتح](https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/) |
-| 99.45 | «band» | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | «perpiece» | [افتح](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) |
-| 104.55 | «band» | LEGO Botanicals Petite Sunny Bouquet, Toy Flowers Set 10347 (Age 9+, 373 Pieces) | 373 | «perpiece» | [افتح](https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/) |
-| 136.75 | «band» | LEGO Fortnite Supply Llama Video Game Character Toy 77071 (Age 12+, 691 Pieces) | 691 | «perpiece» | [افتح](https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/) |
-| — غير متاح | «band» | LEGO Speed Champions Ferrari SF90 XX Stradale Sports Car 77254 (Age 9+, 339 Pieces) | 339 | «perpiece» | [افتح](https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/) |
-| 184.10 | «band» | LEGO Classic Large Creative Brick Box Building Toy Set Holiday Gift 10698 (Age 4-99, 790 Pieces) | 790 | «perpiece» | [افتح](https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/) |
-| 252.16 | «band» | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | «perpiece» | [افتح](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) |
-| 461.25 | «band» | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | «perpiece» | [افتح](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) |
+| 36.50 | «band» | LEGO Technic Backhoe Loader Construction Vehicle Toy 42197 (Age 7+, 104 Pieces) | 104 | «perpiece» | [افتح](https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/) | «readat» |
+| 99.45 | «band» | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | «perpiece» | [افتح](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) | «readat» |
+| 104.55 | «band» | LEGO Botanicals Petite Sunny Bouquet, Toy Flowers Set 10347 (Age 9+, 373 Pieces) | 373 | «perpiece» | [افتح](https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/) | «readat» |
+| 136.75 | «band» | LEGO Fortnite Supply Llama Video Game Character Toy 77071 (Age 12+, 691 Pieces) | 691 | «perpiece» | [افتح](https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/) | «readat» |
+| — غير متاح | «band» | LEGO Speed Champions Ferrari SF90 XX Stradale Sports Car 77254 (Age 9+, 339 Pieces) | 339 | «perpiece» | [افتح](https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/) | «readat» |
+| 184.10 | «band» | LEGO Classic Large Creative Brick Box Building Toy Set Holiday Gift 10698 (Age 4-99, 790 Pieces) | 790 | «perpiece» | [افتح](https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/) | «readat» |
+| 252.16 | «band» | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | «perpiece» | [افتح](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) | «readat» |
+| 461.25 | «band» | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | «perpiece» | [افتح](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) | «readat» |
 
 **«غير متاح» تعني أننا لم نقرأ سعرًا على صفحة هذا الطقم في قراءة اليوم، وليس أن الطقم توقف عن البيع. صفحة نون هي المرجع للرقم الحالي.**
 
 ar
 
-**«checked».** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
+الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
 الأسماء منقولة كما هي من صفحات الأطقم، بالعمر وعدد القطع كما تكتبهما نون.
 
@@ -72,7 +72,7 @@ ar
 
 ## تحديث
 
-الأسعار مقروءة يوم «readdate». نعيد القراءة كل سبعة أيام ونحدّث ما تغير. إن اختلف الرقم في اللينك فصفحة نون هي الصحيحة، لا هذا الجدول.
+كل صف في الجدول يقول تاريخ آخر قراءة له. نعيد القراءة كل سبعة أيام ونحدّث ما تغير. إن اختلف الرقم في اللينك فصفحة نون هي الصحيحة، لا هذا الجدول.
 
 ::faq هل هذه أرخص أطقم ليغو في نون؟|لا. هذه ثمانية أطقم تغطي الفئات، وليست كل ما في المتجر ولا أرخصه.
 ::faq لماذا اخترتم أطقم ليغو بالتحديد؟|لأن صفحة فئة الألعاب في نون مليانة بائعين خارجيين بأسماء غير معروفة وأسعار متقلبة، أما صفحة علامة ليغو فالبائع والطقم معروفان.

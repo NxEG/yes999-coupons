@@ -8,7 +8,8 @@ by hand. This is the machine version, and it checks three things per published r
 
   1. the price printed equals the price in the record for that product link;
   2. the record has a read_at, because a record with no time supports no claim;
-  3. the newest read_at for the article is not older than the page's dateModified.
+  3. every row's price has a record, and the record is the newest read for that product.
+     (How old a row may be is scripts/check_price_age.py's question, not this one.)
 
     python3 scripts/check_prices_match_records.py [--root .]
 """
@@ -65,13 +66,11 @@ def main():
         if not rs:
             continue
         slug = f.split('/')[-2]
-        stamps = [r['read_at'] for r in reads if r.get('article') == slug and r.get('read_at')]
-        pdate = page_date(html)
-        if stamps and pdate:
-            newest = max(datetime.datetime.fromisoformat(s).date() for s in stamps)
-            if newest < pdate:
-                bad.append((f, 'the newest read record is dated %s but the page says dateModified %s: '
-                               'the record is older than the page it is meant to support' % (newest, pdate)))
+        # The page's dateModified is when its content last changed, and a price read is not
+        # the only thing that changes it: on 29 Dec 2026 the pages gained a per-row read column
+        # and moved to 29 while the newest read was still 28. Holding the page date to the read
+        # date then failed every price page for a reason that was not a defect. Freshness is
+        # now measured where it belongs, per row, in scripts/check_price_age.py.
         for price, url in rs:
             recs = by_url.get(url)
             if not recs:

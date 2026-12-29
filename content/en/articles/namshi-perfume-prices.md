@@ -1,5 +1,5 @@
 title: Namshi perfume prices: eight bottles | YES999
-desc: Eight Namshi UAE perfume pages read on «readdate»: the price, the size, the link for each, and the price per millilitre.
+desc: Eight Namshi UAE perfume pages the price, the size, the link for each, and the price per millilitre.
 date: 2026-12-21
 mod: 2026-12-27
 cluster: namshi
@@ -21,18 +21,18 @@ Perfume is one of the hardest things to buy online: you cannot smell it before p
 
 ## The prices
 
-| Price (AED) · «checked» | Band | The perfume as Namshi writes it | Size | Perfume page | Price per ml (AED) — ours |
+| Price (AED) | Band | The perfume as Namshi writes it | Size | Perfume page | Price per ml (AED) — ours | Last read |
 |---|---|---|---|---|---|
-| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | set | «perml» | [Open](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) |
-| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) |
-| 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) |
-| 530 | «band» | Lancome Idole EDP 50ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) |
-| 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) |
-| 695 | «band» | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) |
-| 720 | «band» | Lancome Idôle EDP - 100ml for Women | 100 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) |
-| 810 | «band» | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) |
+| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | set | «perml» | [Open](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) | «readat» |
+| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) | «readat» |
+| 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) | «readat» |
+| 530 | «band» | Lancome Idole EDP 50ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) | «readat» |
+| 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) | «readat» |
+| 695 | «band» | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) | «readat» |
+| 720 | «band» | Lancome Idôle EDP - 100ml for Women | 100 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) | «readat» |
+| 810 | «band» | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) | «readat» |
 
-**«checked».** Prices move, and the perfume page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+Prices move, and the perfume page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the perfume pages, with the size and the gender as Namshi writes them.
 
@@ -73,7 +73,7 @@ We did not check authenticity or production dates, nor whether every size is ava
 
 ## Update
 
-The prices were read on «readdate» and checked again the same morning. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
+Every row in the table states its own read date. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
 
 ::faq Are these the cheapest perfumes on Namshi?|No. These are eight perfumes covering the bands and sizes, not the whole store and not necessarily its cheapest.
 ::faq Why is the large bottle cheaper per millilitre?|Because the price per millilitre falls as the size rises in the same brand. In this read: Lancome Idole 100 ml at 7.20 dirhams a millilitre, and 50 ml at 10.60.

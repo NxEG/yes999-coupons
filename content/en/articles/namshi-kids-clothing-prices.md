@@ -1,5 +1,5 @@
 title: Namshi kids clothing: eight prices | YES999
-desc: Eight kids clothing pages on Namshi UAE read on «readdate», with the price, the link for each piece, and how the size decides more than the price.
+desc: Eight kids clothing pages on Namshi UAE with the price, the link for each piece, and how the size decides more than the price.
 date: 2026-12-22
 mod: 2026-12-27
 cluster: namshi
@@ -20,18 +20,18 @@ Kids clothes are bought by the piece and settled by the size: a child outgrows t
 
 ## The prices
 
-| Price (AED) · «checked» | Band | The piece as Namshi writes it | Piece page |
+| Price (AED) | Band | The piece as Namshi writes it | Piece page | Last read |
 |---|---|---|---|
-| 18 | «band» | Puma pink / grey Kids 3 Pack Ankle Socks | [Open](https://www.namshi.com/uae-en/buy-puma-kids-3-pack-ankle-socks/V9025FD2365F474077492V/p/) |
-| 55 | «band» | Styli Girls Winter Dropped Shoulder Hoodie and Joggers Set - Dark Pink | [Open](https://www.namshi.com/uae-en/buy-styli-girls-winter-dropped-shoulder-hoodie-and-joggers-set-dark-pink/Z021319F811D85050811CZ/p/) |
-| 55 | «band» | Victor And Jane Baby Girls Quilted Footed Onesies 2-Piece Pack with Bow Detail | [Open](https://www.namshi.com/uae-en/buy-victor-and-jane-baby-girls-quilted-footed-onesies-2-piece-pack-with-bow-detail/ZCF21E43CE5533D8E16CFZ/p/) |
-| 90 | «band» | Adidas Al Ahly H JSY Y | [Open](https://www.namshi.com/uae-en/buy-adidas-al-ahly-h-jsy-y/VCA992A026F3BF217C2D5V/p/) |
-| 98 | «band» | Nike Kids Nsw Itz French Terry Oversized Sweatshirt | [Open](https://www.namshi.com/uae-en/buy-nike-kids-nsw-itz-french-terry-oversized-sweatshirt/V57D0A17E5CA6FC0FD529V/p/) |
-| 104 | «band» | Minoti Teen Boys 2-Pack Pull-On Denim Shorts - Blue & Light Blue | [Open](https://www.namshi.com/uae-en/buy-minoti-teen-boys-2-pack-pull-on-denim-shorts-blue-light-blue/ZA6A33785564F3EC16453Z/p/) |
-| 123 | «band» | Puma Kids Manchester City 25/26 Away Jersey | [Open](https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/) |
-| 156 | «band» | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [Open](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) |
+| 18 | «band» | Puma pink / grey Kids 3 Pack Ankle Socks | [Open](https://www.namshi.com/uae-en/buy-puma-kids-3-pack-ankle-socks/V9025FD2365F474077492V/p/) | «readat» |
+| 55 | «band» | Styli Girls Winter Dropped Shoulder Hoodie and Joggers Set - Dark Pink | [Open](https://www.namshi.com/uae-en/buy-styli-girls-winter-dropped-shoulder-hoodie-and-joggers-set-dark-pink/Z021319F811D85050811CZ/p/) | «readat» |
+| 55 | «band» | Victor And Jane Baby Girls Quilted Footed Onesies 2-Piece Pack with Bow Detail | [Open](https://www.namshi.com/uae-en/buy-victor-and-jane-baby-girls-quilted-footed-onesies-2-piece-pack-with-bow-detail/ZCF21E43CE5533D8E16CFZ/p/) | «readat» |
+| 90 | «band» | Adidas Al Ahly H JSY Y | [Open](https://www.namshi.com/uae-en/buy-adidas-al-ahly-h-jsy-y/VCA992A026F3BF217C2D5V/p/) | «readat» |
+| 98 | «band» | Nike Kids Nsw Itz French Terry Oversized Sweatshirt | [Open](https://www.namshi.com/uae-en/buy-nike-kids-nsw-itz-french-terry-oversized-sweatshirt/V57D0A17E5CA6FC0FD529V/p/) | «readat» |
+| 104 | «band» | Minoti Teen Boys 2-Pack Pull-On Denim Shorts - Blue & Light Blue | [Open](https://www.namshi.com/uae-en/buy-minoti-teen-boys-2-pack-pull-on-denim-shorts-blue-light-blue/ZA6A33785564F3EC16453Z/p/) | «readat» |
+| 123 | «band» | Puma Kids Manchester City 25/26 Away Jersey | [Open](https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/) | «readat» |
+| 156 | «band» | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [Open](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) | «readat» |
 
-**«checked».** Prices move, and the piece page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+Prices move, and the piece page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 ## What the numbers say
 
@@ -76,7 +76,7 @@ We did not check whether every size is available for every piece, nor the shippi
 
 ## Update
 
-The prices were read on «readdate». We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
+Every row in the table states its own read date. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
 
 ::faq Are these the cheapest kids clothes on Namshi?|No. These are eight pieces covering the bands, not the whole store and not necessarily its cheapest.
 ::faq Why do some names say "for Women" on kids clothes?|Because Namshi product pages append a generic gender tag to the name. We copied the name as the listing writes it and did not change it.

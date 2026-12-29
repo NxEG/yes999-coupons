@@ -1,5 +1,5 @@
 title: Namshi shoe prices: eight models in dirhams | YES999
-desc: Eight Namshi UAE shoe pages read on 27 December 2026: the selling price, the link for each model, and what the code does at checkout.
+desc: Eight Namshi UAE shoe pages the selling price, the link for each model, and what the code does at checkout.
 date: 2026-12-20
 mod: 2026-12-27
 cluster: namshi
@@ -31,7 +31,7 @@ Shoes are the item whose price moves most on Namshi, because season, size and co
 | 325 | «band» | 649 | Nike P-6000 for Women | [Open](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) | «readat» |
 | 409 | «band» | 599 | Under Armour Black Tribase Reign 6 for Men | [Open](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) | «readat» |
 
-**«checked».** Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
+Prices move, and the product page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 The names are copied from the product pages, with the colour and the gender as Namshi writes them, so you can search the same name.
 
@@ -75,7 +75,7 @@ We did not check whether every size is available for every model, nor the shippi
 
 ## Update
 
-The prices were read on 27 December 2026, after a first read on 20 December. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
+Every row in the table states its own read date. We read again every seven days and update what changed. If the figure at the link differs, the Namshi page is right and this table is not.
 
 ::faq Are these the cheapest shoes on Namshi?|No. These are eight models covering the price bands and uses, not the whole store and not necessarily its cheapest.
 ::faq Why is the table price different from the crossed-out price on the product page?|Because the crossed-out figure is a pre-reduction price Namshi displays. The table takes the current price you pay.

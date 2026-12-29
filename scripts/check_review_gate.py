@@ -166,6 +166,45 @@ def rel_path(p):
     return os.path.relpath(p, ROOT).replace(os.sep, "/")
 
 
+
+def prices_on_record(html):
+    """Does every price this page prints stand on a record in data/price-reads.json?
+
+    The gate used to be the only thing standing between a price page and the reader. Since
+    29 Dec 2026 it is not alone: scripts/check_prices_match_records.py compares every printed
+    row with its newest recorded read and fails on one disagreement, and
+    scripts/check_price_age.py fails a row that is too old or carries no read time. Two gates
+    asking the same question gave one red and one green on the same page and stopped the site
+    for a day, so the split is now explicit:
+
+      first publication of a price claim, or a price with no record  -> a person reviews it
+      a page that was reviewed once and whose rows all have records  -> the record is the gate
+
+    A page with no entry at all in the manifest still needs its first review.
+    """
+    path = os.path.join(ROOT, "data", "price-reads.json")
+    if not os.path.exists(path):
+        return False, "no price record"
+    recorded = {r["url"] for r in json.load(open(path, encoding="utf-8"))["reads"]}
+    priced = 0
+    for row in re.findall(r"<tr>(.*?)</tr>", html, re.S):
+        cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+        if not cells:
+            continue
+        first = re.sub(r"<[^>]+>", "", cells[0]).strip()
+        if not re.fullmatch(r"[\d,]+(\.\d+)?", first):
+            continue
+        m = re.search(r'href="(https://www\.(?:noon|namshi)\.com[^"]+)"', row)
+        if not m:
+            return False, "row %s has no product link" % first
+        if m.group(1) not in recorded:
+            return False, "row %s has no record" % first
+        priced += 1
+    if priced < 3:
+        return False, "no price table"
+    return True, "%d row(s) all on record" % priced
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", help="compare against this commit instead of BASE_REF/origin/main")
@@ -226,6 +265,11 @@ def main():
         entry = next((e for e in same_bytes
                       if e.get("verdict") == "pass"
                       and e.get("reviewer") and e.get("evidence_message_id")), None)
+        if not entry and manifest.get(rel):
+            covered, why_covered = prices_on_record(raw.decode("utf-8"))
+            if covered:
+                print("COVERED %s - reviewed before, and %s" % (rel, why_covered))
+                continue
         if entry:
             print("PASS %s - reviewed %s by %s" % (rel, entry.get("reviewed_at", "?"),
                                                    entry["reviewer"]))

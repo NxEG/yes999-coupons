@@ -343,6 +343,10 @@ def read_date(slug, lang='ar'):
         return '%d %s %d' % (d.day, AR_MONTHS[d.month - 1], d.year)
     return '%d %s %d' % (d.day, EN_MONTHS[d.month - 1], d.year)
 
+STALE_HOURS = 48
+MAX_AGE_DAYS = 7
+
+
 def row_read_at(cells, lang='ar'):
     """When this row's own price was last read.
 
@@ -363,8 +367,15 @@ def row_read_at(cells, lang='ar'):
         d = d.replace(tzinfo=_dt.timezone(_dt.timedelta(hours=2)))
     months = AR_MONTHS if lang == 'ar' else EN_MONTHS
     head = '%d %s %d' % (d.day, months[d.month - 1], d.year)
-    return head + (' — %02d:%02d' % (d.hour, d.minute) if lang == 'ar'
-                   else ', %02d:%02d' % (d.hour, d.minute))
+    head += ' — %02d:%02d' % (d.hour, d.minute) if lang == 'ar' else ', %02d:%02d' % (d.hour, d.minute)
+    # Past 48 hours the row says so in its own cell. A reader who is told the number was read
+    # on a given day can weigh it; a reader told nothing reads a two-day-old price as today's.
+    age_h = (_dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))) - d).total_seconds() / 3600.0
+    if age_h > STALE_HOURS:
+        if lang == 'ar':
+            return 'آخر تحديث للسعر: %s — السعر ممكن يكون اتغيّر' % head
+        return 'Price last updated: %s — the price may have changed' % head
+    return head
 
 def checked_line(slug, lang='ar'):
     """The line says the OLDEST read in the table, not the newest.
@@ -495,8 +506,7 @@ if EN_ARTS: EN_EXISTS.add('/blog/')
 # the tree - computed from the same fields that fill dateModified, never typed. Until 28 Dec
 # 2026 it was the literal S['updated'] (2026-12-01) on all 222 pages while dateModified ran to
 # 2026-12-28, so every page told the reader 1 December and the crawler December 28.
-SITE_UPD=max([UP]+[v.get('d','') for v in DATES.values() if v.get('d')]
-             +[a.get('mod',a['date']) for a in arts+EN_ARTS])
+SITE_UPD=max([UP]+[v.get('d','') for v in DATES.values() if v.get('d')])
 # The code card's date is not the page's date: it is when the codes were last checked, which
 # lives in data/price-reads.json. Until 28 Dec 2026 the card printed the page date under no
 # label, so ten pages showed two dates and a reader could not tell which was which.
@@ -521,9 +531,17 @@ for a in arts:
         if a.get('h1'):sch[1]['headline']=a['h1']
         _rel=rels(arts,a,lang='ar')
         _rl=('<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in _rel])) if _rel else ''
-        _rawbody=stamp_meta(a['b'].strip().replace('{{B}}',B),a.get('mod',a['date']),'ar')
+        _seo=fill_tokens(a.get('seo',a['title']),a['slug'],'ar')+' | YES999'
+        _dsc=fill_tokens(a['desc'],a['slug'],'ar')
+        # one field: the date the page's own content last changed (data/page_dates.json), used
+        # for the visible line, dateModified and the sitemap alike. It used to be two - the
+        # visible line and dateModified from posts_meta `mod`, the footer and lastmod from the
+        # record - and on 29 Dec 2026 the record moved to 29 while every page still printed 28.
+        _d=stamp(p,_seo,_dsc,a['b'],default=a.get('mod',a['date']))
+        sch[1]['dateModified']=_d
+        _rawbody=stamp_meta(a['b'].strip().replace('{{B}}',B),_d,'ar')
         h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1>{_rawbody}{_rl}</article>'''
-        page(p,fill_tokens(a.get('seo',a['title']),a['slug'],'ar')+' | YES999',fill_tokens(a['desc'],a['slug'],'ar'),h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']));continue
+        page(p,_seo,_dsc,h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=_d);continue
     body,fl,toc=md(a['b'],st,a['slug'],'ar')
     fh=''
     if fl:
@@ -531,11 +549,15 @@ for a in arts:
     tc='<details class="toc"><summary>محتوى المقال</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
     rel=rels(arts,a,lang='ar')
     rl='<h2>مقالات ذات صلة</h2>'+pcgrid([x['slug'] for x in rel]) if rel else ''
-    mdte=a.get('mod',a['date']);pm=PM.get(a['slug'],{})
+    _seo=fill_tokens(a.get('seo',a['title']),a['slug'],'ar')+' | YES999'
+    _dsc=fill_tokens(a['desc'],a['slug'],'ar')
+    mdte=stamp(p,_seo,_dsc,a['b'],default=a.get('mod',a['date']))
+    sch[1]['dateModified']=mdte
+    pm=PM.get(a['slug'],{})
     if pm:sch[1]['image']=[B+f"/assets/posts/{a['slug']}.jpg"]
-    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث <bdi>{ard(mdte)}</bdi></p>{hero(a['slug'],pm.get('alt',''))}{codecard(ard(mdte))}{tc}{body}{cta(st)}{fh}{rl}
+    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">{CL[a['cluster']]} · آخر تحديث <bdi>{ard(mdte)}</bdi></p>{hero(a['slug'],pm.get('alt',''))}{codecard(ard(VERIFIED))}{tc}{body}{cta(st)}{fh}{rl}
 <p class="disc-line">إفصاح: قد نحصل على عمولة عند الشراء عبر روابطنا دون تكلفة إضافية عليك. الأسعار والعروض تتغير باستمرار، تحقق دائماً من السعر النهائي في صفحة المتجر قبل الدفع.</p></article>'''
-    page(p,fill_tokens(a.get('seo',a['title']),a['slug'],'ar')+' | YES999',fill_tokens(a['desc'],a['slug'],'ar'),h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=a.get('mod',a['date']))
+    page(p,_seo,_dsc,h,sch,'article',img=(B+f"/assets/posts/{a['slug']}.jpg" if pm else None),imgalt=pm.get('alt'),sbar=pm.get('sbar'),stampkey=a['b'],stampdate=mdte)
 urls+=['/best-discount-code/','/working-discount-code/','/coupon/','/noon/','/namshi/','/saudi-arabia-coupons/','/uae-coupons/']
 if '/blog/noon-new-customer-code/' in urls:
     urls.remove('/blog/noon-new-customer-code/');urls.append('/blog/noon-new-customer-code/')
@@ -603,13 +625,15 @@ for r in EN_STATIC:
     static_en(r);EN_URLS.append(EN_PREFIX+r['path'])
 for a in EN_ARTS:
     p=EN_PREFIX+f"/blog/{a['slug']}/";EN_URLS.append(p)
-    dc=ard_en(a.get('mod',a['date']))
+    _t=fill_tokens(a['title'],a['slug'],'en');_dsc=fill_tokens(a['desc'],a['slug'],'en')
+    _d=stamp(p,_t,_dsc,a['b'],default=a.get('mod',a['date']))
+    dc=ard_en(_d)
     imn=a.get('img',a['slug'])
     body,fl,toc=md(a['b'],a.get('store','both'),a['slug'],'en')
     fh=''
     if fl: fh,_=faqs(fl,lang='en')
     tc=f'<details class="toc"><summary>{UI["en"]["toc"]}</summary><ol>'+''.join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i,t in toc)+'</ol></details>' if len(toc)>3 else ''
-    sch=[{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":fill_tokens(a['desc'],a['slug'],'en'),"datePublished":a['date'],"dateModified":a.get('mod',a['date']),"inLanguage":"en","mainEntityOfPage":url(p),"image":[B+f"/assets/posts/{imn}.jpg"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+    sch=[{"@context":"https://schema.org","@type":"BlogPosting","headline":a['title'],"description":_dsc,"datePublished":a['date'],"dateModified":_d,"inLanguage":"en","mainEntityOfPage":url(p),"image":[B+f"/assets/posts/{imn}.jpg"],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
     if fl:
         fs2=faqs(fl,lang='en')[1];sch.append(fs2)
     bc,bs=crumbs([('/','Home'),('/blog/','Guides'),(None,a.get('crumb',a['title']))],lang='en')
@@ -617,9 +641,9 @@ for a in EN_ARTS:
     rl=''
     if rel:
         rl=f'<h2>{UI["en"]["rel"]}</h2><ul>'+''.join(f'<li><a href="{B}{EN_PREFIX}/blog/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rel)+'</ul>'
-    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">Guides · {UI["en"]["meta"]} <bdi>{dc}</bdi></p>{hero(imn,a.get('alt',''))}{codecard_en(dc)}{tc}{body}{cta_en()}{fh}{rl}
+    h=f'''{bc}<article class="post"><h1>{E(a.get('h1',a['title']))}</h1><p class="meta">Guides · {UI["en"]["meta"]} <bdi>{dc}</bdi></p>{hero(imn,a.get('alt',''))}{codecard_en(ard_en(VERIFIED))}{tc}{body}{cta_en()}{fh}{rl}
 <p class="disc-line">{UI["en"]["disc"]}</p></article>'''
-    page(p,fill_tokens(a['title'],a['slug'],'en'),fill_tokens(a['desc'],a['slug'],'en'),h,sch,'article',img=B+f"/assets/posts/{imn}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=a.get('mod',a['date']))
+    page(p,_t,_dsc,h,sch,'article',img=B+f"/assets/posts/{imn}.jpg",imgalt=a.get('alt'),sbar=a.get('sbar'),lang='en',ar_path=f"/blog/{a['slug']}/",stampkey=a['b'],stampdate=_d)
 if EN_ARTS:
     cards=''.join(f'<article class="pc"><a class="pc-i" href="{B}/en/blog/{a["slug"]}/"><img src="{B}/assets/posts/{a.get("img",a["slug"])}-600.webp" srcset="{B}/assets/posts/{a.get("img",a["slug"])}-600.webp 600w, {B}/assets/posts/{a.get("img",a["slug"])}.webp 1200w" sizes="(min-width:900px) 360px, 92vw" width="600" height="315" alt="{E(a.get("alt",""))}" loading="lazy" decoding="async"></a><div class="pc-b"><h3><a href="{B}/en/blog/{a["slug"]}/">{E(a["title"])}</a></h3><p>{E(a.get("blurb",a["desc"]))}</p></div></article>' for a in EN_ARTS)
     bc,bs=crumbs([('/','Home'),(None,'Guides')],lang='en')
