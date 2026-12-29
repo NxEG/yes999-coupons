@@ -391,6 +391,15 @@ def row_read_at(cells, lang='ar'):
         if _now.tzinfo is None:
             _now = _now.replace(tzinfo=_dt.timezone(_dt.timedelta(hours=2)))
     age_h = (_now - d).total_seconds() / 3600.0
+    # A row with no price has no price that can go stale. "السعر ممكن يكون اتغيّر" on a row that
+    # shows "— غير متاح" is a warning about a number that is not there. What the reader needs is
+    # when we last looked, so that is what the cell says - and it is re-read weekly rather than
+    # daily (scripts/refresh_prices.py), which is why it can be a week old without lying.
+    no_price = bool(cells) and str(cells[0]).strip().startswith('—')
+    if no_price:
+        if lang == 'ar':
+            return 'مفيش سعر متاح — آخر محاولة: %s' % head
+        return 'No price available — last checked %s' % head
     if age_h > STALE_HOURS:
         # The row keeps its own date and says what that date measures: when the price was last
         # checked. "آخر تحديث" alone could be read as "this page was updated", which is not what

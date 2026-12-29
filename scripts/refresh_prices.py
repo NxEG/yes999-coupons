@@ -36,6 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "data", "price-reads.json")
 
 DAILY_CAP = 15          # reads per calendar day, across every article
+DASH_DAYS = 7           # a row with no price is re-read weekly, not daily
 BURST_WINDOW_MIN = 60   # reads inside one hour are a burst, not a spread
 BURST_CAP = 8           # at most this many inside one hour
 READS_MAX_AGE_MIN = 60  # a reads file older than this is not from the session that read
@@ -82,7 +83,7 @@ def last_read_by_url(reads):
     for r in reads:
         stamp = r.get("read_at") or (r.get("date") or "") + "T00:00:00"
         if r["url"] not in last or stamp > last[r["url"]][0]:
-            last[r["url"]] = (stamp, r.get("article"))
+            last[r["url"]] = (stamp, r.get("article"), r.get("price"))
     return last
 
 
@@ -92,7 +93,26 @@ def plan(doc, at):
     used = len(reads_on(reads, today))
     left = max(0, DAILY_CAP - used)
     last = last_read_by_url(reads)
-    order = sorted(last.items(), key=lambda kv: (kv[1][0], kv[1][1] or "", kv[0]))
+    # A row with no price is due once a week, not once a day: there is no price that can go
+    # stale, and re-reading it daily spends a read that a row with a price needs. This is what
+    # makes the day's fifteen add up - an article with one such row costs seven reads, so eight
+    # and seven fill the day exactly instead of leaving seven reads unused. The row's cell says
+    # "مفيش سعر متاح — آخر محاولة: <date>" so a week-old attempt is stated, not implied.
+    due, resting = {}, 0
+    for url, (stamp, article, price) in last.items():
+        no_price = price is None or str(price).strip() in ("—", "")
+        if no_price:
+            read_at = dt.datetime.fromisoformat(stamp)
+            if read_at.tzinfo is not None:
+                read_at = read_at.replace(tzinfo=None)
+            age_days = (at - read_at).days
+            if age_days < DASH_DAYS:
+                resting += 1
+                continue
+        due[url] = (stamp, article, price)
+    if resting:
+        print("  %d row(s) with no price are read weekly and are not due yet" % resting)
+    order = sorted(due.items(), key=lambda kv: (kv[1][0], kv[1][1] or "", kv[0]))
     print("price refresh plan for %s" % today)
     print("  reads recorded today: %d of %d, allowance left: %d" % (used, DAILY_CAP, left))
     print("  tracked product pages: %d" % len(last))
@@ -105,7 +125,7 @@ def plan(doc, at):
     # that from the plan. An article is the unit a reader opens, so it is the unit that gets
     # read: an article whose whole set does not fit waits for the next day.
     by_article = {}
-    for url, (stamp, article) in order:
+    for url, (stamp, article, _price) in order:
         by_article.setdefault(article, []).append((url, stamp))
     print("  read these next, whole articles, oldest first:")
     taken, skipped = 0, []
