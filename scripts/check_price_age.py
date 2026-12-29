@@ -29,7 +29,20 @@ WITHDRAWN_AR = "افتح صفحة المتجر"
 WITHDRAWN_EN = "open the store page"
 
 
+ROW_AR = re.compile(r"(\d{1,2})\s+(\S+)\s+(\d{4})\s*—\s*(\d{1,2}):(\d{2})")
+ROW_EN = re.compile(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4}),?\s*(\d{1,2}):(\d{2})")
+
+
 def parse_stamp(html):
+    """When the table was read.
+
+    Two shapes, and both are read: one stamp for the whole table (older pages) and a read
+    time inside every row (price tables from 29 Dec 2026). A per-row table is as old as its
+    oldest row, because the reader reads the table as one thing and the stalest number in it
+    is the one that misleads. Falling back to the rows is what keeps this guard alive now
+    that the single stamp is gone: without it the page answered "no readable read time" and
+    the check stopped measuring anything.
+    """
     for pat in (AR, EN):
         m = pat.search(html)
         if not m:
@@ -39,7 +52,14 @@ def parse_stamp(html):
         if not month:
             continue
         return datetime.datetime(int(year), month, int(day), int(hh), int(mm))
-    return None
+    found = []
+    for pat in (ROW_AR, ROW_EN):
+        for m in pat.finditer(html):
+            day, mon, year, hh, mm = m.groups()
+            month = MONTHS.get(mon.strip().lower())
+            if month:
+                found.append(datetime.datetime(int(year), month, int(day), int(hh), int(mm)))
+    return min(found) if found else None
 
 
 def has_table(html):

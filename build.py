@@ -343,6 +343,29 @@ def read_date(slug, lang='ar'):
         return '%d %s %d' % (d.day, AR_MONTHS[d.month - 1], d.year)
     return '%d %s %d' % (d.day, EN_MONTHS[d.month - 1], d.year)
 
+def row_read_at(cells, lang='ar'):
+    """When this row's own price was last read.
+
+    The table used to carry one stamp for the whole page, taken from the oldest read in the
+    article. That was honest about the stalest row and dishonest about every other one: on
+    28 Dec 2026 eight rows were re-read and eight were not, and the single stamp said the
+    whole table was 28 Dec. Each row now states its own read, matched by the product link it
+    carries, so a row that was not re-read cannot borrow a neighbour's date.
+    """
+    m = re.search(r'\((https://www\.(?:noon|namshi)\.com[^)]+)\)', ' '.join(cells))
+    if not m:
+        return '—'
+    stamps = [r['read_at'] for r in READS if r.get('url') == m.group(1) and r.get('read_at')]
+    if not stamps:
+        return '—'
+    d = _dt.datetime.fromisoformat(max(stamps))
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=_dt.timezone(_dt.timedelta(hours=2)))
+    months = AR_MONTHS if lang == 'ar' else EN_MONTHS
+    head = '%d %s %d' % (d.day, months[d.month - 1], d.year)
+    return head + (' — %02d:%02d' % (d.hour, d.minute) if lang == 'ar'
+                   else ', %02d:%02d' % (d.hour, d.minute))
+
 def checked_line(slug, lang='ar'):
     """The line says the OLDEST read in the table, not the newest.
 
@@ -409,7 +432,7 @@ def md(txt,st,slug_for_bands=None,lang='ar'):
             if not out or not out[-1].startswith('<tr') and not out[-1]=='<table>':
                 if not (out and out[-1].startswith('<tr')):out.append('<table>')
             tag='th' if out[-1]=='<table>' else 'td'
-            if tag=='td' and any(c in ('«band»','«perpiece»','«perml»') for c in cells):
+            if tag=='td' and any(c in ('«band»','«perpiece»','«perml»','«readat»') for c in cells):
                 pv=_num(cells[0]) if cells else None
                 def unit(kind):
                     if pv is None:
@@ -427,7 +450,8 @@ def md(txt,st,slug_for_bands=None,lang='ar'):
                     ml=float(m.group(1))
                     return '%.2f' % (pv/ml) if ml else '—'
                 cells=[band_cell(slug_for_bands,pv,lang) if c=='«band»'
-                       else unit(c) if c in ('«perpiece»','«perml»') else c for c in cells]
+                       else unit(c) if c in ('«perpiece»','«perml»')
+                       else row_read_at(cells,lang) if c=='«readat»' else c for c in cells]
             out.append('<tr>'+''.join(f'<{tag}>{inline(c)}</{tag}>' for c in cells)+'</tr>')
         elif ln.startswith('::cta'):cl();out.append(cta(st))
         elif ln.startswith('::stores'):cl();out.append('<p>'+store_links(st)+'</p>')
@@ -641,7 +665,7 @@ for _dp, _dirs, _files in os.walk(OUT):
         _t = open(_p, encoding='utf-8').read()
         # Only the build's own token names: «» is also the site's normal Arabic quotation
         # mark, so a blanket match would flag half the corpus and teach everyone to ignore it.
-        for _tok in ('«checked»', '«readdate»', '«band»', '«perpiece»', '«perml»'):
+        for _tok in ('«checked»', '«readdate»', '«readat»', '«band»', '«perpiece»', '«perml»'):
             if _tok in _t:
                 _leaks.append((_p, _tok))
 if _leaks:

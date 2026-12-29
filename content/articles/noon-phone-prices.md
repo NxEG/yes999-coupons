@@ -17,16 +17,16 @@ crumb: أسعار الجوالات في نون
 
 ## الأسعار
 
-| السعر (ريال) · «checked» | الفئة | الجوال كما تكتبه نون | صفحة المنتج |
+| السعر (ريال) | الفئة | الجوال كما تكتبه نون | صفحة المنتج | آخر قراءة |
 |---|---|---|---|
-| 929.00 | «band» | Samsung Galaxy A36 5G Dual SIM Awesome Black 6GB RAM 128GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/) |
-| 949.00 | «band» | Infinix Note Edge AI Dual SIM Lunar Titanium 16GB(8+8)RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/) |
-| 1,014.20 | «band» | Honor 600 Lite Dual SIM 5G Velvet Black 8GB RAM 128GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/) |
-| 1,298.00 | «band» | Motorola Edge 70 Fusion 5G Dual SIM PANTONE Silhouette 12GB RAM 256GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/) |
-| 1,349.00 | «band» | Honor X9d 5G Dual SIM 12GB RAM 256GB Midnight Black - International Version | [افتح](https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/) |
-| 2,499.00 | «band» | vivo V80 5G AI Dual SIM Sunrise Orange 8GB RAM 256GB With Exclusive Gifts - vivo TWS Air 3 90W Charger And 24 Months Warranty + 1 Year Screen Replacement - Middle East Version | [افتح](https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/) |
-| 3,159.00 | «band» | Samsung Galaxy S25 Ultra AI Dual SIM Titanium Grey 12GB RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/) |
-| 4,489.00 | «band» | Apple iPhone 17 Pro Max 256 GB Cosmic Orange 5G (E-sim only) - Middle East Version | [افتح](https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/) |
+| 929.00 | «band» | Samsung Galaxy A36 5G Dual SIM Awesome Black 6GB RAM 128GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/) | «readat» |
+| 949.00 | «band» | Infinix Note Edge AI Dual SIM Lunar Titanium 16GB(8+8)RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/) | «readat» |
+| 1,013.10 | «band» | Honor 600 Lite Dual SIM 5G Velvet Black 8GB RAM 128GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/) | «readat» |
+| 1,298.00 | «band» | Motorola Edge 70 Fusion 5G Dual SIM PANTONE Silhouette 12GB RAM 256GB - Middle East Version | [افتح](https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/) | «readat» |
+| 1,349.00 | «band» | Honor X9d 5G Dual SIM 12GB RAM 256GB Midnight Black - International Version | [افتح](https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/) | «readat» |
+| 2,499.00 | «band» | vivo V80 5G AI Dual SIM Sunrise Orange 8GB RAM 256GB With Exclusive Gifts - vivo TWS Air 3 90W Charger And 24 Months Warranty + 1 Year Screen Replacement - Middle East Version | [افتح](https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/) | «readat» |
+| 3,159.00 | «band» | Samsung Galaxy S25 Ultra AI Dual SIM Titanium Grey 12GB RAM 256GB 5G - Middle East Version | [افتح](https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/) | «readat» |
+| 4,489.00 | «band» | Apple iPhone 17 Pro Max 256 GB Cosmic Orange 5G (E-sim only) - Middle East Version | [افتح](https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/) | «readat» |
 
 **«checked».** الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 

@@ -13,6 +13,11 @@ the shelf price into the row that links that product, in the source file, and bu
 the page from it. It touches only the price cell of that row, never the before-price or the
 offers figure, which the record keeps for a human to read.
 
+A row is found by the product link it carries, in either store: until 29 Dec 2026 the
+matcher only looked for noon.com, so the three Namshi rows were never applied and the page
+kept printing the 27 Dec numbers under a 28 Dec stamp. The reviewer caught it; this is the
+fix.
+
 --dry-run prints what would change and writes nothing.
 --check exits 1 if any row disagrees with the record; writes nothing.
 """
@@ -64,7 +69,7 @@ def main():
         out_lines, changed = [], 0
         for line in src.splitlines(True):
             if line.startswith("|"):
-                url = re.search(r"\]\((https://www\.noon\.com/[^)]+)\)", line)
+                url = re.search(r"\]\((https://www\.(?:noon|namshi)\.com/[^)]+)\)", line)
                 cell = re.match(r"\| *([\d,.]+) *\|", line)
                 if url and cell and url.group(1) in reads:
                     want = reads[url.group(1)]["price"]
