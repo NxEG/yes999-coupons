@@ -29,6 +29,7 @@ import datetime as dt
 import json
 import math
 import os
+import time
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,6 +38,7 @@ RECORD = os.path.join(ROOT, "data", "price-reads.json")
 DAILY_CAP = 15          # reads per calendar day, across every article
 BURST_WINDOW_MIN = 60   # reads inside one hour are a burst, not a spread
 BURST_CAP = 8           # at most this many inside one hour
+READS_MAX_AGE_MIN = 60  # a reads file older than this is not from the session that read
 
 
 def load(path=RECORD):
@@ -112,12 +114,49 @@ def record(doc, path, at, data_path=RECORD):
     today = at.date().isoformat()
     used = len(reads_on(reads, today))
     left = DAILY_CAP - used
-    with open(path, encoding="utf-8") as f:
-        incoming = json.load(f)
-    if not isinstance(incoming, list):
-        print("refused: %s must hold a JSON array of reads" % path)
+    # A reads file has to say when it was captured and by which session. On 29 Dec 2026 a
+    # stale /tmp/reads.json from the previous day was sitting in the other box, was picked up
+    # by this command, and eight reads from 28 December were written as today's - the record
+    # then claimed a reading nobody had taken. The file's age is checked twice: the file's
+    # mtime (any touch moves it) and a captured_at written inside it (nothing but the session
+    # moves that). An array on its own can say neither, so it is refused.
+    if os.path.getmtime(path) < time.time() - READS_MAX_AGE_MIN * 60:
+        print("refused: %s was last written %.0f minutes ago; a reads file older than %d "
+              "minutes is not from this session." % (path, (time.time() - os.path.getmtime(path)) / 60,
+                                                     READS_MAX_AGE_MIN))
         return 2
-    if not incoming:
+    with open(path, encoding="utf-8") as f:
+        doc_in = json.load(f)
+    if isinstance(doc_in, list):
+        print("refused: %s is a bare array. It must be an object with session_id, captured_at "
+              "and reads, so the record can say when and by which session the reads were taken."
+              % path)
+        return 2
+    if not isinstance(doc_in, dict):
+        print("refused: %s must hold an object with session_id, captured_at and reads" % path)
+        return 2
+    missing = [k for k in ("session_id", "captured_at", "reads") if not doc_in.get(k)]
+    if missing:
+        print("refused: %s is missing %s" % (path, ", ".join(missing)))
+        return 2
+    try:
+        captured = dt.datetime.fromisoformat(doc_in["captured_at"])
+    except ValueError:
+        print("refused: captured_at is not an ISO timestamp: %r" % doc_in["captured_at"])
+        return 2
+    if captured.tzinfo is None:
+        captured = captured.replace(tzinfo=dt.timezone(dt.timedelta(hours=2)))
+    # `at` is the clock this run recorded with and it may be naive; compare like with like.
+    _captured = captured.replace(tzinfo=None) if at.tzinfo is None else captured
+    _at = at if at.tzinfo is not None else at
+    age_min = (_at - _captured).total_seconds() / 60
+    if age_min > READS_MAX_AGE_MIN or age_min < -5:
+        print("refused: the file says it was captured at %s, %.0f minutes from now (%s); a "
+              "reads file older than %d minutes is not from this session."
+              % (doc_in["captured_at"], age_min, at.isoformat(), READS_MAX_AGE_MIN))
+        return 2
+    incoming = doc_in["reads"]
+    if not isinstance(incoming, list) or not incoming:
         print("refused: %s holds no reads, so nothing was recorded" % path)
         return 2
 
