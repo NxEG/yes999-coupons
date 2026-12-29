@@ -34,6 +34,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "data", "price-reads.json")
+DEFERRALS = os.path.join(ROOT, "data", "price-deferrals.json")
 
 DAILY_CAP = 15          # reads per calendar day, across every article
 DASH_DAYS = 7           # a row with no price is re-read weekly, not daily
@@ -87,6 +88,20 @@ def last_read_by_url(reads):
     return last
 
 
+def load_deferrals(path=DEFERRALS):
+    if not os.path.exists(path):
+        return {"rule": "a row read today, or named here with the day it will be read",
+                "deferred": []}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_deferrals(doc, path=DEFERRALS):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
 def plan(doc, at):
     reads = doc["reads"]
     today = at.date().isoformat()
@@ -119,46 +134,60 @@ def plan(doc, at):
     if left == 0:
         print("  cap reached: nothing to read today. This is the cap working, not a fault.")
         return 0
-    # A slice takes whole articles, not the first N pages in the queue. On 29 Dec 2026 the plan
-    # filled the allowance row by row and left one row of noon-small-appliance unread - the
-    # article had seven of its eight prices refreshed and one a day older, and nobody could see
-    # that from the plan. An article is the unit a reader opens, so it is the unit that gets
-    # read: an article whose whole set does not fit waits for the next day.
+    # A slice takes whole articles first, then fills what is left with the oldest rows of the
+    # next article and names the rows it did not reach. On 29 Dec 2026 the plan filled the
+    # allowance row by row and left one row of noon-small-appliance unread - seven fresh prices
+    # and one a day older, and nothing said which. The rule now is not "an article is sacred":
+    # it is that no row goes unaccounted. Every row is either read today or named in the
+    # deferral list with the day it will be read (data/price-deferrals.json), and no row may be
+    # deferred twice in a row - the guard counts both.
     by_article = {}
     for url, (stamp, article, _price) in order:
         by_article.setdefault(article, []).append((url, stamp))
-    print("  read these next, whole articles, oldest first:")
-    taken, skipped = 0, []
-    for article in sorted(by_article, key=lambda a: min(st for _, st in by_article[a])):
-        rows = by_article[article]
+    articles = sorted(by_article, key=lambda a: min(st for _, st in by_article[a]))
+    print("  read these next, whole articles first, oldest first:")
+    taken, deferred_rows, untouched = 0, [], []
+    for article in articles:
+        rows = sorted(by_article[article])
         if taken + len(rows) <= left:
             for url, stamp in rows:
                 print("    %-28s %s  %s" % (article, stamp[:16], url))
             taken += len(rows)
+        elif taken < left:
+            room = left - taken
+            for url, stamp in rows[:room]:
+                print("    %-28s %s  %s" % (article, stamp[:16], url))
+            deferred_rows = [(article, url) for url, _ in rows[room:]]
+            taken = left
         else:
-            skipped.append((article, len(rows)))
-    if skipped:
-        print("  left for another day, because an article is read whole:")
-        for article, n in skipped:
-            print("    %-28s %d row(s) - needs %d, %d left today" % (article, n, n, left - taken))
-    # Days to full coverage, packing whole articles. 48 pages at 15 a day looks like four days,
-    # but every article here has eight rows and two articles need sixteen, so a day carries one
-    # article and the estimate that ignored packing promised a day that cannot happen.
+            untouched.append((article, len(rows)))
+    if deferred_rows:
+        print("  named as deferred to %s, %d row(s) - the allowance ran out mid-article:"
+              % ((at + dt.timedelta(days=1)).date().isoformat(), len(deferred_rows)))
+        for article, url in deferred_rows:
+            print("    %-28s %s" % (article, url))
+    if untouched:
+        print("  not due today, so not deferred - nothing of them was read:")
+        for article, n in untouched:
+            print("    %-28s %d row(s)" % (article, n))
+    # Days to full coverage, filling each day the way the plan fills it: whole articles, then
+    # the oldest rows of one more. 48 pages at 15 a day was called four days when a day could
+    # carry one 8-row article and stop at eight; this counts the fill.
     sizes = sorted((len(v) for v in by_article.values()), reverse=True)
     days, room = 0, 0
     for n in sizes:
-        if n > room:
+        while n > room:
             days += 1
             room = DAILY_CAP
         room -= n
-    print("  at %d a day in whole articles, full coverage of %d pages takes %d day(s)"
+    print("  at %d a day, filling each day, full coverage of %d pages takes %d day(s)"
           % (DAILY_CAP, len(last), days))
     print("  burst rule: at most %d reads inside %d minutes, and %d is the whole day"
           % (BURST_CAP, BURST_WINDOW_MIN, DAILY_CAP))
     return 0
 
 
-def record(doc, path, at, data_path=RECORD):
+def record(doc, path, at, data_path=RECORD, deferrals_path=DEFERRALS):
     reads = doc["reads"]
     today = at.date().isoformat()
     used = len(reads_on(reads, today))
@@ -257,6 +286,37 @@ def record(doc, path, at, data_path=RECORD):
     save(doc, data_path)
     total = used + len(incoming)
     print("recorded %d read(s): %d of %d today. %d left." % (len(incoming), total, DAILY_CAP, DAILY_CAP - total))
+
+    # Name what this round did not reach. A row is either read today or it is written down here
+    # with the day it will be read and why it waited, so no row goes quiet - which is the real
+    # fault that made the plan take whole articles this afternoon. A row already deferred once
+    # and deferred again is counted: two deferrals in a row is the guard's failure, not a note.
+    last = last_read_by_url(reads)
+    read_today = {r["url"] for r in incoming}
+    articles_today = {r.get("article") for r in incoming}
+    deferred = load_deferrals(deferrals_path)
+    entries = [d for d in deferred.get("deferred", []) if d["url"] not in read_today]
+    tomorrow = (at + dt.timedelta(days=1)).date().isoformat()
+    added = []
+    for url, (stamp, article, price) in last.items():
+        if article not in articles_today or url in read_today:
+            continue
+        if price is None or str(price).strip() in ("—", ""):
+            continue  # a row with no price rests a week by design, not deferred
+        prev = [d for d in entries if d["url"] == url]
+        times = (prev[0].get("times", 1) + 1) if prev else 1
+        entries = [d for d in entries if d["url"] != url]
+        entries.append({"url": url, "article": article, "deferred_on": today,
+                        "read_on": tomorrow, "times": times,
+                        "reason": "the day's allowance ran out before this row"})
+        added.append((article, url, times))
+    deferred["deferred"] = entries
+    save_deferrals(deferred, deferrals_path)
+    if added:
+        print("named %d row(s) as deferred to %s:" % (len(added), tomorrow))
+        for article, url, times in added:
+            print("  %-28s %s%s" % (article, url,
+                                    "" if times == 1 else "  (deferred %d times in a row)" % times))
     if total >= DAILY_CAP:
         print("cap reached: that is the whole day's allowance. Stopping here is the correct end of a day.")
     return 0
@@ -291,11 +351,12 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--at", help="local time 'YYYY-MM-DDTHH:MM', for a replay")
     ap.add_argument("--data", default=RECORD, help="record file, for a replay on a copy")
+    ap.add_argument("--deferrals", default=DEFERRALS, help="the deferral list this plan writes")
     a = ap.parse_args()
     at = now_minute(dt.datetime.fromisoformat(a.at) if a.at else None)
     doc = load(a.data)
     if a.record:
-        return record(doc, a.record, at, a.data)
+        return record(doc, a.record, at, a.data, a.deferrals)
     if a.check:
         return check(doc, at)
     return plan(doc, at)
