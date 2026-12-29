@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""A page may not claim to have changed after the last commit that changed its source.
+
+dateModified is a claim about the past, so it has to come from something that recorded the
+past. Two sources on this site do: data/page_dates.json, which moves when the page's own
+content hash moves, and git, which knows when a file was last touched. Everything else is a
+number someone typed, and a typed number drifts silently - on 29 Dec 2026 four separate date
+fields on this site were found to be fed from four different places.
+
+So the rule is one direction only: dateModified <= the date of the last commit that touched
+the page's source. A page may be older than its source (a source edit that changed nothing a
+reader sees, a build that did not run yet). It may never be newer: that is a page claiming a
+change nobody made.
+
+    python3 scripts/check_date_provenance.py [--root .] [--verbose]
+"""
+import argparse
+import datetime
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+DM = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"')
+
+
+def git_date(root, paths):
+    """The last commit date that touched any of these paths, or None."""
+    existing = [p for p in paths if os.path.exists(os.path.join(root, p))]
+    if not existing:
+        return None
+    r = subprocess.run(["git", "-C", root, "log", "-1", "--format=%cs", "--"] + existing,
+                       capture_output=True, text=True)
+    out = r.stdout.strip()
+    if r.returncode != 0 or not out:
+        return None
+    return out
+
+
+def sources_for(root, path):
+    """The files whose content produces this page."""
+    parts = path.strip("/").split("/")
+    slug = parts[-1] if parts and parts[-1] else ""
+    if "blog" in parts and slug:
+        cands = ["content/articles/%s.md" % slug, "content/en/articles/%s.md" % slug]
+        if any(os.path.exists(os.path.join(root, c)) for c in cands):
+            return cands
+    # Static and hub pages are rows in data/static.json; the home page is data/home.html.
+    # build.py is the fallback only when nothing more specific exists: it is a source for
+    # every page and it changes most days, so counting it everywhere would make this guard
+    # pass by construction - a check that cannot fail measures nothing.
+    if page_home(parts):
+        # The home page's markup is assembled in build.py from these files, so build.py is a
+        # real source here, not a loophole.
+        return ["data/home.html", "data/home_meta.json", "data/home_faq.json", "build.py"]
+    if os.path.exists(os.path.join(root, "data", "static.json")):
+        return ["data/static.json"]
+    return ["build.py"]
+
+
+def page_home(parts):
+    return parts == [""] or parts == []
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--verbose", action="store_true")
+    a = ap.parse_args()
+    root = a.root
+    if not os.path.isdir(os.path.join(root, ".git")) and not os.path.isdir(os.path.join(root, "..", ".git")):
+        print("date provenance: skipped (not a git checkout)")
+        return 0
+    bad, checked, older = [], 0, 0
+    for f in sorted(glob.glob(os.path.join(root, "docs", "**", "*.html"), recursive=True)):
+        html = open(f, encoding="utf-8", errors="replace").read()
+        m = DM.search(html)
+        if not m:
+            continue
+        rel = os.path.relpath(f, os.path.join(root, "docs")).replace(os.sep, "/")
+        page_path = "/" + rel.replace("index.html", "")
+        d = git_date(root, sources_for(root, page_path))
+        if not d:
+            continue
+        checked += 1
+        if m.group(1) > d:
+            bad.append((page_path, m.group(1), d))
+    if bad:
+        print("FAIL: %d page(s) claim a change newer than the commit that made it" % len(bad))
+        for p, dm, d in bad[:20]:
+            print("  %s: dateModified %s but the source last changed %s" % (p, dm, d))
+        return 1
+    print("date provenance ok: %d page(s), none claims a change newer than its source" % checked)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

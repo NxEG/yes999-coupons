@@ -75,6 +75,12 @@ jobs:
         env:
           BASE_REF: ${{ steps.base.outputs.base }}
 
+      # Four date fields on this site were fed from four different places on 29 Dec 2026.
+      # This is the one rule that catches the class: a page may not claim a change newer than
+      # the commit that made it. It reads the built page and the source the page came from.
+      - name: Date provenance
+        run: python3 scripts/check_date_provenance.py
+
       # mod moved twice in a day on 24 Dec 2026 without a character of text changing, and on
       # 26 Dec the guard failed a deploy over a source edit the reader never saw. It now reads
       # the built page, which is the copy a crawler gets.
