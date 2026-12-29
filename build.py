@@ -589,21 +589,30 @@ page('/blog/','مدونة كود الخصم: أدلة وأسعار وعروض ن
 # static pages
 def static(path,title,desc,inner,wrap='page',crumb=None,h1=None,sbar=None):
     inner=inner.replace('{{B}}',B)
+    inner_tok=inner if '«verified»' in inner else None
+    inner=inner.replace('«verified»',ard(VERIFIED) if VERIFIED else '')
+    if inner_tok: stamp(path,title,desc,inner_tok)
     bc,bs=crumbs([('/','الرئيسية'),(None,crumb or title)])
     h1=h1 or title
     if wrap=='post':
         pm=PG.get(path,{});d0=pm.get('date',UP);cov=B+pm.get('img','/assets/og.png')
-        sch=[bs,{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"datePublished":d0,"dateModified":d0,"inLanguage":"ar","mainEntityOfPage":url(path),"image":[cov],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
+        # datePublished is when the page was first published (pages_meta). dateModified is when
+        # its content last changed, and that is the record - the same value that fills the
+        # sitemap's lastmod and the footer. Here it was taken from pages_meta as well, a typed
+        # date, so on 29 Dec 2026 these pages printed 1 December while their record and the
+        # sitemap said 29.
+        dmod=DATES.get(path,{}).get('d',d0)
+        sch=[bs,{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"datePublished":d0,"dateModified":dmod,"inLanguage":"ar","mainEntityOfPage":url(path),"image":[cov],"isPartOf":{"@id":WS_ID},"author":{"@id":ORG_ID},"publisher":{"@id":ORG_ID}}]
         fsa=faqschema(inner)
         if fsa:sch.append(fsa)
-        page(path,title+' | YES999',desc,f'{bc}<article class="post"><h1>{title}</h1>{inner}</article>',sch,'article',img=cov,imgalt=pm.get('alt'))
+        page(path,title+' | YES999',desc,f'{bc}<article class="post"><h1>{title}</h1>{inner}</article>',sch,'article',img=cov,imgalt=pm.get('alt'),stampkey=inner_tok)
     elif wrap=='hub':
         fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
         ct=codetoday(iso=DATES.get(path,{}).get('d',UP)) if path in STORE_PATHS else ''
-        page(path,title+('' if title.endswith('YES999') else ' | YES999'),desc,f'{bc}<div class="wrap store">{ct}<h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
+        page(path,title+('' if title.endswith('YES999') else ' | YES999'),desc,f'{bc}<div class="wrap store">{ct}<h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar,stampkey=inner_tok)
     else:
         fsa=faqschema(inner);sch=[bs]+([fsa] if fsa else [])
-        page(path,title+' | YES999',desc,f'{bc}<div class="page"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar)
+        page(path,title+' | YES999',desc,f'{bc}<div class="page"><h1>{E(h1)}</h1>{inner}</div>',sch,sbar=sbar,stampkey=inner_tok)
 for row in json.load(open('data/static.json',encoding='utf-8')):
     static(row[0],row[1],row[2],row[3],row[4] if len(row)>4 else 'page',row[5] if len(row)>5 else None,
            row[6] if len(row)>6 else None,row[7] if len(row)>7 else None)
