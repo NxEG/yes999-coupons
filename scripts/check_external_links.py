@@ -60,22 +60,44 @@ def head(url):
         return first or type(e).__name__
 
 
+def verdict_for(code):
+    """gone, blocked or ok - three answers, not two.
+
+    A store that refuses datacentre traffic with 403 is not a dead link: on 29 Dec 2026 a
+    Lancet source answered 403 to every request from here and opened normally in a browser.
+    Only 404 and 410 say the page is gone; everything else that is not a 2xx says we could
+    not see it.
+    """
+    if isinstance(code, int) and code < 400:
+        return "ok"
+    if code in (404, 410):
+        return "gone"
+    return "blocked"
+
+
 def main():
     urls = external_urls()
     by_domain = collections.defaultdict(list)
     for u in urls:
         by_domain[re.sub(r"^https?://([^/]+).*$", r"\1", u)].append(u)
     domains = sorted(by_domain)[:MAX_DOMAINS]
-    bad = 0
+    gone = blocked = 0
     for i, d in enumerate(domains):
         code = head(by_domain[d][0])
-        print("%-32s %-14s %s" % (d, code, by_domain[d][0]))
-        if not (isinstance(code, int) and code < 400):
-            bad += 1
+        verdict = verdict_for(code)
+        print("%-32s %-14s %-8s %s" % (d, code, verdict, by_domain[d][0]))
+        if verdict == "gone":
+            gone += 1
+        elif verdict == "blocked":
+            blocked += 1
         if i < len(domains) - 1:
             time.sleep(PAUSE)
-    print("external domains checked: %d, failing: %d, links seen: %d" % (len(domains), bad, len(urls)))
-    return 1 if domains and bad > len(domains) / 2 else 0
+    print("external domains checked: %d · gone: %d · blocked: %d · links seen: %d"
+          % (len(domains), gone, blocked, len(urls)))
+    if blocked:
+        print("blocked is not gone: a 403/429/5xx or a timeout means we could not see the "
+              "domain, so it says nothing about the link. Check those in a browser.")
+    return 1 if domains and gone > len(domains) / 2 else 0
 
 
 if __name__ == "__main__":
