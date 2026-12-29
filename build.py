@@ -392,9 +392,12 @@ def row_read_at(cells, lang='ar'):
             _now = _now.replace(tzinfo=_dt.timezone(_dt.timedelta(hours=2)))
     age_h = (_now - d).total_seconds() / 3600.0
     if age_h > STALE_HOURS:
+        # The row keeps its own date and says what that date measures: when the price was last
+        # checked. "آخر تحديث" alone could be read as "this page was updated", which is not what
+        # happened - the page was rebuilt and the price was not re-read.
         if lang == 'ar':
-            return 'آخر تحديث للسعر: %s — السعر ممكن يكون اتغيّر' % head
-        return 'Price last updated: %s — the price may have changed' % head
+            return 'آخر تحقق من السعر: %s — السعر ممكن يكون اتغيّر' % head
+        return 'Price last checked: %s — the price may have changed' % head
     return head
 
 def checked_line(slug, lang='ar'):

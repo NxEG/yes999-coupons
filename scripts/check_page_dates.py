@@ -219,7 +219,10 @@ def in_row_read_cell(masked, offset):
         return False
     cell = re.sub(r"<[^>]+>", "", masked[open_td:close_td + 5])
     cell = re.sub(r"\s+", " ", cell).strip()
-    return bool(re.fullmatch(r"(?:.{0,60}?)?\d{1,2} \S+ \d{4}\s*(?:—|,)\s*\d{1,2}:\d{2}", cell))
+    # A stale row carries the warning after the time ("... — السعر ممكن يكون اتغيّر"), so the
+    # cell is a date and a time with words either side of them. Anchoring at the end read those
+    # cells as unexplained dates.
+    return bool(re.search(r"\d{1,2} \S+ \d{4}\s*(?:—|,)\s*\d{1,2}:\d{2}", cell))
 
 
 def load_allow(path):
