@@ -28,3 +28,17 @@ proved only on fixtures.
 said so. The rule is not that an article is read whole; it is that no row goes unaccounted:
 `data/price-deferrals.json` names every row a round did not reach, with the reason and the day it
 will be read, and a row deferred twice in a row fails the gate.
+
+## The deferral file talks to one guard, and to one guard only
+
+29 December 2026. `data/price-deferrals.json` says which price rows a round did not reach and the
+day they will be read. It is read by `scripts/check_price_reads.py`, the daily read-cap guard,
+and by nothing else.
+
+`check_price_age.py` must not know the file exists. The moment a deferral can silence the age
+guard, a page goes back to lying quietly: the warning in the row's own cell would be excused by a
+list that says "we will get to it", and the reader would be told nothing. The deferral file exists
+so that we are honest about a row we did not reach, not so that the row can hide.
+
+If the age guard is ever deleted or weakened, the warning in the cell is the last line of defence
+and it must not go with it: the cell states when that row's price was last read, and that stays.
