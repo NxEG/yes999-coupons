@@ -46,7 +46,7 @@ Open the product page and read "Shipping & Delivery": it gives the fee, the esti
 
 ## One thing it does not change
 
-The service changes how the parcel is handed over, not the return terms. If the item is left and arrives intact, it has arrived. If something is wrong with it, returns follow the store's usual conditions like any other order. The photo on WhatsApp is the best evidence you have if there is ever a dispute about where the parcel was left.
+The service changes how the parcel is handed over, not the return terms. If the item is left and arrives intact, it has arrived. If something is wrong with it, the handover method should not change how the return is judged - that is our reading, and the official return policy is the reference. The photo on WhatsApp is the best evidence you have if there is ever a dispute about where the parcel was left.
 
 ## The short version
 
