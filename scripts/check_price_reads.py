@@ -36,6 +36,23 @@ EXCEPTIONS = {
 }
 
 
+# Articles read in parts: some rows read on one day, the rest on another. On 29 Dec 2026 a
+# seven-read round gave noon-small-appliance seven fresh prices and left one row a day older;
+# the round was reported as done and the article read as if all of it had been checked that
+# day. The plan now takes whole articles, so no new split can be created; these are the ones
+# already in the record, each named with the day it split and the day it must be whole by. The
+# exception clears itself the moment every row of the article shares a read day, and it fails
+# the guard past its deadline whatever the record says.
+COVERAGE_EXCEPTIONS = {
+    ("noon-small-appliance-prices", "2026-12-29"): (
+        "2027-01-02", "the row the 29 Dec round left behind: 1 of 8 still read on 27 Dec"),
+    ("noon-phone-prices", "2026-12-29"): (
+        "2027-01-02", "5 of 8 rows read on 28 Dec, the rest on 29 Dec"),
+    ("namshi-shoe-prices", "2026-12-29"): (
+        "2027-01-02", "3 of 8 rows read on 28 Dec, the rest on 29 Dec"),
+}
+
+
 def load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)["reads"]
@@ -95,6 +112,40 @@ def main():
         if hour_n > BURST_CAP:
             failures.append("%s holds %d reads inside %d minutes ending %s, over the %d burst cap"
                             % (day, hour_n, BURST_WINDOW_MIN, hour_end, BURST_CAP))
+
+    # Every row of an article, not most of them. An article is the unit a reader opens, so a
+    # price checked for seven of its eight rows is an article half checked, and the page cannot
+    # say which half. The record is read here the way the plan writes it.
+    last = {}
+    for r in reads:
+        stamp = r.get("read_at") or (r.get("date") or "") + "T00:00:00"
+        if r["url"] not in last or stamp > last[r["url"]][0]:
+            last[r["url"]] = (stamp, r.get("article"))
+    by_article = {}
+    for url, (stamp, article) in last.items():
+        by_article.setdefault(article, []).append(stamp)
+    whole, today = 0, dt.date.today()
+    for article in sorted(by_article):
+        stamps = sorted(by_article[article])
+        newest = stamps[-1][:10]
+        behind = sum(1 for st in stamps if st[:10] != newest)
+        if not behind:
+            whole += 1
+            continue
+        key = (article, newest)
+        if key in COVERAGE_EXCEPTIONS:
+            deadline, reason = COVERAGE_EXCEPTIONS[key]
+            if today.isoformat() <= deadline:
+                print("  %s: %d of %d row(s) behind its newest read on %s - excepted until %s: %s"
+                      % (article, behind, len(stamps), newest, deadline, reason))
+                continue
+            failures.append("%s still reads in parts (%d of %d behind %s) past its %s deadline: %s"
+                            % (article, behind, len(stamps), newest, deadline, reason))
+            continue
+        failures.append("%s has %d of %d row(s) read before its newest read on %s: an article is "
+                        "read whole, not row by row" % (article, behind, len(stamps), newest))
+    print("  %d article(s) of %d read whole, %d in parts"
+          % (whole, len(by_article), len(by_article) - whole))
 
     if failures:
         print("FAIL: the price reads broke a limit")

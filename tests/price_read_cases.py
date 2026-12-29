@@ -46,6 +46,14 @@ CASES = [
       for i in range(8)], 0),
     ("the excepted day passes and is named",
      [read("https://example.test/s%d" % i, "2026-12-27T13:%02d:00" % i) for i in range(16)], 0),
+    # An article is the unit a reader opens: all of its rows on one day, or the article is half
+    # checked and the page cannot say which half. Both directions, so the rule is shown to bite.
+    ("an article read whole passes",
+     [read("https://example.test/w%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(8)], 0),
+    ("an article read in parts fails, naming the rows left behind",
+     [read("https://example.test/x%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(7)] + [read("https://example.test/x7", "2026-12-27T09:00:00")], 1),
     ("a row with no read_at is counted, and its gap is reported",
      [{"date": "2026-12-28", "article": "noon-phone-prices", "url": "https://example.test/t",
        "status": 200, "price": "1.00"}], 0),

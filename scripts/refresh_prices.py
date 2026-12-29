@@ -99,11 +99,40 @@ def plan(doc, at):
     if left == 0:
         print("  cap reached: nothing to read today. This is the cap working, not a fault.")
         return 0
-    print("  read these next, oldest read first:")
-    for url, (stamp, article) in order[:left]:
-        print("    %-28s %s  %s" % (article, stamp[:16], url))
-    days = math.ceil(len(last) / float(DAILY_CAP))
-    print("  at %d a day, full coverage of %d pages takes %d day(s)" % (DAILY_CAP, len(last), days))
+    # A slice takes whole articles, not the first N pages in the queue. On 29 Dec 2026 the plan
+    # filled the allowance row by row and left one row of noon-small-appliance unread - the
+    # article had seven of its eight prices refreshed and one a day older, and nobody could see
+    # that from the plan. An article is the unit a reader opens, so it is the unit that gets
+    # read: an article whose whole set does not fit waits for the next day.
+    by_article = {}
+    for url, (stamp, article) in order:
+        by_article.setdefault(article, []).append((url, stamp))
+    print("  read these next, whole articles, oldest first:")
+    taken, skipped = 0, []
+    for article in sorted(by_article, key=lambda a: min(st for _, st in by_article[a])):
+        rows = by_article[article]
+        if taken + len(rows) <= left:
+            for url, stamp in rows:
+                print("    %-28s %s  %s" % (article, stamp[:16], url))
+            taken += len(rows)
+        else:
+            skipped.append((article, len(rows)))
+    if skipped:
+        print("  left for another day, because an article is read whole:")
+        for article, n in skipped:
+            print("    %-28s %d row(s) - needs %d, %d left today" % (article, n, n, left - taken))
+    # Days to full coverage, packing whole articles. 48 pages at 15 a day looks like four days,
+    # but every article here has eight rows and two articles need sixteen, so a day carries one
+    # article and the estimate that ignored packing promised a day that cannot happen.
+    sizes = sorted((len(v) for v in by_article.values()), reverse=True)
+    days, room = 0, 0
+    for n in sizes:
+        if n > room:
+            days += 1
+            room = DAILY_CAP
+        room -= n
+    print("  at %d a day in whole articles, full coverage of %d pages takes %d day(s)"
+          % (DAILY_CAP, len(last), days))
     print("  burst rule: at most %d reads inside %d minutes, and %d is the whole day"
           % (BURST_CAP, BURST_WINDOW_MIN, DAILY_CAP))
     return 0
