@@ -185,7 +185,19 @@ def prices_on_record(html):
     path = os.path.join(ROOT, "data", "price-reads.json")
     if not os.path.exists(path):
         return False, "no price record"
-    recorded = {r["url"] for r in json.load(open(path, encoding="utf-8"))["reads"]}
+    newest = {}
+    for r in json.load(open(path, encoding="utf-8"))["reads"]:
+        if not r.get("price"):
+            continue
+        prev = newest.get(r["url"])
+        if prev is None or (r.get("date") or "") >= (prev.get("date") or ""):
+            newest[r["url"]] = r
+    recorded = {}
+    for url, r in newest.items():
+        try:
+            recorded[url] = float(str(r["price"]).replace(",", ""))
+        except ValueError:
+            recorded[url] = None
     priced = 0
     for row in re.findall(r"<tr>(.*?)</tr>", html, re.S):
         cells = re.findall(r"<td>(.*?)</td>", row, re.S)
@@ -199,10 +211,50 @@ def prices_on_record(html):
             return False, "row %s has no product link" % first
         if m.group(1) not in recorded:
             return False, "row %s has no record" % first
+        # Having a record is not the same as agreeing with it. On 29 Dec 2026 this check asked
+        # only whether the product had a record, so a row edited to 979 while the record said
+        # 929 was still counted as covered and the gate waved it through.
+        want = recorded[m.group(1)]
+        if want is not None and abs(float(first.replace(",", "")) - want) > 0.005:
+            return False, "row %s disagrees with its record (%s)" % (first, want)
         priced += 1
     if priced < 3:
         return False, "no price table"
     return True, "%d row(s) all on record" % priced
+
+
+
+def price_fingerprint(page):
+    """The prices this page states, found by where they live - not by reading the prose.
+
+    The gate used to decide "did the claim change" by hashing the whole article text, so it saw
+    a price change by accident: change 929 to 979 and the text differs, but change it in a way
+    the text extraction flattens - a space, a different thousands separator, a number inside a
+    sentence - and the same edit could pass. On 29 Dec 2026 a test that changed 929 to 979 was
+    reported as "no claim changed", which is the guard not knowing what it measures.
+
+    A price on this site lives in exactly two places, and both are known:
+      - the first cell of a table row that links a product page (the shelf price a reader sees);
+      - offers.price inside the JSON-LD.
+    This returns {(product or '@jsonld', value)} so a change in either place is a change in the
+    claim, and a change anywhere else is not.
+    """
+    html = page.decode("utf-8") if isinstance(page, bytes) else page
+    out = set()
+    for row in re.findall(r"<tr>(.*?)</tr>", html, re.S):
+        cells = re.findall(r"<td>(.*?)</td>", row, re.S)
+        if not cells:
+            continue
+        first = re.sub(r"<[^>]+>", "", cells[0]).strip()
+        if not re.fullmatch(r"[\d,]+(\.\d+)?", first):
+            continue
+        link = re.search(r'href="(https://www\.(?:noon|namshi)\.com[^"]+)"', row)
+        key = link.group(1) if link else "@row:%s" % first
+        out.add((key, re.sub(r"[,\s]", "", first)))
+    for block in LD.findall(html):
+        for m in re.finditer(r'"price"\s*:\s*"?([0-9.]+)"?', block):
+            out.add(("@jsonld", m.group(1)))
+    return out
 
 
 def main():
@@ -239,8 +291,16 @@ def main():
         prev = _reference_blob(rel, base)
         # Unchanged means the claim is unchanged, not the bytes: a site-wide footer date
         # rewrites every page without changing what any of them says about a price.
-        if prev is not None and claim_hash(prev) == claim_hash(raw):
+        # The claim changed when a price moved where prices live, or when the words around it
+        # did. Both are checked, and the price check is the one that cannot be fooled by
+        # formatting.
+        prices_now, prices_prev = price_fingerprint(raw), (price_fingerprint(prev) if prev is not None else set())
+        if prev is not None and claim_hash(prev) == claim_hash(raw) and prices_now == prices_prev:
             continue
+        if prev is not None and prices_now != prices_prev:
+            moved = sorted(prices_now ^ prices_prev)
+            print("PRICE %s: %s" % (rel, ", ".join("%s %s" % (k.split('/')[-2] if k.startswith('http') else k, v)
+                                                   for k, v in moved[:6])))
         seen += 1
         h = content_hash(text)
         raw_h = hashlib.sha256(raw).hexdigest()
