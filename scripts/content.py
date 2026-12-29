@@ -15,10 +15,15 @@ import re
 
 
 DATE_IN_TEXT = [
-    re.compile(r"آخر تحديث\s*:?\s*\d{1,2}\s+\S+\s+20\d\d"),
-    re.compile(r"آخر تحديث\s*:?\s*20\d\d-\d\d-\d\d"),
-    re.compile(r"last updated\s*:?\s*\d{1,2}\s+\w+\s+20\d\d", re.I),
-    re.compile(r"last updated\s*:?\s*20\d\d-\d\d-\d\d", re.I),
+    # The date may sit inside a <bdi> tag: the home page and the hubs print
+    # «آخر تحديث: <bdi class="ct-date">29 ديسمبر 2026</bdi>», and without this the tag
+    # split the label from the date, so the hash moved every day the widget's date moved
+    # and the page's dateModified followed it with no content change behind it
+    # (found on 29 Dec 2026: the home page's date moved 28 -> 29 with nothing else on it).
+    re.compile(r"آخر تحديث\s*:?\s*(?:<bdi[^>]*>)?\s*\d{1,2}\s+\S+\s+20\d\d"),
+    re.compile(r"آخر تحديث\s*:?\s*(?:<bdi[^>]*>)?\s*20\d\d-\d\d-\d\d"),
+    re.compile(r"last updated\s*:?\s*(?:<bdi[^>]*>)?\s*\d{1,2}\s+\w+\s+20\d\d", re.I),
+    re.compile(r"last updated\s*:?\s*(?:<bdi[^>]*>)?\s*20\d\d-\d\d-\d\d", re.I),
     re.compile(r"\b20\d\d-\d\d-\d\d\b"),
     # day-first slashed dates, Latin and Arabic-Indic digits. No page prints this shape
     # today (checked across docs/ on 26 Dec 2026: zero files), so adding the pattern changes

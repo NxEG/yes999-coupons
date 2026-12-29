@@ -3,6 +3,8 @@ sys.path.insert(0,'/downloads/yes999_v11');sys.path.insert(0,'/downloads/yes999_
 import render4
 
 TITLES={
+ 'noon-contactless-delivery':'Leave it at <em>the door</em>',
+ 'namshi-id-for-customs':'Why they want <em>your ID</em>',
  'namshi-exchange-process':'Exchange, <em>not return</em>',
  'noon-global-store-return':'Sending it <em>back</em>',
  'noon-gift-card-how-to-use':'A noon <em>gift card</em>',
@@ -94,6 +96,8 @@ BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'
 
 ICONS={
+ 'noon-contactless-delivery':('truck','pin','check'),
+ 'namshi-id-for-customs':('clipboard','magnifier','check'),
  'namshi-exchange-process':('swap','truck','check'),
  'noon-global-store-return':('store','return','truck'),
  'noon-gift-card-how-to-use':('giftcard','tag','check'),

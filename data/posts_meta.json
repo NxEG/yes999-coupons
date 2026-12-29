@@ -512,5 +512,15 @@
   "alt": "YES999 دليل إرجاع المتجر العالمي في نون: متجر وشاحنة عائدة",
   "blurb": "15 يوماً وثلاث مراحل حتى يعود المبلغ",
   "card_alt": "YES999 returning a Global Store item: a store and a van"
+ },
+ "noon-contactless-delivery": {
+  "alt": "YES999 دليل التوصيل من غير استلام في نون: شاحنة ودبوس مكان وعلامة صح",
+  "blurb": "الدفع مقدّم شرط واحد، والخدمة مجانية",
+  "card_alt": "YES999 contactless delivery on noon: a van, a pin and a check"
+ },
+ "namshi-id-for-customs": {
+  "alt": "YES999 دليل رقم الهوية للتخليص الجمركي في نمشي: لوح كتابة وعدسة وعلامة صح",
+  "blurb": "الاسم لازم يطابق الطلب، والطلب بيتطلب مرة واحدة",
+  "card_alt": "YES999 the ID request on Namshi: a clipboard, a magnifier and a check"
  }
 }
