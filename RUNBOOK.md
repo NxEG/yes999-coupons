@@ -42,3 +42,33 @@ so that we are honest about a row we did not reach, not so that the row can hide
 
 If the age guard is ever deleted or weakened, the warning in the cell is the last line of defence
 and it must not go with it: the cell states when that row's price was last read, and that stays.
+
+## Requesting indexing in Search Console: the route that works
+
+29 December 2026. The log said the control was inoperable. It is operable; the entry point and the
+kind of click were the problem. Follow this exactly, because the click spends quota the moment it
+lands and there is no confirm step.
+
+1. **Do not use a deep link.** `…/search-console/inspect?resource_id=…&id=…` returns Google's own
+   404 page, and without `id` it drops you on the overview. Do not spend time on it.
+2. Open the property overview, then use the property's own search box at the top: the element is
+   `INPUT.Ax4B8` with `role=combobox` and an aria-label starting "Inspect any URL in …". Type the
+   full URL, press Enter, and wait for the URL Inspection page.
+3. **Read the URL back from the page before clicking.** The inspection header states the URL it is
+   inspecting. If it is not the URL you meant, stop.
+4. If the page says **"URL is on Google"**, stop: nothing to submit, no quota spent.
+5. Otherwise click the REQUEST INDEXING control with a **real mouse click at its coordinates**:
+   `click-at --css-pixels` at the centre of its `getBoundingClientRect()`. The control is
+   `DIV.CerIhf` with `jsaction="JIbuQc:vHMijb"` inside a `c-wiz` app: no `role`, no
+   `aria-disabled`. An accessibility-ref click lands on the right box and does nothing, and a
+   synthetic pointerdown/mousedown/pointerup/mouseup/click dispatch does nothing.
+6. **There are three `div.CerIhf` elements on the page and the first is not the visible one.** Pick
+   the visible element whose text is REQUEST INDEXING; a click at the first one's centre reports
+   `clicked:true` and submits nothing.
+7. **There is no confirm step.** The click submits and spends one unit of the account's quota
+   immediately.
+8. After every click, verify the page says **"Indexing requested — URL was added to a priority crawl
+   queue"**. Anything else means nothing was submitted: stop and report.
+9. **Write the row in `review/index_attempts.log` (NxEG/SeoCraft) after each click**, not at the end
+   of the day: URL, time, result, route. `tools/acct24h.py` counts from that log, so a click that is
+   not logged is a click the guard cannot see.
