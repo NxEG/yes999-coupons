@@ -120,9 +120,15 @@ def main():
     for r in reads:
         stamp = r.get("read_at") or (r.get("date") or "") + "T00:00:00"
         if r["url"] not in last or stamp > last[r["url"]][0]:
-            last[r["url"]] = (stamp, r.get("article"))
-    by_article = {}
-    for url, (stamp, article) in last.items():
+            last[r["url"]] = (stamp, r.get("article"), r.get("price"))
+    # A row with no price rests a week by design (scripts/refresh_prices.py), so it is expected
+    # to sit behind its article's newest read. It is left out of the coverage comparison and
+    # counted out loud, so a row that really was forgotten cannot hide behind that exemption.
+    by_article, resting = {}, 0
+    for url, (stamp, article, price) in last.items():
+        if price is None or str(price).strip() in ("—", ""):
+            resting += 1
+            continue
         by_article.setdefault(article, []).append(stamp)
     whole, today = 0, dt.date.today()
     for article in sorted(by_article):
@@ -144,8 +150,8 @@ def main():
             continue
         failures.append("%s has %d of %d row(s) read before its newest read on %s: an article is "
                         "read whole, not row by row" % (article, behind, len(stamps), newest))
-    print("  %d article(s) of %d read whole, %d in parts"
-          % (whole, len(by_article), len(by_article) - whole))
+    print("  %d article(s) of %d read whole, %d in parts, %d row(s) with no price outside "
+          "the count (read weekly)" % (whole, len(by_article), len(by_article) - whole, resting))
 
     if failures:
         print("FAIL: the price reads broke a limit")

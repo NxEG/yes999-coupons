@@ -54,6 +54,13 @@ CASES = [
     ("an article read in parts fails, naming the rows left behind",
      [read("https://example.test/x%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
       for i in range(7)] + [read("https://example.test/x7", "2026-12-27T09:00:00")], 1),
+    # A row with no price rests a week by design: it must not read as a row left behind, and it
+    # must be counted out loud rather than silently skipped.
+    ("a row with no price does not count as behind",
+     [read("https://example.test/n%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(7)] + [{"date": "2026-12-21", "read_at": "2026-12-21T09:00:00",
+                             "article": "noon-phone-prices", "url": "https://example.test/n7",
+                             "status": 200, "price": None}], 0),
     ("a row with no read_at is counted, and its gap is reported",
      [{"date": "2026-12-28", "article": "noon-phone-prices", "url": "https://example.test/t",
        "status": 200, "price": "1.00"}], 0),
