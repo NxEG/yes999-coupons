@@ -203,7 +203,17 @@ def page(path,title,desc,body,schema=(),og='website',extra_head='',img=None,imga
     if lang=='en': sw=f'<a class="ibtn lang" href="{ar_u}" hreflang="ar" lang="ar" aria-label="{E(U["switcharia"])}">{U["switch"]}</a>'
     elif en_u: sw=f'<a class="ibtn lang" href="{en_u}" hreflang="en" lang="en" aria-label="{E(U["switcharia"])}">{U["switch"]}</a>'
     _ids={x.get('@id') for x in schema if isinstance(x,dict)}
+    # The site node is written once, in Arabic. On an English page it must carry the language of
+    # the page it sits on, or the WebSite node says "ar" on 89 English pages and Google reads
+    # them as Arabic. The BlogPosting beside it was already right, which is how this stayed
+    # hidden: one node in the graph disagreed with the rest.
     schema=[x for x in (ORG,WS) if x['@id'] not in _ids]+list(schema)
+    # Whatever built the WebSite node, it must carry the language of the page it sits on. A
+    # page that supplies its own copy would otherwise slip past a fix applied at the source.
+    for _x in schema:
+        if isinstance(_x, dict) and _x.get('@type') == 'WebSite':
+            _x = _x
+            _x['inLanguage'] = U['lang']
     # every page carries a date, or the freshness guard never asks about it
     if not any(isinstance(x,dict) and 'dateModified' in x for x in schema):
         schema.append({"@context":"https://schema.org","@type":"WebPage","@id":canon+"#webpage","url":canon,"name":title,"dateModified":DATES.get(path,{}).get('d',UP),"inLanguage":U['lang']})
@@ -502,7 +512,7 @@ shutil.copytree('assets',OUT+'/assets');open(OUT+'/.nojekyll','w').write('')
 arts=[]
 for f in sorted(glob.glob('content/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;arts.append(m)
-arts.sort(key=lambda a:a['date'],reverse=True)
+arts.sort(key=lambda a:(a['date'],a['slug']),reverse=True)
 TITLES={a['slug']:a.get('seo',a['title']) for a in arts}
 EN_EXISTS=set(['/'])
 EN_STATIC=json.load(open('content/en/pages.json',encoding='utf-8')) if os.path.exists('content/en/pages.json') else []
@@ -510,7 +520,7 @@ for r in EN_STATIC: EN_EXISTS.add(r['path'])
 EN_ARTS=[]
 for f in sorted(glob.glob('content/en/articles/*.md')):
     m,b=parse(f);m['slug']=os.path.basename(f)[:-3];m['b']=b;EN_ARTS.append(m);EN_EXISTS.add('/blog/'+m['slug']+'/')
-EN_ARTS.sort(key=lambda a:a['date'],reverse=True)
+EN_ARTS.sort(key=lambda a:(a['date'],a['slug']),reverse=True)
 if EN_ARTS: EN_EXISTS.add('/blog/')
 # The footer prints one date for the whole site, so it is the newest dateModified anywhere in
 # the tree - computed from the same fields that fill dateModified, never typed. Until 28 Dec
