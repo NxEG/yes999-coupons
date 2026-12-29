@@ -45,6 +45,11 @@ jobs:
         run: python3 tests/review_gate_cases.py
       - name: page-date guard self-test (6 cases, 3 must still fail)
         run: python3 tests/page_date_cases.py
+      # The row's own date cell is the one place a price page may state a date that is not the
+      # page's. Until 29 Dec 2026 nothing checked it, and four rows read on 27 December sat on
+      # a page built on the 29th with no sign that the price behind them was two days old.
+      - name: price-row date self-test (6 cases, 4 must fail)
+        run: python3 tests/price_row_date_cases.py
       - name: no product-price claim publishes without an independent review
         run: python3 scripts/check_review_gate.py
         env:

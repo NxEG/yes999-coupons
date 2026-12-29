@@ -30,6 +30,7 @@ Exit codes: 0 all pages agree, 1 at least one violation, 2 usage error.
 """
 
 import argparse
+import datetime
 import glob
 import html as htmllib
 import json
@@ -241,6 +242,98 @@ def load_allow(path):
     return allow
 
 
+# ---------------------------------------------------------------- price rows
+#
+# A price row's date cell is the one place a page may carry a date that is not dateModified,
+# and it was the one place nothing checked. Two things can go wrong there, and both did on
+# 29 Dec 2026: a row can be old and say nothing about it, and a row can wear a date it never
+# earned. So the cell is checked against the record of reads, not against the page.
+STALE_WARNING = ("السعر ممكن يكون اتغيّر", "the price may have changed")
+STALE_HOURS = 48
+# The build decides "stale" at the instant it runs; this guard runs minutes later, so a row
+# read just under 48 hours before the build would look stale here. The hour of grace keeps a
+# page that was correct when it was built from turning red minutes later. A warning that is
+# really missing is a whole cycle late, and the second test below catches that one with no
+# clock at all: a row left behind by the rest of its own table.
+STALE_GRACE_HOURS = 1
+
+AR_ROW_STAMP = re.compile(r"(\d{1,2})\s*(" + AR_ALT + r")\s*(\d{4})\s*—\s*(\d{1,2}):(\d{2})")
+EN_ROW_STAMP = re.compile(r"(\d{1,2})(?:st|nd|rd|th)?\s+(" + EN_ALT + r")\.?\s*,?\s*(\d{4})\s*,?\s*(\d{1,2}):(\d{2})", re.I)
+
+
+def row_stamp(row):
+    """The read stamp this row's own cell states, as a naive datetime."""
+    text = re.sub(r"<[^>]+>", " ", row)
+    m = AR_ROW_STAMP.search(text)
+    if m:
+        day, mon, year, hh, mm = m.groups()
+        return datetime.datetime(int(year), AR_MONTHS[mon], int(day), int(hh), int(mm))
+    m = EN_ROW_STAMP.search(text)
+    if m:
+        day, mon, year, hh, mm = m.groups()
+        return datetime.datetime(int(year), EN_MONTHS[mon.lower()], int(day), int(hh), int(mm))
+    return None
+
+
+def newest_reads(record):
+    """url -> newest read_at as a naive datetime, from the record of reads."""
+    out = {}
+    for r in record:
+        stamp = r.get("read_at") or (r.get("date") or "") + "T00:00:00"
+        d = datetime.datetime.fromisoformat(stamp)
+        if d.tzinfo is not None:
+            d = d.replace(tzinfo=None)
+        if r["url"] not in out or d > out[r["url"]]:
+            out[r["url"]] = d
+    return out
+
+
+def check_price_rows(html, reads, now):
+    """Every dated price row states a date it earned, and says when it is old."""
+    problems = []
+    rows = []
+    for row in re.findall(r"<tr\b.*?</tr>", html, re.S):
+        m = re.search(r'href="(https://www\.(?:noon|namshi)\.com[^"]+)"', row)
+        if not m:
+            continue
+        stamp = row_stamp(row)
+        if stamp is None:
+            continue
+        rows.append((m.group(1), stamp, row))
+    if not rows:
+        return 0, problems
+    newest = max(stamp for _, stamp, _ in rows)
+    for url, stamp, row in rows:
+        short = url.rsplit("/", 2)[-2][:24]
+        warned = any(w in row for w in STALE_WARNING)
+        # A row with no price has no price that can go stale. The cell says "— غير متاح", and
+        # what a reader needs from it is when we last looked, not a warning that a number may
+        # have moved. Its date is still checked against the record like every other row.
+        first_cell = re.search(r"<td[^>]*>(.*?)</td>", row, re.S)
+        no_price = bool(first_cell) and first_cell.group(1).strip().startswith("—")
+        age_h = (now - stamp).total_seconds() / 3600.0
+        behind_h = (newest - stamp).total_seconds() / 3600.0
+        truth = reads.get(url)
+        if truth is None:
+            problems.append(("row %s states %s but the record has no read for that page"
+                             % (short, stamp.date()), row))
+        elif truth.date() != stamp.date():
+            problems.append(("row %s states %s but its newest read in the record is %s"
+                             % (short, stamp.date(), truth.date()), row))
+        if no_price:
+            continue
+        if age_h > STALE_HOURS + STALE_GRACE_HOURS and not warned:
+            problems.append(("row %s was read %.0f hour(s) ago and does not say the price may "
+                             "have changed" % (short, age_h), row))
+        elif behind_h > STALE_HOURS and not warned:
+            problems.append(("row %s is %.0f hour(s) behind the newest row in the same table and "
+                             "does not say so" % (short, behind_h), row))
+        if age_h <= STALE_HOURS and behind_h <= STALE_HOURS and warned:
+            problems.append(("row %s carries the stale-price warning but was read %.0f hour(s) "
+                             "ago" % (short, age_h), row))
+    return len(rows), problems
+
+
 def is_price_page(html):
     money = re.findall(r"\d[\d,\.]*\s*(?:ريال|درهم|دولار|SAR|AED|USD|EGP|ر\.س)", html)
     return len(money) >= 3
@@ -355,6 +448,10 @@ def main(argv=None):
     ap.add_argument("--price-only", action="store_true", help="only pages that show prices")
     ap.add_argument("--allow-file", help="page | date | reason, one per line")
     ap.add_argument("--verbose", "-v", action="store_true", help="print every allowed date and why")
+    ap.add_argument("--record", default=os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), "data", "price-reads.json"),
+        help="the price reads record the row dates are checked against")
+    ap.add_argument("--now", help="local time 'YYYY-MM-DDTHH:MM' to judge price-row age at")
     args = ap.parse_args(argv)
 
     # No arguments means the whole site, not nothing. Until 29 Dec 2026 an empty call printed
@@ -370,7 +467,12 @@ def main(argv=None):
         return 2
 
     allow = load_allow(args.allow_file)
-    total_tokens = total_viol = checked = skipped = 0
+    now = datetime.datetime.fromisoformat(args.now) if args.now else datetime.datetime.now()
+    reads = {}
+    if os.path.exists(args.record):
+        with open(args.record, encoding="utf-8") as f:
+            reads = newest_reads(json.load(f)["reads"])
+    total_tokens = total_viol = checked = skipped = rows_seen = 0
     for path in files:
         res = check_page(path, allow.get(os.path.normpath(path), []), args.verbose)
         if res.get("skipped"):
@@ -388,12 +490,19 @@ def main(argv=None):
             print("FAIL %s:%d  found %r  dateModified=%s  not allowed: no cc-d, not datePublished, "
                   "no source-read phrase, not in the allow-file\n     context: %s"
                   % (path, v["line"], v["found"], res["dateModified"], v["context"]))
-        if not res["violations"]:
-            print("PASS %s  dateModified=%s  %d dates, %d explained"
-                  % (path, res["dateModified"], res["tokens"], res["allowed"]))
+        html = open(path, encoding="utf-8", errors="replace").read()
+        seen, problems = check_price_rows(html, reads, now)
+        rows_seen += seen
+        for why, row in problems:
+            total_viol += 1
+            print("FAIL %s  %s" % (path, why))
+        if not res["violations"] and not problems:
+            print("PASS %s  dateModified=%s  %d dates, %d explained, %d price row(s)"
+                  % (path, res["dateModified"], res["tokens"], res["allowed"], seen))
 
-    print("\n%d page(s) checked of %d on the site, %d skipped, %d date tokens, %d violation(s)"
-          % (checked, len(all_pages), skipped, total_tokens, total_viol))
+    print("\n%d page(s) checked of %d on the site, %d skipped, %d date tokens, "
+          "%d price row(s), %d violation(s)"
+          % (checked, len(all_pages), skipped, total_tokens, rows_seen, total_viol))
     return 1 if total_viol else 0
 
 
