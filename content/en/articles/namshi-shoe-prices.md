@@ -9,7 +9,7 @@ alt: YES999 guide to shoe prices on Namshi: a shoe, a price tag and a cart
 blurb: Eight pairs, one read
 img: namshi-shoe-prices-en
 ---
-Shoes are the item whose price moves most on Namshi, because season, size and colour shift the number faster than anything else. This page is a price read, not a ranking: we opened the page of each of eight models on the Namshi UAE store on 27 December 2026 and copied the price shown there, with the link.
+Shoes are the item whose price moves most on Namshi, because season, size and colour shift the number faster than anything else. This page is a price read, not a ranking: we opened the page of each of eight models on the Namshi UAE store on 27 December 2026 as a first read, then the rows were read again after it, and every row states its own last read, and copied the price shown there, with the link.
 
 ## What the number in the table measures
 

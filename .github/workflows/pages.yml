@@ -78,6 +78,13 @@ jobs:
       # Four date fields on this site were fed from four different places on 29 Dec 2026.
       # This is the one rule that catches the class: a page may not claim a change newer than
       # the commit that made it. It reads the built page and the source the page came from.
+      # A header and the cells under it must describe the same kind of thing. On 29 Dec 2026
+      # four price pages shipped with two columns swapped: the header said "صفحة الطقم" over
+      # 0.351 and "سعر القطعة" over the word "افتح". The numbers were right and the table was
+      # wrong, which reads as a table.
+      - name: Table headers match their cells
+        run: python3 scripts/check_table_headers.py --root docs
+
       - name: Date provenance
         run: python3 scripts/check_date_provenance.py
 

@@ -23,14 +23,14 @@ Perfume is one of the hardest things to buy online: you cannot smell it before p
 
 | Price (AED) | Band | The perfume as Namshi writes it | Size | Perfume page | Price per ml (AED) — ours | Last read |
 |---|---|---|---|---|---|
-| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | set | «perml» | [Open](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) | «readat» |
-| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) | «readat» |
-| 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) | «readat» |
-| 530 | «band» | Lancome Idole EDP 50ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) | «readat» |
-| 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) | «readat» |
-| 695 | «band» | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) | «readat» |
-| 720 | «band» | Lancome Idôle EDP - 100ml for Women | 100 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) | «readat» |
-| 810 | «band» | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 ml | «perml» | [Open](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) | «readat» |
+| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | set | [Open](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) | «perml» | «readat» |
+| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) | «perml» | «readat» |
+| 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) | «perml» | «readat» |
+| 530 | «band» | Lancome Idole EDP 50ml for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) | «perml» | «readat» |
+| 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) | «perml» | «readat» |
+| 695 | «band» | Valentino Born In Roma The Gold EDP - 100 ml for Women | 100 ml | [Open](https://www.namshi.com/uae-en/buy-valentino-born-in-roma-the-gold-edp-100-ml/Z20D36E4A500A60E6693FZ/p/) | «perml» | «readat» |
+| 720 | «band» | Lancome Idôle EDP - 100ml for Women | 100 ml | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-100ml/Z90FDAA56DCD61E498F85Z/p/) | «perml» | «readat» |
+| 810 | «band» | Prada 90 ml Paradoxe Intense EDP 90ml for Women | 90 ml | [Open](https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/) | «perml» | «readat» |
 
 Prices move, and the perfume page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 

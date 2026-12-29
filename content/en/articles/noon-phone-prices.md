@@ -9,7 +9,7 @@ alt: YES999 guide to phone prices on Noon: a handset, a price tag and a cart
 blurb: Eight models, one read
 img: noon-phone-prices-en
 ---
-This page is not a ranking of the best phones. It is a price read. We opened the page of each of eight models on Noon Saudi Arabia on 27 December 2026, copied the price shown on it, and put the link beside it. The point is to know where a model stands today and to check it yourself the moment you read this, because the number moves.
+This page is not a ranking of the best phones. It is a price read. We opened the page of each of eight models on Noon Saudi Arabia on 27 December 2026 as a first read, then the rows were read again after it, and every row states its own last read, and copied the price shown on it, and put the link beside it. The point is to know where a model stands today and to check it yourself the moment you read this, because the number moves.
 
 ## What the number in the table measures
 
