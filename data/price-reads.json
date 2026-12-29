@@ -696,6 +696,94 @@
    "article": "noon-phone-prices",
    "date": "2026-12-28",
    "read_at": "2026-12-28T20:19:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "3159",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "4489",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "2709.15",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "168",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "274",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "359",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "380",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "480",
+   "was": null,
+   "bank": null,
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-29",
+   "read_at": "2026-12-29T09:14:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

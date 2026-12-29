@@ -25,8 +25,8 @@ crumb: أسعار الأحذية في نمشي
 | 168 | «band» | 259 | Adidas Galaxy 7 for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) | «readat» |
 | 274 | «band» | 499 | Adidas Originals Handball Spezial for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) | «readat» |
 | 359 | «band» | 629 | Nike WHITE/WHITE Air Force 1 '07 for Men | [افتح](https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/) | «readat» |
-| 325 | «band» | 649 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) | «readat» |
-| 409 | «band» | 599 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) | «readat» |
+| 380 | «band» | 649 | Nike P-6000 for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/) | «readat» |
+| 480 | «band» | 599 | Under Armour Black Tribase Reign 6 for Men | [افتح](https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/) | «readat» |
 
 الأسعار تتغير، ورقم صفحة المنتج هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
