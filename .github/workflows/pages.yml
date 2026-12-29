@@ -147,6 +147,11 @@ jobs:
         run: python3 tests/price_read_cases.py
       - name: the day's price reads stay inside the cap and out of one burst
         run: python3 scripts/check_price_reads.py
+      # A row named in the deferral file with a day is a promise, and the plan is the only thing
+      # that keeps it: a row the next day's slice forgets is deferred twice, which the guard above
+      # fails. Proved on the real record under UTC, where the plan is actually run.
+      - name: the plan reads every row it named for today (2 cases)
+        run: python3 tests/plan_cases.py
 
       - name: structured data self-test (9 cases, 8 must fail)
         run: python3 tests/guard_cases.py

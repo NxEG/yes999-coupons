@@ -102,7 +102,7 @@ def save_deferrals(doc, path=DEFERRALS):
         f.write("\n")
 
 
-def plan(doc, at):
+def plan(doc, at, deferrals_path=DEFERRALS):
     reads = doc["reads"]
     today = at.date().isoformat()
     used = len(reads_on(reads, today))
@@ -134,35 +134,41 @@ def plan(doc, at):
     if left == 0:
         print("  cap reached: nothing to read today. This is the cap working, not a fault.")
         return 0
-    # A slice takes whole articles first, then fills what is left with the oldest rows of the
-    # next article and names the rows it did not reach. On 29 Dec 2026 the plan filled the
-    # allowance row by row and left one row of noon-small-appliance unread - seven fresh prices
-    # and one a day older, and nothing said which. The rule now is not "an article is sacred":
-    # it is that no row goes unaccounted. Every row is either read today or named in the
-    # deferral list with the day it will be read (data/price-deferrals.json), and no row may be
-    # deferred twice in a row - the guard counts both.
+    # Rows named as deferred for today come first, then the oldest rows fill the rest of the
+    # allowance. The whole-article rule is gone: what matters is that no row goes unaccounted,
+    # and a row named for today that is not read today is exactly that. On 30 Dec 2026 nine rows
+    # of the 29 Dec round are named for today and fifteen reads cannot also take two whole
+    # eight-row articles - so the named rows are the slice, not the leftovers of it.
+    due_named = {d["url"] for d in load_deferrals(deferrals_path).get("deferred", [])
+                 if d.get("read_on") and d["read_on"] <= at.date().isoformat()}
+    rows = sorted((stamp, article, url) for url, (stamp, article, _p) in due.items())
+    print("  %d row(s) named as deferred for today or earlier" % len(due_named & {u for _, _, u in rows}))
+    print("  read these next, named rows first, then oldest first:")
+    chosen, taken = [], 0
+    for stamp, article, url in rows:
+        if taken >= left:
+            break
+        if url in due_named:
+            chosen.append((article, stamp, url))
+            taken += 1
+    for stamp, article, url in rows:
+        if taken >= left:
+            break
+        if url in due_named:
+            continue
+        chosen.append((article, stamp, url))
+        taken += 1
+    for article, stamp, url in sorted(chosen):
+        print("    %-28s %s  %s" % (article, stamp[:16], url))
     by_article = {}
-    for url, (stamp, article, _price) in order:
-        by_article.setdefault(article, []).append((url, stamp))
-    articles = sorted(by_article, key=lambda a: min(st for _, st in by_article[a]))
-    print("  read these next, whole articles first, oldest first:")
-    taken, deferred_rows, untouched = 0, [], []
-    for article in articles:
-        rows = sorted(by_article[article])
-        if taken + len(rows) <= left:
-            for url, stamp in rows:
-                print("    %-28s %s  %s" % (article, stamp[:16], url))
-            taken += len(rows)
-        elif taken < left:
-            room = left - taken
-            for url, stamp in rows[:room]:
-                print("    %-28s %s  %s" % (article, stamp[:16], url))
-            deferred_rows = [(article, url) for url, _ in rows[room:]]
-            taken = left
-        else:
-            untouched.append((article, len(rows)))
+    for stamp, article, url in rows:
+        by_article.setdefault(article, []).append(url)
+    touched = {a for a, _st, _u in chosen}
+    deferred_rows = [(a, u) for a in sorted(touched) for u in by_article[a]
+                     if u not in {u2 for _, _, u2 in chosen}]
+    untouched = sorted((a, len(v)) for a, v in by_article.items() if a not in touched)
     if deferred_rows:
-        print("  named as deferred to %s, %d row(s) - the allowance ran out mid-article:"
+        print("  named as deferred to %s, %d row(s) - the allowance ran out:"
               % ((at + dt.timedelta(days=1)).date().isoformat(), len(deferred_rows)))
         for article, url in deferred_rows:
             print("    %-28s %s" % (article, url))
@@ -176,10 +182,14 @@ def plan(doc, at):
     sizes = sorted((len(v) for v in by_article.values()), reverse=True)
     days, room = 0, 0
     for n in sizes:
-        while n > room:
-            days += 1
-            room = DAILY_CAP
-        room -= n
+        need = n
+        while need > 0:
+            if room == 0:
+                days += 1
+                room = DAILY_CAP
+            take = min(room, need)
+            room -= take
+            need -= take
     print("  at %d a day, filling each day, full coverage of %d pages takes %d day(s)"
           % (DAILY_CAP, len(last), days))
     print("  burst rule: at most %d reads inside %d minutes, and %d is the whole day"
