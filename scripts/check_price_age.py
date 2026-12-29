@@ -130,21 +130,22 @@ def main():
         for price, when, row in rows:
             if when is None:
                 if stamp is None:
-                    bad.append((f, "row %s prints no read time and the page carries no stamp" % price))
+                    bad.append((f, "row with price %s prints no read time and the page carries no "
+                                   "stamp" % price))
                     continue
                 age = (now - stamp).total_seconds() / 3600.0
                 if age > a.max_hours:
-                    bad.append((f, "row %s prints no read time and the page was read %.1f hours "
-                                   "ago (limit %g)" % (price, age, a.max_hours)))
+                    bad.append((f, "row with price %s prints no read time and the page was read "
+                                   "%.1f hours ago (limit %g)" % (price, age, a.max_hours)))
                 continue
             age = (now - when).total_seconds() / 3600.0
             if age > 24 * 7:
-                bad.append((f, "row %s was last read %d days ago; past 7 days the table must not "
-                               "publish and the page becomes a store link" % (price, age // 24)))
+                bad.append((f, "row with price %s was last read %d days ago; past 7 days the table "
+                               "must not publish and the page becomes a store link" % (price, age // 24)))
             elif age > 48:
                 if WARN_AR not in row and WARN_EN not in row:
-                    bad.append((f, "row %s is %.1f hours old and carries no warning that the "
-                                   "price may have changed" % (price, age)))
+                    bad.append((f, "row with price %s is %.1f hours old and carries no warning "
+                                   "that the price may have changed" % (price, age)))
                 else:
                     warned += 1
         ok += 1

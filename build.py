@@ -370,7 +370,16 @@ def row_read_at(cells, lang='ar'):
     head += ' — %02d:%02d' % (d.hour, d.minute) if lang == 'ar' else ', %02d:%02d' % (d.hour, d.minute)
     # Past 48 hours the row says so in its own cell. A reader who is told the number was read
     # on a given day can weigh it; a reader told nothing reads a two-day-old price as today's.
-    age_h = (_dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))) - d).total_seconds() / 3600.0
+    # BUILD_NOW exists for one reason: the 48-hour warning cannot be tested by waiting for the
+    # clock. A build with BUILD_NOW set renders the page as it will look at that moment, so the
+    # warning path is proven before it is needed rather than discovered in production.
+    _now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2)))
+    _forced = __import__('os').environ.get('BUILD_NOW')
+    if _forced:
+        _now = _dt.datetime.fromisoformat(_forced)
+        if _now.tzinfo is None:
+            _now = _now.replace(tzinfo=_dt.timezone(_dt.timedelta(hours=2)))
+    age_h = (_now - d).total_seconds() / 3600.0
     if age_h > STALE_HOURS:
         if lang == 'ar':
             return 'آخر تحديث للسعر: %s — السعر ممكن يكون اتغيّر' % head

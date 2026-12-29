@@ -354,7 +354,14 @@ def main(argv=None):
     ap.add_argument("--verbose", "-v", action="store_true", help="print every allowed date and why")
     args = ap.parse_args(argv)
 
-    files = expand(args.pages, args.dir, args.price_only)
+    # No arguments means the whole site, not nothing. Until 29 Dec 2026 an empty call printed
+    # "no pages to check" and exited 0, so a deploy that passed no files reported a pass it
+    # had not earned; in CI the workflow passes the changed files, which means a page nobody
+    # touched was never checked at all. A guard whose default is "check nothing" is a guard
+    # that reports success for doing nothing.
+    all_pages = expand([], "docs", False)
+    partial = bool(args.pages or args.dir)
+    files = expand(args.pages, args.dir, args.price_only) or all_pages
     if not files:
         print("no pages to check", file=sys.stderr)
         return 2
@@ -382,8 +389,8 @@ def main(argv=None):
             print("PASS %s  dateModified=%s  %d dates, %d explained"
                   % (path, res["dateModified"], res["tokens"], res["allowed"]))
 
-    print("\n%d page(s) checked, %d skipped, %d date tokens, %d violation(s)"
-          % (checked, skipped, total_tokens, total_viol))
+    print("\n%d page(s) checked of %d on the site, %d skipped, %d date tokens, %d violation(s)"
+          % (checked, len(all_pages), skipped, total_tokens, total_viol))
     return 1 if total_viol else 0
 
 
