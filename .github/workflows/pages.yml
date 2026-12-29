@@ -143,7 +143,7 @@ jobs:
       # counted reads. A cap written in a note is not a limit: the writer is
       # scripts/refresh_prices.py, which plans the day's slice and refuses to record more
       # than the allowance or a burst inside one hour. This holds the record to it.
-      - name: price-read guard self-test (8 cases, 3 must fail)
+      - name: price-read guard self-test (10 cases, 5 must fail)
         run: python3 tests/price_read_cases.py
       - name: the day's price reads stay inside the cap and out of one burst
         run: python3 scripts/check_price_reads.py

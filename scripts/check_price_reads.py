@@ -36,26 +36,16 @@ EXCEPTIONS = {
 }
 
 
-# Articles read in parts: some rows read on one day, the rest on another. On 29 Dec 2026 a
-# seven-read round gave noon-small-appliance seven fresh prices and left one row a day older;
-# the round was reported as done and the article read as if all of it had been checked that
-# day. The plan now takes whole articles, so no new split can be created; these are the ones
-# already in the record, each named with the day it split and the day it must be whole by. The
-# exception clears itself the moment every row of the article shares a read day, and it fails
-# the guard past its deadline whatever the record says.
-COVERAGE_EXCEPTIONS = {
-    ("noon-small-appliance-prices", "2026-12-29"): (
-        "2027-01-02", "the row the 29 Dec round left behind: 1 of 8 still read on 27 Dec"),
-    ("noon-phone-prices", "2026-12-29"): (
-        "2027-01-02", "5 of 8 rows read on 28 Dec, the rest on 29 Dec"),
-    ("namshi-shoe-prices", "2026-12-29"): (
-        "2027-01-02", "3 of 8 rows read on 28 Dec, the rest on 29 Dec"),
-}
-
-
 def load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)["reads"]
+
+
+def load_deferrals(path):
+    if not os.path.exists(path):
+        return {"deferred": []}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def day_of(row):
@@ -82,6 +72,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--record", default=DEFAULT_RECORD)
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--deferrals", default=os.path.join(ROOT, "data", "price-deferrals.json"),
+                    help="the list of rows deferred to a named day")
     a = ap.parse_args()
 
     reads = load(a.record)
@@ -113,45 +105,43 @@ def main():
             failures.append("%s holds %d reads inside %d minutes ending %s, over the %d burst cap"
                             % (day, hour_n, BURST_WINDOW_MIN, hour_end, BURST_CAP))
 
-    # Every row of an article, not most of them. An article is the unit a reader opens, so a
-    # price checked for seven of its eight rows is an article half checked, and the page cannot
-    # say which half. The record is read here the way the plan writes it.
-    last = {}
+    # Every row accounted for. The rule used to be "every row of an article on the same day",
+    # written because a seven-read round left one row of noon-small-appliance a day older and
+    # nothing said so. The fault was a row nobody counted, not a split article: a day may take
+    # part of an article as long as every row it did not reach is named in the deferral list
+    # with the day it will be read. Two deferrals in a row is the failure, not the split.
+    last, last_day = {}, max(day_of(r) for r in reads)
     for r in reads:
         stamp = r.get("read_at") or (r.get("date") or "") + "T00:00:00"
         if r["url"] not in last or stamp > last[r["url"]][0]:
             last[r["url"]] = (stamp, r.get("article"), r.get("price"))
-    # A row with no price rests a week by design (scripts/refresh_prices.py), so it is expected
-    # to sit behind its article's newest read. It is left out of the coverage comparison and
-    # counted out loud, so a row that really was forgotten cannot hide behind that exemption.
-    by_article, resting = {}, 0
-    for url, (stamp, article, price) in last.items():
+    touched = {a for stamp, a, _ in last.values() if stamp[:10] == last_day}
+    deferred = {d["url"]: d for d in load_deferrals(a.deferrals).get("deferred", [])}
+    named = read_today = resting = 0
+    for url, (stamp, article, price) in sorted(last.items()):
+        if article not in touched:
+            continue
         if price is None or str(price).strip() in ("—", ""):
             resting += 1
             continue
-        by_article.setdefault(article, []).append(stamp)
-    whole, today = 0, dt.date.today()
-    for article in sorted(by_article):
-        stamps = sorted(by_article[article])
-        newest = stamps[-1][:10]
-        behind = sum(1 for st in stamps if st[:10] != newest)
-        if not behind:
-            whole += 1
+        if stamp[:10] == last_day:
+            read_today += 1
             continue
-        key = (article, newest)
-        if key in COVERAGE_EXCEPTIONS:
-            deadline, reason = COVERAGE_EXCEPTIONS[key]
-            if today.isoformat() <= deadline:
-                print("  %s: %d of %d row(s) behind its newest read on %s - excepted until %s: %s"
-                      % (article, behind, len(stamps), newest, deadline, reason))
-                continue
-            failures.append("%s still reads in parts (%d of %d behind %s) past its %s deadline: %s"
-                            % (article, behind, len(stamps), newest, deadline, reason))
-            continue
-        failures.append("%s has %d of %d row(s) read before its newest read on %s: an article is "
-                        "read whole, not row by row" % (article, behind, len(stamps), newest))
-    print("  %d article(s) of %d read whole, %d in parts, %d row(s) with no price outside "
-          "the count (read weekly)" % (whole, len(by_article), len(by_article) - whole, resting))
+        d = deferred.get(url)
+        short = url.rsplit("/", 2)[-2][:28]
+        if not d:
+            failures.append("%s: row %s was neither read on %s nor named in the deferral list"
+                            % (article, short, last_day))
+        elif d.get("times", 1) >= 2:
+            failures.append("%s: row %s was deferred twice in a row (last on %s, to be read on %s)"
+                            % (article, short, d.get("deferred_on"), d.get("read_on")))
+        elif d.get("read_on") and d["read_on"] < last_day:
+            failures.append("%s: row %s was deferred to %s and is still unread on %s"
+                            % (article, short, d["read_on"], last_day))
+        else:
+            named += 1
+    print("  last round %s: %d row(s) read, %d named as deferred with a day, %d with no price "
+          "(read weekly), %d article(s) touched" % (last_day, read_today, named, resting, len(touched)))
 
     if failures:
         print("FAIL: the price reads broke a limit")

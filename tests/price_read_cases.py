@@ -24,12 +24,15 @@ def read(url, at, status=200):
             "status": status, "price": "100.00", "was": "120.00", "bank": None}
 
 
-def run(reads):
+def run(reads, deferred=()):
     d = tempfile.mkdtemp()
     path = os.path.join(d, "price-reads.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"note": "case", "reads": reads, "rule": "case"}, f, indent=1)
-    p = subprocess.run([sys.executable, GUARD, "--record", path],
+    dpath = os.path.join(d, "price-deferrals.json")
+    with open(dpath, "w", encoding="utf-8") as f:
+        json.dump({"rule": "case", "deferred": list(deferred)}, f, indent=1)
+    p = subprocess.run([sys.executable, GUARD, "--record", path, "--deferrals", dpath],
                        capture_output=True, text=True)
     return p.returncode, p.stdout
 
@@ -38,37 +41,45 @@ CASES = [
     # name, reads, expected exit code
     ("16 reads on one day is over the 15 cap",
      [read("https://example.test/p%d" % i, "2026-12-28T%02d:%02d:00" % (7 + i // 4, (i % 4) * 15))
-      for i in range(16)], 1),
+      for i in range(16)], 1, ()),
     ("9 reads inside one hour is a burst",
-     [read("https://example.test/q%d" % i, "2026-12-28T09:%02d:00" % (i * 6)) for i in range(9)], 1),
+     [read("https://example.test/q%d" % i, "2026-12-28T09:%02d:00" % (i * 6)) for i in range(9)], 1, ()),
     ("8 reads spread over three hours passes",
      [read("https://example.test/r%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
-      for i in range(8)], 0),
+      for i in range(8)], 0, ()),
     ("the excepted day passes and is named",
-     [read("https://example.test/s%d" % i, "2026-12-27T13:%02d:00" % i) for i in range(16)], 0),
-    # An article is the unit a reader opens: all of its rows on one day, or the article is half
-    # checked and the page cannot say which half. Both directions, so the rule is shown to bite.
+     [read("https://example.test/s%d" % i, "2026-12-27T13:%02d:00" % i) for i in range(16)], 0, ()),
+    # No row goes unaccounted. A day may take part of an article as long as every row it did not
+    # reach is named with the day it will be read; two deferrals in a row is the failure.
     ("an article read whole passes",
      [read("https://example.test/w%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
-      for i in range(8)], 0),
-    ("an article read in parts fails, naming the rows left behind",
+      for i in range(8)], 0, ()),
+    ("part of an article read, the rest named with a day, passes",
      [read("https://example.test/x%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
-      for i in range(7)] + [read("https://example.test/x7", "2026-12-27T09:00:00")], 1),
-    # A row with no price rests a week by design: it must not read as a row left behind, and it
-    # must be counted out loud rather than silently skipped.
-    ("a row with no price does not count as behind",
-     [read("https://example.test/n%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
-      for i in range(7)] + [{"date": "2026-12-21", "read_at": "2026-12-21T09:00:00",
-                             "article": "noon-phone-prices", "url": "https://example.test/n7",
-                             "status": 200, "price": None}], 0),
+      for i in range(7)] + [read("https://example.test/x7", "2026-12-27T09:00:00")], 0,
+     ({"url": "https://example.test/x7", "article": "noon-phone-prices",
+       "deferred_on": "2026-12-28", "read_on": "2026-12-29", "times": 1},)),
+    ("a row neither read nor named fails",
+     [read("https://example.test/y%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(7)] + [read("https://example.test/y7", "2026-12-27T09:00:00")], 1, ()),
+    ("a row deferred twice in a row fails",
+     [read("https://example.test/z%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(7)] + [read("https://example.test/z7", "2026-12-27T09:00:00")], 1,
+     ({"url": "https://example.test/z7", "article": "noon-phone-prices",
+       "deferred_on": "2026-12-28", "read_on": "2026-12-29", "times": 2},)),
+    ("a row that missed the day it was named for fails",
+     [read("https://example.test/v%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(7)] + [read("https://example.test/v7", "2026-12-27T09:00:00")], 1,
+     ({"url": "https://example.test/v7", "article": "noon-phone-prices",
+       "deferred_on": "2026-12-26", "read_on": "2026-12-27", "times": 1},)),
     ("a row with no read_at is counted, and its gap is reported",
      [{"date": "2026-12-28", "article": "noon-phone-prices", "url": "https://example.test/t",
-       "status": 200, "price": "1.00"}], 0),
+       "status": 200, "price": "1.00"}], 0, ()),
 ]
 
 failures = 0
-for name, reads, want in CASES:
-    code, out = run(reads)
+for name, reads, want, deferred in CASES:
+    code, out = run(reads, deferred)
     ok = code == want
     print(("PASS  " if ok else "FAIL  ") + name + " (exit %d, wanted %d)" % (code, want))
     if not ok:

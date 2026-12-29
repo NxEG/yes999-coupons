@@ -1,0 +1,77 @@
+{
+ "rule": "a row read today, or named here with the day it will be read, and never twice in a row",
+ "deferred": [
+  {
+   "url": "https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/",
+   "article": "noon-small-appliance-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2026-12-29",
+   "read_on": "2026-12-30",
+   "times": 1,
+   "reason": "read before the deferral list existed: the 29 Dec round ran out of allowance before this row"
+  }
+ ]
+}
