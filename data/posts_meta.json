@@ -522,5 +522,15 @@
   "alt": "YES999 دليل رقم الهوية للتخليص الجمركي في نمشي: لوح كتابة وعدسة وعلامة صح",
   "blurb": "الاسم لازم يطابق الطلب، والطلب بيتطلب مرة واحدة",
   "card_alt": "YES999 the ID request on Namshi: a clipboard, a magnifier and a check"
+ },
+ "noon-one-membership": {
+  "alt": "YES999 دليل عضوية نون One: بطاقة وشاحنة وساعة رملية",
+  "blurb": "الحد الأدنى لكل خدمة، وإمتى تلغي قبل التجديد",
+  "card_alt": "YES999 noon One membership: a card, a van and an hourglass"
+ },
+ "namshi-bulk-orders-resale": {
+  "alt": "YES999 دليل الشراء بالجملة في نمشي: طبقات وسلة وعلامة سؤال",
+  "blurb": "مفيش جملة، والسبب أوراق جمركية",
+  "card_alt": "YES999 bulk buying on Namshi: layers, a cart and a question mark"
  }
 }

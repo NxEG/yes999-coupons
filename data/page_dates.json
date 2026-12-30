@@ -16,12 +16,12 @@
 "h": "83363cd4b920eb161836015a428327de3acde5ec1cb7604f08175c36cde261e6"
 },
 "/best-discount-code/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "c38ba01c8caae5aff9ef027e5445f3a74045c531934793e30093e53355dd96fb"
 },
 "/blog/": {
-"d": "2026-12-29",
-"h": "3f3dfdcc057b1e4c58cd089ee172173fba38542652166faa572eeb4a7dba43a0"
+"d": "2026-12-30",
+"h": "99bea7e235611ee16071477fb0dcede53ba09b46c020f1d87be3c46777018125"
 },
 "/blog/app-or-website/": {
 "d": "2026-12-16",
@@ -90,6 +90,10 @@
 "/blog/namshi-beauty-perfume-guide/": {
 "d": "2026-12-01",
 "h": "30097e8619fce3a731caa010bd87acbaf1ba4be08c58271172d78709cf54eff2"
+},
+"/blog/namshi-bulk-orders-resale/": {
+"d": "2026-12-30",
+"h": "2006ee9cb2ec0255703bd65226b51c4fe96a49c734ea644b3f9390fed8c979f2"
 },
 "/blog/namshi-cancel-order/": {
 "d": "2026-12-17",
@@ -168,8 +172,8 @@
 "h": "1ae2462b72b21eefcd9aea3b7cd9760fd230d5560e35b47a2df162afc651ca69"
 },
 "/blog/namshi-shoe-prices/": {
-"d": "2026-12-29",
-"h": "9bdfcac05020a4b17b358cee6cc19216dc7ec8f5eb2328cc75e96604b5181e98"
+"d": "2026-12-30",
+"h": "c8ee04567586e0cc552660d05dd3ae5bf8c2c1df84bfd42d75acd822b74ec0d2"
 },
 "/blog/namshi-shoes-buying-guide/": {
 "d": "2026-12-01",
@@ -270,6 +274,10 @@
 "/blog/noon-new-customer-code/": {
 "d": "2026-12-01",
 "h": "39bfdc9f49da6afe0ca785d960fc12e3ec45d380bb38a6144f61f65cf7960668"
+},
+"/blog/noon-one-membership/": {
+"d": "2026-12-30",
+"h": "b737a266f6025a1b4292056b893d9016b22d4896042a9f4e9fc09d638b1bdc41"
 },
 "/blog/noon-order-tracking-statuses/": {
 "d": "2026-12-08",
@@ -380,7 +388,7 @@
 "h": "373129da38c10501728444ee2135dcb26bad72ee2be69ba0abca60f3461f0fee"
 },
 "/coupon/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "ea28ff83d6a31e6b0408a5461c6f40c76a8bf4322c9a1dfd18f9265ef9d6f1c2"
 },
 "/disclosure/": {
@@ -404,8 +412,8 @@
 "h": "e501e1c96b9cf79ed21e75a23e71ab9041c1c20ebf29bc6b1a0d580037614e35"
 },
 "/en/blog/": {
-"d": "2026-12-29",
-"h": "5b0e20dc4586d64866ec1573c1e727ccac7b434c17144883182ee0a52afa0331"
+"d": "2026-12-30",
+"h": "697bb88b48169f1096f16ee168ceeae01892506e69419262f071888e10f7b8ae"
 },
 "/en/blog/app-or-website/": {
 "d": "2026-12-24",
@@ -474,6 +482,10 @@
 "/en/blog/namshi-beauty-perfume-guide/": {
 "d": "2026-12-15",
 "h": "8f0c934a8ca0221ac7f446e4dac51fd08ae88a33348ced48d01be9be5449d88f"
+},
+"/en/blog/namshi-bulk-orders-resale/": {
+"d": "2026-12-30",
+"h": "29ae992db549b2e9b764febe03af3012fdf11df1fa7bb7d39bb37bebd9de9389"
 },
 "/en/blog/namshi-cancel-order/": {
 "d": "2026-12-20",
@@ -552,8 +564,8 @@
 "h": "3ba8a730cb6d9a4ef14bf6fb41316f6c2bdb11c725fa25a01d2fb021ab4af22d"
 },
 "/en/blog/namshi-shoe-prices/": {
-"d": "2026-12-29",
-"h": "c41714e7cf344b0bea3fac261e4db44a8ac8793269b9fcc2f9e5c4fbf00b3f6d"
+"d": "2026-12-30",
+"h": "4e638f1370df6e0e72cda95fb12d627fd7b995ef15b1ab5ed1d0160114a59291"
 },
 "/en/blog/namshi-shoes-buying-guide/": {
 "d": "2026-12-15",
@@ -654,6 +666,10 @@
 "/en/blog/noon-new-customer-code/": {
 "d": "2026-12-24",
 "h": "4a34fba651db92cee76f00eb875385c54509d503645c6f55a2fba3678414dde7"
+},
+"/en/blog/noon-one-membership/": {
+"d": "2026-12-30",
+"h": "2783bf6550eca0c316cfee1826b400edf4090f41857a032649054bc9eafda49e"
 },
 "/en/blog/noon-order-tracking-statuses/": {
 "d": "2026-12-15",
@@ -856,7 +872,7 @@
 "h": "40563997c0ea390364bfdd44451d56f31cce203ac2c0986b7bd281d77aaa2a95"
 },
 "/namshi-first-order/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "211653e3e2b55faf95360c0612996049c6ebbe7d1518392524c4518d111faa89"
 },
 "/namshi-sa/": {
@@ -864,15 +880,15 @@
 "h": "a56f0682816baede96b6b6373ba272da90e71ad5564b835fbdfe4e87605d958c"
 },
 "/namshi-size-chart/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "a39ae5255a07c837c1ed8d7f29a11bf6b090e97fcb02a6ca17092ceb098ceb84"
 },
 "/namshi-sizes/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "fa0a9b569ba9a3f8f5f3ad11a4c5df9e9e5ee00ec07a17848276465d0c24600d"
 },
 "/namshi/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "8f871b41ad45f370cb72cd4a8433e2cb273841b722c47bf0fdc51a4f37ea1019"
 },
 "/noon-ae/": {
@@ -880,7 +896,7 @@
 "h": "1087c09a6787cc4640e118bbe49e0fb4588097a876e7966236954f043d11e50d"
 },
 "/noon-first-order/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "e43261ffe1474e530c7fb140a6ddb63c0542bdb639f779115c94326fc11567af"
 },
 "/noon-sa/": {
@@ -888,7 +904,7 @@
 "h": "0e13c06b488bb89e99c60781568cd4bd5496f27e0f84c6c5681f588d10ae1e74"
 },
 "/noon/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "15ac95b062ac4800b0891240f4134a943b369d9128b6d276ea8124f55620c62c"
 },
 "/privacy/": {
@@ -896,15 +912,15 @@
 "h": "e6a31fc033c605d2cb6bebef4f04dfefc1ad3352f0b221458e9231d9cdad138d"
 },
 "/saudi-arabia-coupons/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "057cb19ca3d0a5de73057f4a8b4609dd2ebe6b1e5af6f48c783614094d64d626"
 },
 "/uae-coupons/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "2f14f4ec12ceac9daf20f0117c7511998b3f0c47ce697b294cc6e0ed2b493b6d"
 },
 "/working-discount-code/": {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "h": "3cbd0aa2c1d7dce138628a49b6363ceed3214c8318368ae5ad44e0b97923666d"
 },
 "about/": {

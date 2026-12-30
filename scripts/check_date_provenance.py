@@ -39,7 +39,7 @@ def git_date(root, paths):
     return out
 
 
-def sources_for(root, path):
+def sources_for(root, path, html=""):
     """The files whose content produces this page."""
     parts = path.strip("/").split("/")
     slug = parts[-1] if parts and parts[-1] else ""
@@ -61,7 +61,15 @@ def sources_for(root, path):
         # real source here, not a loophole.
         return ["data/home.html", "data/home_meta.json", "data/home_faq.json", "build.py"]
     if os.path.exists(os.path.join(root, "data", "static.json")):
-        return ["data/static.json"]
+        src = ["data/static.json"]
+        # Two things a static page prints are built from other data: a grid of article
+        # cards, and the price-verification stamp. When either moves, the page really did
+        # change, so the thing that moved it belongs in its sources.
+        if 'class="pc"' in html or 'class="pc-b"' in html:
+            src += ["content/articles", "content/en/articles"]
+        if "آخر تحقق من الأسعار" in html or "last price check" in html.lower():
+            src.append("data/price-reads.json")
+        return src
     return ["build.py"]
 
 
@@ -86,7 +94,7 @@ def main():
             continue
         rel = os.path.relpath(f, os.path.join(root, "docs")).replace(os.sep, "/")
         page_path = "/" + rel.replace("index.html", "")
-        d = git_date(root, sources_for(root, page_path))
+        d = git_date(root, sources_for(root, page_path, html))
         if not d:
             continue
         checked += 1
