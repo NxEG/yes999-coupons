@@ -86,3 +86,20 @@ lands and there is no confirm step.
 A counter that says "three days" about a row nobody touched three times is a counter that lies. When
 a number is meant to measure days, it is computed from dates, and the same day seen twice is one
 day. Before trusting a count, ask what it counts and what one increment means.
+
+## The "Indexing requested" dialog takes about thirty seconds
+
+Wait 32 seconds, then read the state. A check at 16 seconds says `ok=false` about a press that
+succeeded; on 30 December 2026 a press read false at 16s and true at 30s. Walking away at 16
+seconds and pressing again spends a second unit of the quota for nothing.
+
+## The indexing quota is the account's, measured by its own refusal
+
+The refusal reads: «تم تجاوز الحصة — عفوًا، تعذّر علينا معالجة هذا الطلب لأنك تجاوزت حصتك اليومية
+بخصوص عدد الطلبات.» The measured edge is about **11 requests in a rolling 24-hour window on the
+account**, not 12 and not a per-property daily count: on 29 December 2026 seven presses from one
+agent and four from another inside the same window made eleven, and the twelfth was refused.
+
+So the quota is shared. One agent presses per day, the ledger carries every press with its time,
+and the refusal is the authority - not a counter's opinion of how many fit. Before pressing, read
+the ledger and the account window; if another agent is pressing today, do not press.
