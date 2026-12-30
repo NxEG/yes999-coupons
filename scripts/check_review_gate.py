@@ -328,7 +328,13 @@ def main():
         if not entry and manifest.get(rel):
             covered, why_covered = prices_on_record(raw.decode("utf-8"))
             if covered:
-                print("COVERED %s - reviewed before, and %s" % (rel, why_covered))
+                # The record proves the numbers; it does not prove that anyone read them.
+                # Until 30 Dec 2026 this branch passed the page, so a signature and the
+                # record were two keys to one door and the weaker one decided. The record is
+                # now evidence beside the signature, and the signature is the requirement.
+                print("FAIL: %s changed and %s, but no signature covers this claim"
+                      % (rel, why_covered))
+                needs.append((rel, content_hash(text), raw_h, why_covered, "the rows are on record"))
                 continue
         if entry:
             print("PASS %s - reviewed %s by %s" % (rel, entry.get("reviewed_at", "?"),
