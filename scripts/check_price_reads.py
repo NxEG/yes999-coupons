@@ -152,6 +152,32 @@ def main():
                             % (article, short, d["read_on"], last_day))
         else:
             named += 1
+    # A deferral names a day. If that day passes and the row is still unread, the promise was
+    # broken - and the check belongs here, over every deferral, not only over the articles the last
+    # round happened to touch: on 30 Dec 2026 six noon rows were due that day, noon refused the
+    # pages, and no round touched those articles, so nothing looked at them at all. A documented
+    # block explains one missed day; it does not excuse a second.
+    overdue = 0
+    for url, d in sorted(deferred.items()):
+        due = d.get("read_on")
+        if not due or due > last_day:
+            continue
+        st = last.get(url)
+        if st and st[0][:10] >= due:
+            continue
+        short = url.rsplit("/", 2)[-2][:28]
+        if d.get("type") == "external_block" and d.get("block_days", 0) <= 1:
+            overdue += 1
+            continue
+        if any(url in f for f in failures):
+            continue
+        failures.append("%s: row %s was named for %s and is still unread (deferred %s, type %s)"
+                        % (d.get("article", "?"), short, due, d.get("deferred_on"),
+                           d.get("type", "voluntary")))
+    if overdue:
+        print("  %d row(s) missed the day they were named for, each explained by a documented "
+              "block (allowed once)" % overdue)
+
     print("  last round %s: %d row(s) read, %d named as deferred with a day (%d of them a documented "
           "external block), %d with no price (read weekly), %d article(s) touched"
           % (last_day, read_today, named, blocks, resting, len(touched)))

@@ -332,6 +332,31 @@ def record(doc, path, at, data_path=RECORD, deferrals_path=DEFERRALS):
     return 0
 
 
+def block(site, config, behaviour, at, deferrals_path=DEFERRALS):
+    """Record that a shop refused the page, on the rows it refused.
+
+    A deferral says "we did not reach this row". This says why, with evidence, and it is a
+    different kind of record: on 30 Dec 2026 noon.com served an empty JS shell on one config and
+    Access Denied on another, and the rows it refused must not look like rows we skipped by choice.
+    The evidence is written where the guard reads it, so the next day's failure can name the site,
+    the config and what the page did instead of saying "deferred twice".
+    """
+    deferred = load_deferrals(deferrals_path)
+    touched = []
+    for d in deferred.get("deferred", []):
+        if site in d.get("url", ""):
+            d["type"] = "external_block"
+            d["evidence"] = {"site": site, "config": config, "behaviour": behaviour,
+                             "at": at.isoformat()}
+            d["block_days"] = d.get("block_days", 0) + 1
+            touched.append(d["url"])
+    save_deferrals(deferred, deferrals_path)
+    print("recorded an external block on %s: %d deferred row(s) now carry the evidence" % (site, len(touched)))
+    for u in touched:
+        print("  " + u)
+    return 0
+
+
 def check(doc, at):
     reads = doc["reads"]
     today = at.date().isoformat()
@@ -359,6 +384,9 @@ def main():
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--record", metavar="FILE")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--block", metavar="SITE", help="record that a shop refused the page")
+    ap.add_argument("--config", default="", help="the browser config that was refused")
+    ap.add_argument("--behaviour", default="", help="what the page did, in words")
     ap.add_argument("--at", help="local time 'YYYY-MM-DDTHH:MM', for a replay")
     ap.add_argument("--data", default=RECORD, help="record file, for a replay on a copy")
     ap.add_argument("--deferrals", default=DEFERRALS, help="the deferral list this plan writes")
@@ -367,6 +395,8 @@ def main():
     doc = load(a.data)
     if a.record:
         return record(doc, a.record, at, a.data, a.deferrals)
+    if a.block:
+        return block(a.block, a.config, a.behaviour, at, a.deferrals)
     if a.check:
         return check(doc, at)
     return plan(doc, at)

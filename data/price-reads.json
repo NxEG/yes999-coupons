@@ -861,6 +861,36 @@
    "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
    "date": "2026-12-29",
    "read_at": "2026-12-29T10:24:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "86",
+   "currency": "AED",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T09:52:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "120",
+   "currency": "AED",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T09:52:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "163",
+   "currency": "AED",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T09:52:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

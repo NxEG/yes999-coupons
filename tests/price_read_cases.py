@@ -89,6 +89,14 @@ CASES = [
       for i in range(7)] + [read("https://example.test/v7", "2026-12-27T09:00:00")], 1,
      ({"url": "https://example.test/v7", "article": "noon-phone-prices",
        "deferred_on": "2026-12-26", "read_on": "2026-12-27", "times": 1},)),
+    # A deferral names a day. The row below belongs to an article the last round never touched, so
+    # nothing in the per-article check looks at it - and on 30 Dec 2026 six noon rows sat exactly
+    # like that. The overdue check runs over every deferral, not only over touched articles.
+    ("a deferred row that missed its day fails even when its article was not touched",
+     [read("https://example.test/d%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(8)], 1,
+     ({"url": "https://example.test/other-article-row", "article": "another-article",
+       "deferred_on": "2026-12-26", "read_on": "2026-12-27", "times": 1},)),
     ("a row with no read_at is counted, and its gap is reported",
      [{"date": "2026-12-28", "article": "noon-phone-prices", "url": "https://example.test/t",
        "status": 200, "price": "1.00"}], 0, ()),
