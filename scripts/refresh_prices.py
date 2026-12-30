@@ -302,7 +302,10 @@ def record(doc, path, at, data_path=RECORD, deferrals_path=DEFERRALS):
     # fault that made the plan take whole articles this afternoon. A row already deferred once
     # and deferred again is counted: two deferrals in a row is the guard's failure, not a note.
     last = last_read_by_url(reads)
-    read_today = {r["url"] for r in incoming}
+    # Everything read today, not only this batch. Three records in one day on 30 Dec 2026 turned
+    # rows read in the first batch back into deferrals in the third, because the cleanup looked at
+    # the batch in hand instead of the day.
+    read_today = {r["url"] for r in reads if day_of(r) == today}
     articles_today = {r.get("article") for r in incoming}
     deferred = load_deferrals(deferrals_path)
     entries = [d for d in deferred.get("deferred", []) if d["url"] not in read_today]
@@ -314,7 +317,13 @@ def record(doc, path, at, data_path=RECORD, deferrals_path=DEFERRALS):
         if price is None or str(price).strip() in ("—", ""):
             continue  # a row with no price rests a week by design, not deferred
         prev = [d for d in entries if d["url"] == url]
-        times = (prev[0].get("times", 1) + 1) if prev else 1
+        # `times` counts days deferred, not record calls: the same day deferred twice is one day.
+        if prev and prev[0].get("deferred_on") != today:
+            times = prev[0].get("times", 1) + 1
+        elif prev:
+            times = prev[0].get("times", 1)
+        else:
+            times = 1
         entries = [d for d in entries if d["url"] != url]
         entries.append({"url": url, "article": article, "deferred_on": today,
                         "read_on": tomorrow, "times": times,

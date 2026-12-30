@@ -891,6 +891,86 @@
    "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
    "date": "2026-12-30",
    "read_at": "2026-12-30T09:52:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "1284.95",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T10:57:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "929.00",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T10:57:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "1015.50",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T10:57:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "949.00",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T10:59:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "1349.00",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T10:59:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "1172.00",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T10:59:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "3209.00",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T11:00:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "4489.00",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T11:00:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
