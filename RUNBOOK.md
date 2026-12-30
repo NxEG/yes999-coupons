@@ -72,3 +72,17 @@ lands and there is no confirm step.
 9. **Write the row in `review/index_attempts.log` (NxEG/SeoCraft) after each click**, not at the end
    of the day: URL, time, result, route. `tools/acct24h.py` counts from that log, so a click that is
    not logged is a click the guard cannot see.
+
+## A counter counts days, not calls
+
+30 December 2026. Two defects in the price writer, both found by reading the day's own record:
+
+  * the cleanup after a round looked at the batch in hand, not at the day. Three records in one day
+    turned eleven rows read in the first batch back into deferrals in the third - the same URLs sat
+    in the read list and the deferral list at once.
+  * `times` counted record calls, not days. A row untouched by three records in one day looked like
+    three days of deferral, and the guard failed it for a repetition that never happened.
+
+A counter that says "three days" about a row nobody touched three times is a counter that lies. When
+a number is meant to measure days, it is computed from dates, and the same day seen twice is one
+day. Before trusting a count, ask what it counts and what one increment means.
