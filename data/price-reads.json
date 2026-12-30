@@ -971,6 +971,16 @@
    "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
    "date": "2026-12-30",
    "read_at": "2026-12-30T11:00:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/",
+   "article": "noon-phone-prices",
+   "status": 200,
+   "price": "2709.15",
+   "currency": "SAR",
+   "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
+   "date": "2026-12-30",
+   "read_at": "2026-12-30T12:00:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

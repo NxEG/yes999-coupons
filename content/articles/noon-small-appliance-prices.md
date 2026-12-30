@@ -26,7 +26,7 @@ crumb: أسعار الأجهزة المنزلية الصغيرة
 | 169 | «band» | Philips Philips 3000 Series Hand blender 1000 W HR2560/00 black | [افتح](https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/) | «readat» |
 | 299 | «band» | Philips Airfryer L - Digital Interface, 13 Cooking Methods, 9 Preset Functions, Touchscreen, Rapid Air Technology, 4.2 L 1500 W NA229/00 Black | [افتح](https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/) | «readat» |
 | 684.53 | «band» | Philips All-in-1 Brew Drip Coffee Maker Up to 15 Cups with Built-In Grinder and Duo-Bean Container 1.25 L 1000 W HD7900/50 Black/Silver | [افتح](https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/) | «readat» |
-| 1,369 | «band» | Philips Philips 5000 Series Dual Basket Airfryer 9 L 2750 W NA555/00 black | [افتح](https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/) | «readat» |
+| 1,172 | «band» | Philips Philips 5000 Series Dual Basket Airfryer 9 L 2750 W NA555/00 black | [افتح](https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/) | «readat» |
 
 الأسعار تتغير، ورقم صفحة الجهاز هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
 
