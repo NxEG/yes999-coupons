@@ -67,6 +67,23 @@ CASES = [
       for i in range(7)] + [read("https://example.test/z7", "2026-12-27T09:00:00")], 1,
      ({"url": "https://example.test/z7", "article": "noon-phone-prices",
        "deferred_on": "2026-12-28", "read_on": "2026-12-29", "times": 2},)),
+    # A shop that refuses the page is not a choice of ours. It is allowed once, named with its
+    # evidence, and it fails the same way as any other deferral if it runs two days.
+    ("a row blocked by the shop once passes and is counted as a block",
+     [read("https://example.test/b%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(7)] + [read("https://example.test/b7", "2026-12-27T09:00:00")], 0,
+     ({"url": "https://example.test/b7", "article": "noon-phone-prices",
+       "deferred_on": "2026-12-28", "read_on": "2026-12-29", "times": 1,
+       "type": "external_block",
+       "evidence": {"site": "noon.com", "config": "config-h",
+                    "behaviour": "empty JS shell, title empty, body length 0"}},)),
+    ("a row blocked two days in a row fails",
+     [read("https://example.test/c%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
+      for i in range(7)] + [read("https://example.test/c7", "2026-12-27T09:00:00")], 1,
+     ({"url": "https://example.test/c7", "article": "noon-phone-prices",
+       "deferred_on": "2026-12-28", "read_on": "2026-12-29", "times": 2,
+       "type": "external_block",
+       "evidence": {"site": "noon.com", "config": "config-h", "behaviour": "Access Denied"}},)),
     ("a row that missed the day it was named for fails",
      [read("https://example.test/v%d" % i, "2026-12-28T%02d:%02d:00" % (8 + i // 3, (i % 3) * 20))
       for i in range(7)] + [read("https://example.test/v7", "2026-12-27T09:00:00")], 1,

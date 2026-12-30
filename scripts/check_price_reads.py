@@ -117,7 +117,7 @@ def main():
             last[r["url"]] = (stamp, r.get("article"), r.get("price"))
     touched = {a for stamp, a, _ in last.values() if stamp[:10] == last_day}
     deferred = {d["url"]: d for d in load_deferrals(a.deferrals).get("deferred", [])}
-    named = read_today = resting = 0
+    named = read_today = resting = blocks = 0
     for url, (stamp, article, price) in sorted(last.items()):
         if article not in touched:
             continue
@@ -129,10 +129,22 @@ def main():
             continue
         d = deferred.get(url)
         short = url.rsplit("/", 2)[-2][:28]
-        if not d:
+        # A row can be deferred because we chose not to read it, or because the shop refused to
+        # serve the page. The two are not the same and the record must not blur them: a voluntary
+        # deferral is a choice, an external block is evidence. Both are allowed once and neither is
+        # allowed twice in a row - a block that runs two days is a problem, not a schedule.
+        kind = (d or {}).get("type", "voluntary")
+        if d and kind == "external_block" and d.get("times", 1) >= 2:
+            failures.append("%s: row %s was blocked by the shop two days in a row (last %s, config "
+                            "%s: %s)" % (article, short, d.get("deferred_on"),
+                                         (d.get("evidence") or {}).get("config", "?"),
+                                         (d.get("evidence") or {}).get("behaviour", "no evidence recorded")))
+        elif d and kind == "external_block":
+            blocks += 1
+        elif not d:
             failures.append("%s: row %s was neither read on %s nor named in the deferral list"
                             % (article, short, last_day))
-        elif d.get("times", 1) >= 2:
+        elif kind == "voluntary" and d.get("times", 1) >= 2:
             failures.append("%s: row %s was deferred twice in a row (last on %s, to be read on %s)"
                             % (article, short, d.get("deferred_on"), d.get("read_on")))
         elif d.get("read_on") and d["read_on"] < last_day:
@@ -140,8 +152,9 @@ def main():
                             % (article, short, d["read_on"], last_day))
         else:
             named += 1
-    print("  last round %s: %d row(s) read, %d named as deferred with a day, %d with no price "
-          "(read weekly), %d article(s) touched" % (last_day, read_today, named, resting, len(touched)))
+    print("  last round %s: %d row(s) read, %d named as deferred with a day (%d of them a documented "
+          "external block), %d with no price (read weekly), %d article(s) touched"
+          % (last_day, read_today, named, blocks, resting, len(touched)))
 
     if failures:
         print("FAIL: the price reads broke a limit")
