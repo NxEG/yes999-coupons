@@ -1,7 +1,7 @@
 title: Namshi perfume prices: eight bottles | YES999
 desc: Eight Namshi UAE perfume pages the price, the size, the link for each, and the price per millilitre.
 date: 2026-12-21
-mod: 2026-12-27
+mod: 2026-12-30
 cluster: namshi
 store: namshi
 crumb: Namshi perfume prices

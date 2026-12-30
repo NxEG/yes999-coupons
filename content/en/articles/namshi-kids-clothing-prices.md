@@ -1,7 +1,7 @@
 title: Namshi kids clothing: eight prices | YES999
 desc: Eight kids clothing pages on Namshi UAE with the price, the link for each piece, and how the size decides more than the price.
 date: 2026-12-22
-mod: 2026-12-27
+mod: 2026-12-30
 cluster: namshi
 store: namshi
 crumb: Kids clothing prices

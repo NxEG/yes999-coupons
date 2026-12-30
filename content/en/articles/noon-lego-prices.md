@@ -1,7 +1,7 @@
 title: LEGO prices on Noon: eight sets, one read | YES999
 desc: Eight LEGO set pages on Noon Saudi Arabia with piece counts, the link for each, and the price per piece.
 date: 2026-12-21
-mod: 2026-12-27
+mod: 2026-12-30
 cluster: noon
 store: noon
 crumb: LEGO prices on Noon

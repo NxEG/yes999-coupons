@@ -405,9 +405,14 @@ def row_read_at(cells, lang='ar'):
         # checked. "آخر تحديث" alone could be read as "this page was updated", which is not what
         # happened - the page was rebuilt and the price was not re-read.
         if lang == 'ar':
-            return 'آخر تحقق من السعر: %s — السعر ممكن يكون اتغيّر' % head
-        return 'Price last checked: %s — the price may have changed' % head
-    return head
+            return 'آخر قراءة: %s — السعر ممكن يكون اتغيّر' % head
+        return 'Last read: %s — the price may have changed' % head
+    # One shape for every row: the same label, the same order, the same meaning. Before this
+    # a fresh row was a bare date and an old one wore a different label with a warning, so the
+    # reader saw two formats in one column and had to work out which was which (30 Dec 2026).
+    if lang == 'ar':
+        return 'آخر قراءة: %s' % head
+    return 'Last read: %s' % head
 
 def checked_line(slug, lang='ar'):
     """The line says the OLDEST read in the table, not the newest.

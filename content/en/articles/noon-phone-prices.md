@@ -1,7 +1,7 @@
 title: Noon phone prices: eight models, one read | YES999
 desc: Eight Noon Saudi phone pages the price shown on each, the link, and what the code does to the cart total.
 date: 2026-12-20
-mod: 2026-12-27
+mod: 2026-12-30
 cluster: noon
 store: noon
 crumb: Noon phone prices
