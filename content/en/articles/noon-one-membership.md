@@ -31,7 +31,7 @@ In some cases extra charges, such as bulky-item fees, still apply. Eligible prod
 ## Price and trial
 
 - Monthly membership: AED 29.99 a month, according to the page.
-- Annual plans: the page says eligible users can save up to 30%, which is the store's own wording, not our arithmetic.
+- Annual plans: noon's own page says eligible users can save up to 30%, which is the store's wording, not our arithmetic.
 - There are free trials and promotions for selected users, one free trial per mobile number.
 - Trial length varies and is shown before you sign up.
 
