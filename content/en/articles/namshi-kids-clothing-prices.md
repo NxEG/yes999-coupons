@@ -9,7 +9,7 @@ alt: YES999 guide to kids clothing prices on Namshi: a kids t-shirt, a price tag
 blurb: Eight pieces, one read
 img: namshi-kids-clothing-prices-en
 ---
-Kids clothes are bought by the piece and settled by the size: a child outgrows the item faster than it wears out, so the cheap piece is no bargain if the size lasts two months. This page is a price read, not a ranking: we opened the page of each of eight pieces on the Namshi UAE store on «readdate» and copied the price as the page writes it, with the link.
+Kids clothes are bought by the piece and settled by the size: a child outgrows the item faster than it wears out, so the cheap piece is no bargain if the size lasts two months. This page is a price read, not a ranking: we opened the page of each of eight pieces on the Namshi UAE store on «readdate», and read the winter puffer again on 31 December 2026, copying the price as the page writes it, with the link.
 
 ## What the number in the table measures
 
@@ -39,7 +39,7 @@ Prices move, and the piece page is the reference at the moment you buy. This tab
 - **50 to 120:** five of the eight: the girls' hoodie and joggers set at 55, the baby onesie pack at 55, the Al Ahly jersey at 90, the Nike kids sweatshirt at 98 and the Minoti denim shorts at 104.
 - **Above 120:** the Manchester City jersey at 123 and the Jack & Jones winter puffer at 153, the dearest piece here.
 
-The dearest piece in the table costs about seven and a half times the cheapest (153 against 18); the gap between them is 135 dirhams. The gap is not quality alone: socks are a small consumable piece, while a winter puffer is a seasonal item with an insulating layer.
+The dearest piece in the table costs about eight and a half times the cheapest (153 against 18); the gap between them is 135 dirhams. The gap is not quality alone: socks are a small consumable piece, while a winter puffer is a seasonal item with an insulating layer.
 
 ## What is worth buying in each band
 
