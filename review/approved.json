@@ -49,32 +49,38 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:10:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
-    "file_sha256": "568cecc90cc83c36b2d668e4a63744700bfafbae09dac8b35a07ab0ded5f196d",
-    "claim_sha256": "8fa54f504c3af8087b10113690e2d0ac624d0d57f5f4b397584c07710729171e",
-    "bytes": 30129
+    "reviewed_at": "2026-12-31T11:31:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
+    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
+    "file_sha256": "d0d4ba684671860679923e5e3f5192a6baefc6a7a128645ece38ef14d97986da",
+    "content_sha256": "d0d4ba684671860679923e5e3f5192a6baefc6a7a128645ece38ef14d97986da",
+    "claim_sha256": "ebe003abff55f77c78877fdaa4626dac8e9a68f50eb7033fbe5a2b6958a81a59",
+    "bytes": 30653
    }
   ],
   "docs/en/blog/noon-lego-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:10:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
-    "file_sha256": "4f96934e69142c7a89e41c4fc197da1f42e86511948f4ff1d50624ede43d2f56",
-    "claim_sha256": "f44e22e82a1c5c222d6e7623824a699882a3c23e40e18bcd30b5e3c4f87786ca",
-    "bytes": 22732
+    "reviewed_at": "2026-12-31T11:31:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
+    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
+    "file_sha256": "b8c4774eb8c2ac84f7734fb6259f293b1513989dd65f521db23e9a21b22ebc1c",
+    "content_sha256": "b8c4774eb8c2ac84f7734fb6259f293b1513989dd65f521db23e9a21b22ebc1c",
+    "claim_sha256": "7430badf23099939ef7bc297ed582cd53dc92fcef6e5da14828f6b03ad343811",
+    "bytes": 23036
    }
   ],
   "docs/blog/namshi-perfume-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:10:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
-    "file_sha256": "2228812cfe3bea29de83ba820d078fe309c94dacaddfb62a57a2facdbdfc8175",
-    "claim_sha256": "cbdd185080fc3371df5ee43acbd3e29a3b374e3d4eef337160e53bed4ef115af",
+    "reviewed_at": "2026-12-31T11:31:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
+    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
+    "file_sha256": "a29c85890647ab210957f5a250073e35f70ede3a7fd1c465fabe8b38c07afb0f",
+    "content_sha256": "a29c85890647ab210957f5a250073e35f70ede3a7fd1c465fabe8b38c07afb0f",
+    "claim_sha256": "94d26f1fa8585986111bec1ebc63308cf3407ba83ef1c891d861b49492a506d8",
     "bytes": 28894
    }
   ],
@@ -82,10 +88,12 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:10:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
-    "file_sha256": "76b3436a70d0e73ef05d21793b3b806925979257af151860444e32c4bab4a753",
-    "claim_sha256": "c76672fe4cc8156fdee5c87df7cdbe3186312d3496880bc980108cec7c7fd89f",
+    "reviewed_at": "2026-12-31T11:31:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
+    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
+    "file_sha256": "daacc9e6254ee7f845fcf0cbb697f5bb8b06217b2a7d1c9ce16b690afd0e2b95",
+    "content_sha256": "daacc9e6254ee7f845fcf0cbb697f5bb8b06217b2a7d1c9ce16b690afd0e2b95",
+    "claim_sha256": "65e07b8a2d197c110237ef5775a9c003b5a046319e3d25ccaf64af74513b84e8",
     "bytes": 21718
    }
   ],
@@ -93,22 +101,26 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:10:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
-    "file_sha256": "6e4c1abb9d87a531b0228428c2cc8eb248c98edc6ea51750700df88de4e0be73",
-    "claim_sha256": "1d5a48177a8a50605823f2b8e9c8973a1e386ebbb4e05fa9a5d37e93664df2d2",
-    "bytes": 29735
+    "reviewed_at": "2026-12-31T11:31:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
+    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
+    "file_sha256": "d1444caf1cabf805f1cf23d092550945795ea9087a3c53fd1ab6f82fac6fd266",
+    "content_sha256": "d1444caf1cabf805f1cf23d092550945795ea9087a3c53fd1ab6f82fac6fd266",
+    "claim_sha256": "3199a5f7932b23d47e5dc848162019fa89c10f76e285b97bbaf41d35e8ebfdad",
+    "bytes": 29885
    }
   ],
   "docs/en/blog/namshi-kids-clothing-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:10:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
-    "file_sha256": "9d89891ddfeca6d351e762cd865a050e5dc6b938f3074ed0015d256f5c6b9f67",
-    "claim_sha256": "09c153d4d977bb798a83a029511577adfbffc2fb8ee63370d0e33f6b1c9bbd62",
-    "bytes": 22439
+    "reviewed_at": "2026-12-31T11:31:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
+    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
+    "file_sha256": "a88226a39a6178cf1512300534f2a0702568897eb9e8b7b8b610fe937eea614f",
+    "content_sha256": "a88226a39a6178cf1512300534f2a0702568897eb9e8b7b8b610fe937eea614f",
+    "claim_sha256": "e1a4f8ae3521eb4377324d275104db2e92d3482ff241e4583b2708ef4893e47a",
+    "bytes": 22530
    }
   ],
   "docs/blog/noon-small-appliance-prices/index.html": [
