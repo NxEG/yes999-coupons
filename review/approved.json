@@ -28,6 +28,17 @@
     "file_sha256": "2dbf1bcf285f862e49a79ece8cb96b8a1ac54db4fb7da4f29d7a2c2235225ee8",
     "content_sha256": "73c2e61a6d06a78b97275ec1430ff2164114fae3de154998b9095bfb8fec60b2",
     "bytes": 29317
+   },
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2026-12-31T10:00:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HMA3FGGK4W5NSWMJ6S5SN",
+    "supersedes": "this reviewer's 2026-12-30 signature for the same path",
+    "file_sha256": "15966def74c22cb73532a8a6d7f3725e225e8f27b5341e1ce32e32aedcb13e62",
+    "content_sha256": "a5d3a834697580d2ac87a2537b8f1aaaa43f34d62de7911c76eec4efb59ca24a",
+    "claim_sha256": "9413e5f9b88282d1be33dccb45132072d6dcc9961ad427b4b4707cd2b49c5a12",
+    "bytes": 29317
    }
   ],
   "docs/en/blog/namshi-shoe-prices/index.html": [
@@ -56,6 +67,17 @@
     "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
     "file_sha256": "53e4e44b2d9d4258e731da61380af3cc9566f4dfb4d4cbded9d274ad718283cf",
     "content_sha256": "b92b86c5416bc33ffe5c63881eaa20d0e89b3323599fd735e04182eeaeb23659",
+    "bytes": 21918
+   },
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2026-12-31T10:00:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HMA3FGGK4W5NSWMJ6S5SN",
+    "supersedes": "this reviewer's 2026-12-30 signature for the same path",
+    "file_sha256": "7c9701d4d81bab7cfd9804149d755854a1a30e5737927a6710fb7ddb4901118f",
+    "content_sha256": "e323dbbc50485bfb74b1fe59ca1fd0b2249f3462899a6ad1616142f1977f6c3b",
+    "claim_sha256": "96921851618382515cc81fbd7c3a5d23961b01428cea4b60373949eb28764c9a",
     "bytes": 21918
    }
   ],

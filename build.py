@@ -608,7 +608,9 @@ def static(path,title,desc,inner,wrap='page',crumb=None,h1=None,sbar=None):
     inner=inner.replace('{{B}}',B)
     inner_tok=inner if '«verified»' in inner else None
     inner=inner.replace('«verified»',ard(VERIFIED) if VERIFIED else '')
-    if inner_tok: stamp(path,title,desc,inner_tok)
+    # One stamp per page: page() stamps it too, with the title that carries the " | YES999"
+    # suffix, so stamping here as well hashed a different title and the two calls flipped the
+    # date on every build (30-31 Dec 2026: eleven hub pages moved with nothing changed).
     bc,bs=crumbs([('/','الرئيسية'),(None,crumb or title)])
     h1=h1 or title
     if wrap=='post':
