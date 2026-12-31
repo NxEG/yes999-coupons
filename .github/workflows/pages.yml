@@ -140,6 +140,16 @@ jobs:
       - name: a build from the source reproduces the published bytes
         run: python3 scripts/check_build_reproduces.py
 
+      # Three price pages shipped two prices for the same item in one day: the table had been
+      # updated and the prose had not (65 for an iron the table sold at 79, 164 for a jacket the
+      # table had at 156, four lego sets in a band that holds two). This reads each price
+      # article's prose and fails when a number there is not a table price, arithmetic on one,
+      # a band edge or a named fee - and fails when it is a before-price, because the reader
+      # pays the shelf price. Proved both ways: 0 on the corrected pages, 2 failures on the
+      # version that shipped.
+      - name: every price in the prose stands on the table
+        run: python3 scripts/check_body_prices.py
+
       # A number on a price page must stand on its record: the price printed equals the
       # record's price, the record carries a read_at, and the record is not older than the
       # page it supports. Three failure modes, each proved on a copy before this was wired.
