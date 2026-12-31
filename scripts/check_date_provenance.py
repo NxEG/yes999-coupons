@@ -51,6 +51,12 @@ def sources_for(root, path, html=""):
     if "blog" in parts and slug:
         cands = ["content/articles/%s.md" % slug, "content/en/articles/%s.md" % slug]
         if any(os.path.exists(os.path.join(root, c)) for c in cands):
+            # A price article prints a read date on every row, so a row read again is a real
+            # change to the page even when no price moved. Without these two, the shoe page's
+            # dateModified on 31 Dec 2026 was "newer than its source" for a change it really
+            # had: the source of that change is the read record, not the article text.
+            if "آخر قراءة" in html or "last read" in html.lower():
+                cands = cands + ["data/price-reads.json", "data/prices.json"]
             return cands
     # Static and hub pages are rows in data/static.json; the home page is data/home.html.
     # build.py is the fallback only when nothing more specific exists: it is a source for
