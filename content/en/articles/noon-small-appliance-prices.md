@@ -41,7 +41,7 @@ The names are copied from the appliance pages, including the doubled "Philips" i
 - **Between 300 and 500:** the ordinary air fryer at 313.
 - **Above 800:** the coffee maker with a grinder at 848 and the dual basket 9-litre air fryer at 1,172.
 
-The gap between the cheapest and the dearest is 1,093 riyals, about fourteen times. The gap is not quality alone: a kettle and an iron are simple single-purpose items, while the dual basket fryer is a family-sized kitchen machine with two independent drawers.
+The dearest appliance in the table costs about fifteen times the cheapest (1,172 against 79); the gap between them is 1,093 riyals. The gap is not quality alone: a kettle and an iron are simple single-purpose items, while the dual basket fryer is a family-sized kitchen machine with two independent drawers.
 
 ## How to choose between them
 
