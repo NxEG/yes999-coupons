@@ -981,6 +981,61 @@
    "note": "shelf price from the product page's structured data (price/priceCurrency), read in the browser session; the before-price was not read in this pass, so it is null rather than guessed",
    "date": "2026-12-30",
    "read_at": "2026-12-30T12:00:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "168",
+   "was": "259",
+   "bank": null,
+   "note": "shelf price and before-price read from the product page's own price block in a browser session on 31 Dec 2026 (price, before-price, percent-off shown together); namshi has no 'best price with offers' element, so bank is null",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T09:53:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "274",
+   "was": "499",
+   "bank": null,
+   "note": "shelf price and before-price read from the product page's own price block in a browser session on 31 Dec 2026 (price, before-price, percent-off shown together); namshi has no 'best price with offers' element, so bank is null",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T09:53:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "359",
+   "was": "629",
+   "bank": null,
+   "note": "shelf price and before-price read from the product page's own price block in a browser session on 31 Dec 2026 (price, before-price, percent-off shown together); namshi has no 'best price with offers' element, so bank is null",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T09:53:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "380",
+   "was": "649",
+   "bank": null,
+   "note": "shelf price and before-price read from the product page's own price block in a browser session on 31 Dec 2026 (price, before-price, percent-off shown together); namshi has no 'best price with offers' element, so bank is null",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T09:53:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/",
+   "article": "namshi-shoe-prices",
+   "status": 200,
+   "price": "480",
+   "was": "599",
+   "bank": null,
+   "note": "shelf price and before-price read from the product page's own price block in a browser session on 31 Dec 2026 (price, before-price, percent-off shown together); namshi has no 'best price with offers' element, so bank is null",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T09:53:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

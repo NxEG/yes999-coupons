@@ -532,5 +532,15 @@
   "alt": "YES999 دليل الشراء بالجملة في نمشي: طبقات وسلة وعلامة سؤال",
   "blurb": "مفيش جملة، والسبب أوراق جمركية",
   "card_alt": "YES999 bulk buying on Namshi: layers, a cart and a question mark"
+ },
+ "account-verification-otp": {
+  "alt": "YES999 دليل كود التحقق في نون ونمشي: موبايل وعلامة سؤال وعلامة صح",
+  "blurb": "إمتى بيتبعت وليه الطلب مش بيتأكد من غيره",
+  "card_alt": "YES999 verification codes on noon and Namshi: a phone, a question mark and a check"
+ },
+ "noon-wishlist-how-to-use": {
+  "alt": "YES999 دليل قائمة المفضلة في نون: حقيبة ونجمة وعلامة صح",
+  "blurb": "أكتر من قائمة، والافتراضية، والمشاركة بالرابط",
+  "card_alt": "YES999 the noon wishlist: a bag, a star and a check"
  }
 }

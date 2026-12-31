@@ -16,12 +16,16 @@
 "h": "83363cd4b920eb161836015a428327de3acde5ec1cb7604f08175c36cde261e6"
 },
 "/best-discount-code/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "c38ba01c8caae5aff9ef027e5445f3a74045c531934793e30093e53355dd96fb"
 },
 "/blog/": {
-"d": "2026-12-30",
-"h": "99bea7e235611ee16071477fb0dcede53ba09b46c020f1d87be3c46777018125"
+"d": "2026-12-31",
+"h": "24dd21c65bf03b9df7bf989b2905a11f968f19f509fe9ef86f6fee2a6e033729"
+},
+"/blog/account-verification-otp/": {
+"d": "2026-12-31",
+"h": "2dc25f55d11b9076220012adb860695a835ad180aef8c3879681b6fc6b96f5af"
 },
 "/blog/app-or-website/": {
 "d": "2026-12-16",
@@ -172,7 +176,7 @@
 "h": "1ae2462b72b21eefcd9aea3b7cd9760fd230d5560e35b47a2df162afc651ca69"
 },
 "/blog/namshi-shoe-prices/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "c8ee04567586e0cc552660d05dd3ae5bf8c2c1df84bfd42d75acd822b74ec0d2"
 },
 "/blog/namshi-shoes-buying-guide/": {
@@ -319,6 +323,10 @@
 "d": "2026-12-01",
 "h": "6bd6b96d50850eb0215365f75fc0d180ead225175c6f11445570beb241a736b3"
 },
+"/blog/noon-wishlist-how-to-use/": {
+"d": "2026-12-31",
+"h": "90c8334ee57f8a2739903f5fc612772a07bebe13a15157a18623cb31d09f08c8"
+},
 "/blog/offer-terms-minimum-order-max-discount/": {
 "d": "2026-12-11",
 "h": "2aab6d9e90b008154b7f9078090e12a7a3c084a3c1b41b398199294c230d47d8"
@@ -388,7 +396,7 @@
 "h": "373129da38c10501728444ee2135dcb26bad72ee2be69ba0abca60f3461f0fee"
 },
 "/coupon/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "ea28ff83d6a31e6b0408a5461c6f40c76a8bf4322c9a1dfd18f9265ef9d6f1c2"
 },
 "/disclosure/": {
@@ -412,8 +420,12 @@
 "h": "e501e1c96b9cf79ed21e75a23e71ab9041c1c20ebf29bc6b1a0d580037614e35"
 },
 "/en/blog/": {
-"d": "2026-12-30",
-"h": "697bb88b48169f1096f16ee168ceeae01892506e69419262f071888e10f7b8ae"
+"d": "2026-12-31",
+"h": "fcf0ef19e204349e394a0824afd977ac3a439cfb770cf6cc4aab5d416aa19df5"
+},
+"/en/blog/account-verification-otp/": {
+"d": "2026-12-31",
+"h": "32d186fc6bb946bccf2273e104040f829d486bf6ffb11fa63fa0ac598166a654"
 },
 "/en/blog/app-or-website/": {
 "d": "2026-12-24",
@@ -564,7 +576,7 @@
 "h": "3ba8a730cb6d9a4ef14bf6fb41316f6c2bdb11c725fa25a01d2fb021ab4af22d"
 },
 "/en/blog/namshi-shoe-prices/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "4e638f1370df6e0e72cda95fb12d627fd7b995ef15b1ab5ed1d0160114a59291"
 },
 "/en/blog/namshi-shoes-buying-guide/": {
@@ -710,6 +722,10 @@
 "/en/blog/noon-white-friday-guide/": {
 "d": "2026-12-13",
 "h": "79337cc00ab514896727a4a88c93c78938327129397290066c36cf7c16b038ae"
+},
+"/en/blog/noon-wishlist-how-to-use/": {
+"d": "2026-12-31",
+"h": "408171d141e0732f464f267bedca5235f81e97f54f9fe78acd029fc4d55fd53f"
 },
 "/en/blog/offer-terms-minimum-order-max-discount/": {
 "d": "2026-12-25",
@@ -872,7 +888,7 @@
 "h": "40563997c0ea390364bfdd44451d56f31cce203ac2c0986b7bd281d77aaa2a95"
 },
 "/namshi-first-order/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "211653e3e2b55faf95360c0612996049c6ebbe7d1518392524c4518d111faa89"
 },
 "/namshi-sa/": {
@@ -880,15 +896,15 @@
 "h": "a56f0682816baede96b6b6373ba272da90e71ad5564b835fbdfe4e87605d958c"
 },
 "/namshi-size-chart/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "a39ae5255a07c837c1ed8d7f29a11bf6b090e97fcb02a6ca17092ceb098ceb84"
 },
 "/namshi-sizes/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "fa0a9b569ba9a3f8f5f3ad11a4c5df9e9e5ee00ec07a17848276465d0c24600d"
 },
 "/namshi/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "8f871b41ad45f370cb72cd4a8433e2cb273841b722c47bf0fdc51a4f37ea1019"
 },
 "/noon-ae/": {
@@ -896,7 +912,7 @@
 "h": "1087c09a6787cc4640e118bbe49e0fb4588097a876e7966236954f043d11e50d"
 },
 "/noon-first-order/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "e43261ffe1474e530c7fb140a6ddb63c0542bdb639f779115c94326fc11567af"
 },
 "/noon-sa/": {
@@ -904,7 +920,7 @@
 "h": "0e13c06b488bb89e99c60781568cd4bd5496f27e0f84c6c5681f588d10ae1e74"
 },
 "/noon/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "15ac95b062ac4800b0891240f4134a943b369d9128b6d276ea8124f55620c62c"
 },
 "/privacy/": {
@@ -912,15 +928,15 @@
 "h": "e6a31fc033c605d2cb6bebef4f04dfefc1ad3352f0b221458e9231d9cdad138d"
 },
 "/saudi-arabia-coupons/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "057cb19ca3d0a5de73057f4a8b4609dd2ebe6b1e5af6f48c783614094d64d626"
 },
 "/uae-coupons/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "2f14f4ec12ceac9daf20f0117c7511998b3f0c47ce697b294cc6e0ed2b493b6d"
 },
 "/working-discount-code/": {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "h": "3cbd0aa2c1d7dce138628a49b6363ceed3214c8318368ae5ad44e0b97923666d"
 },
 "about/": {
