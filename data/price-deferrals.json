@@ -2,60 +2,12 @@
  "rule": "a row read today, or named here with the day it will be read, and never twice in a row",
  "deferred": [
   {
-   "url": "https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/",
+   "url": "https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/",
    "article": "noon-small-appliance-prices",
    "deferred_on": "2026-12-31",
    "read_on": "2027-01-01",
-   "times": 2,
-   "reason": "moved from 31 Dec to 1 Jan: the day's reads went to the five shoe rows, and reading these would change a price page that carries a 31 Dec signature - the next read round batches them with its own review"
-  },
-  {
-   "url": "https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/",
-   "article": "noon-small-appliance-prices",
-   "deferred_on": "2026-12-31",
-   "read_on": "2027-01-01",
-   "times": 2,
-   "reason": "moved from 31 Dec to 1 Jan: the day's reads went to the five shoe rows, and reading these would change a price page that carries a 31 Dec signature - the next read round batches them with its own review"
-  },
-  {
-   "url": "https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/",
-   "article": "noon-small-appliance-prices",
-   "deferred_on": "2026-12-31",
-   "read_on": "2027-01-01",
-   "times": 2,
-   "reason": "moved from 31 Dec to 1 Jan: the day's reads went to the five shoe rows, and reading these would change a price page that carries a 31 Dec signature - the next read round batches them with its own review"
-  },
-  {
-   "url": "https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/",
-   "article": "noon-small-appliance-prices",
-   "deferred_on": "2026-12-31",
-   "read_on": "2027-01-01",
-   "times": 2,
-   "reason": "moved from 31 Dec to 1 Jan: the day's reads went to the five shoe rows, and reading these would change a price page that carries a 31 Dec signature - the next read round batches them with its own review"
-  },
-  {
-   "url": "https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/",
-   "article": "noon-small-appliance-prices",
-   "deferred_on": "2026-12-31",
-   "read_on": "2027-01-01",
-   "times": 2,
-   "reason": "moved from 31 Dec to 1 Jan: the day's reads went to the five shoe rows, and reading these would change a price page that carries a 31 Dec signature - the next read round batches them with its own review"
-  },
-  {
-   "url": "https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/",
-   "article": "noon-small-appliance-prices",
-   "deferred_on": "2026-12-31",
-   "read_on": "2027-01-01",
-   "times": 2,
-   "reason": "moved from 31 Dec to 1 Jan: the day's reads went to the five shoe rows, and reading these would change a price page that carries a 31 Dec signature - the next read round batches them with its own review"
-  },
-  {
-   "url": "https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/",
-   "article": "noon-small-appliance-prices",
-   "deferred_on": "2026-12-31",
-   "read_on": "2027-01-01",
-   "times": 2,
-   "reason": "moved from 31 Dec to 1 Jan: the day's reads went to the five shoe rows, and reading these would change a price page that carries a 31 Dec signature - the next read round batches them with its own review"
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
   },
   {
    "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
@@ -63,6 +15,7 @@
    "deferred_on": "2026-12-31",
    "read_on": "2027-01-01",
    "times": 1,
+   "type": "voluntary",
    "reason": "the day's allowance ran out before this row"
   },
   {
@@ -71,6 +24,7 @@
    "deferred_on": "2026-12-31",
    "read_on": "2027-01-01",
    "times": 1,
+   "type": "voluntary",
    "reason": "the day's allowance ran out before this row"
   },
   {
@@ -79,6 +33,7 @@
    "deferred_on": "2026-12-31",
    "read_on": "2027-01-01",
    "times": 1,
+   "type": "voluntary",
    "reason": "the day's allowance ran out before this row"
   }
  ]

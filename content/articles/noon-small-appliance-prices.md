@@ -19,13 +19,13 @@ crumb: أسعار الأجهزة المنزلية الصغيرة
 
 | السعر (ريال) | الفئة | الجهاز كما تكتبه نون | صفحة الجهاز | آخر قراءة |
 |---|---|---|---|
-| 61 | «band» | Philips Classic Dry Iron 1000 W HD1172 Grey | [افتح](https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/) | «readat» |
-| 98 | «band» | Philips 1000 Series 2-Slice Toaster With 6 Browning Settings, Two Wide Slots For A Variety Of Different Slices From Bread To Bagels 650 W HD2510/90/91 Grey | [افتح](https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/) | «readat» |
-| 110 | «band» | Philips 3000 Series Blender with 4 Star Blade Mill and MTP Sensor 1.9 L 450 W HR2041/10 White | [افتح](https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/) | «readat» |
-| 115 | «band» | Philips Electric Kettle 1.7 L 2200 W HD9350/92 grey/silver HD9350/92 | [افتح](https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/) | «readat» |
+| 79 | «band» | Philips Classic Dry Iron 1000 W HD1172 Grey | [افتح](https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/) | «readat» |
+| 109 | «band» | Philips 1000 Series 2-Slice Toaster With 6 Browning Settings, Two Wide Slots For A Variety Of Different Slices From Bread To Bagels 650 W HD2510/90/91 Grey | [افتح](https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/) | «readat» |
+| 129 | «band» | Philips 3000 Series Blender with 4 Star Blade Mill and MTP Sensor 1.9 L 450 W HR2041/10 White | [افتح](https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/) | «readat» |
+| 129 | «band» | Philips Electric Kettle 1.7 L 2200 W HD9350/92 grey/silver HD9350/92 | [افتح](https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/) | «readat» |
 | 169 | «band» | Philips Philips 3000 Series Hand blender 1000 W HR2560/00 black | [افتح](https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/) | «readat» |
-| 299 | «band» | Philips Airfryer L - Digital Interface, 13 Cooking Methods, 9 Preset Functions, Touchscreen, Rapid Air Technology, 4.2 L 1500 W NA229/00 Black | [افتح](https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/) | «readat» |
-| 684.53 | «band» | Philips All-in-1 Brew Drip Coffee Maker Up to 15 Cups with Built-In Grinder and Duo-Bean Container 1.25 L 1000 W HD7900/50 Black/Silver | [افتح](https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/) | «readat» |
+| 313 | «band» | Philips Airfryer L - Digital Interface, 13 Cooking Methods, 9 Preset Functions, Touchscreen, Rapid Air Technology, 4.2 L 1500 W NA229/00 Black | [افتح](https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/) | «readat» |
+| 848 | «band» | Philips All-in-1 Brew Drip Coffee Maker Up to 15 Cups with Built-In Grinder and Duo-Bean Container 1.25 L 1000 W HD7900/50 Black/Silver | [افتح](https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/) | «readat» |
 | 1,172 | «band» | Philips Philips 5000 Series Dual Basket Airfryer 9 L 2750 W NA555/00 black | [افتح](https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/) | «readat» |
 
 الأسعار تتغير، ورقم صفحة الجهاز هو المرجع في لحظة الشراء. هذا الجدول صورة في يوم القراءة، لا سعراً مضموناً.
@@ -34,18 +34,18 @@ crumb: أسعار الأجهزة المنزلية الصغيرة
 
 ## ما تقوله الأرقام
 
-- **أقل من 200 ريال:** خمسة من الثمانية. المكواة الجافة بـ65، المحمصة بـ133، الخلاط بـ134، الغلاية بـ135، والمحضّر اليدوي بـ176. هذه الفئة فيها أكثر ما يُستخدم يومياً في المطبخ.
-- **بين 400 و700:** المقلاة الهوائية العادية بـ409، وماكينة القهوة بالمطحنة بـ699.
-- **فوق الألف:** المقلاة الهوائية بسلة مزدوجة 9 لتر بـ1,268.
+- **أقل من 200 ريال:** خمسة من الثمانية. المكواة الجافة بـ79، المحمصة بـ109، الخلاط بـ129، الغلاية بـ129، والمحضّر اليدوي بـ169. هذه الفئة فيها أكثر ما يُستخدم يومياً في المطبخ.
+- **بين 300 و500:** المقلاة الهوائية العادية بـ313.
+- **فوق 800:** ماكينة القهوة بالمطحنة بـ848، والمقلاة الهوائية بسلة مزدوجة 9 لتر بـ1,172.
 
-الفرق بين أرخص جهاز وأغلى جهاز 1,203 ريال، أي نحو تسعة عشر ضعفاً. والفرق ليس في الجودة وحدها: الغلاية والمكواة قطعة بسيطة بمهمة واحدة، والمقلاة المزدوجة جهاز مطبخ بحجم عائلي وسلتين مستقلتين.
+الفرق بين أرخص جهاز وأغلى جهاز 1,093 ريال، أي نحو أربعة عشر ضعفاً. والفرق ليس في الجودة وحدها: الغلاية والمكواة قطعة بسيطة بمهمة واحدة، والمقلاة المزدوجة جهاز مطبخ بحجم عائلي وسلتين مستقلتين.
 
 ## كيف تختار بينها
 
-- **الغلاية:** 1.7 لتر تكفي أسرة، وقدرة 2200 واط تعني غلياناً أسرع. السعر هنا 135 ريالاً، وهو أقل من كثير من الغلايات في القائمة العامة.
-- **المكواة:** الجافة بـ65 للمكوي السريع، والبخار للملابس الكثيرة. الفرق في السعر كبير، فالاختيار هنا على الاستخدام لا على العلامة.
-- **المقلاة الهوائية:** 4.2 لتر بـ409 تكفي فردين أو ثلاثة، و9 لتر بسلتين لـ1,268 للأسرة الكبيرة أو من يطبخ أكثر من طبق في وقت واحد.
-- **ماكينة القهوة:** 699 ريالاً لأن فيها مطحنة ووعاءين للحبوب. من يشرب قهوة عادية لا يحتاجها، ومن يطحن حبوباً طازجة يجد فيها ما يدفع مقابله.
+- **الغلاية:** 1.7 لتر تكفي أسرة، وقدرة 2200 واط تعني غلياناً أسرع. السعر هنا 129 ريالاً، وهو أقل من كثير من الغلايات في القائمة العامة.
+- **المكواة:** الجافة بـ79 للمكوي السريع، والبخار للملابس الكثيرة. الفرق في السعر كبير، فالاختيار هنا على الاستخدام لا على العلامة.
+- **المقلاة الهوائية:** 4.2 لتر بـ313 تكفي فردين أو ثلاثة، و9 لتر بسلتين لـ1,172 للأسرة الكبيرة أو من يطبخ أكثر من طبق في وقت واحد.
+- **ماكينة القهوة:** 848 ريالاً لأن فيها مطحنة ووعاءين للحبوب. من يشرب قهوة عادية لا يحتاجها، ومن يطحن حبوباً طازجة يجد فيها ما يدفع مقابله.
 
 ## الكود على السلة: أين تكتبه وماذا يتغير في الإجمالي
 
@@ -58,7 +58,7 @@ crumb: أسعار الأجهزة المنزلية الصغيرة
 
 الإجمالي في صفحة الدفع ليس سعر الجهاز. تقول صفحة مساعدة نون عن الدفع عند الاستلام، التي قرأناها في 7 ديسمبر 2026، إن المبلغ الظاهر يشمل سعر المنتج والشحن ورسوم الناقل، وإن رسم الدفع عند الاستلام 19 ريالاً في السعودية و13 درهماً في الإمارات.
 
-وهنا يظهر فرق مهم: جهاز بـ65 ريالاً قد يكون الشحن نسبة كبيرة من سعره. مكواة بـ65 وشحن 15 ورسم دفع عند الاستلام 19 تصبح 99 ريالاً. لذلك احسب الإجمالي لا السعر، وقارن بين جهازين على الإجمالي لا على الرقم المكتوب في القائمة.
+وهنا يظهر فرق مهم: جهاز بـ79 ريالاً قد يكون الشحن نسبة كبيرة من سعره. مكواة بـ79 وشحن 15 ورسم دفع عند الاستلام 19 تصبح 113 ريالاً. لذلك احسب الإجمالي لا السعر، وقارن بين جهازين على الإجمالي لا على الرقم المكتوب في القائمة.
 
 ## خمسة فحوصات قبل تأكيد الطلب
 

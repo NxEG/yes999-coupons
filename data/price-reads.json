@@ -1036,6 +1036,83 @@
    "note": "shelf price and before-price read from the product page's own price block in a browser session on 31 Dec 2026 (price, before-price, percent-off shown together); namshi has no 'best price with offers' element, so bank is null",
    "date": "2026-12-31",
    "read_at": "2026-12-31T09:53:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "79",
+   "was": "119",
+   "bank": "67.15",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (79.00 with 119.00 before and 33% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T10:08:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "109",
+   "was": "169",
+   "bank": "92.65",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (109.00 with 169.00 before and 35% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T10:08:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "129",
+   "was": "189",
+   "bank": "109.65",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (129.00 with 189.00 before and 31% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T10:08:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "129",
+   "was": "209",
+   "bank": "109.65",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (129.00 with 209.00 before and 38% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T10:57:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "169",
+   "was": "249",
+   "bank": "143.65",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (169.00 with 249.00 before and 32% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T10:57:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "313",
+   "was": null,
+   "bank": "266.05",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (313.00 with no before-price shown, only the 'Best Price with offers' figure); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T10:57:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/",
+   "article": "noon-small-appliance-prices",
+   "status": 200,
+   "price": "848",
+   "was": "1399",
+   "bank": "748.00",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (848.00 with 1399.00 before and 39% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T10:57:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
