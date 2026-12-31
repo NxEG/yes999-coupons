@@ -12,9 +12,15 @@ a named store - "سعر iPhone 17 في نون" - because that is a number checke
 left alone, not a code that changes with the store. It qualifies when the visible text
 carries a price word, a store name and a currency amount.
 
-The pass is keyed to the file's bytes: file_sha256 is what opens the gate, so any later
-edit - even one that moves a price only inside JSON-LD and changes no visible character -
-needs a new review. The hash of the visible text is printed next to it so a reviewer can
+The pass is keyed to what the page CLAIMS, not to its bytes. A read date is not a claim:
+on 31 Dec 2026 the gate keyed on file_sha256, so re-reading five rows - not one price
+moved - opened a new review round, and the writer's rational response was to defer the
+reads and let the prices age. A gate that punishes fresh data gets stale data.
+
+So claim_sha256 excludes when a number was read and includes what the number is:
+the article words, the price cells, and the structured data, with every date field
+stripped. A date-only change passes with a line in the log saying the earlier verdict
+still stands; a price or a word still needs a new review. The hash of the visible text is printed next to it so a reviewer can
 tell a wording change from a structural one; it does not open the gate. The entry names
 the reviewer and the message the verdict arrived in.
 
@@ -101,6 +107,12 @@ def article_text(html):
     for tag in ("header", "nav", "footer"):
         html = re.sub(r"<%s[^>]*>.*?</%s>" % (tag, tag), " ", html, flags=re.S | re.I)
     html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    # When a number was read is not part of what the page claims. The per-row read column
+    # and the page's own "last updated" stamps move on every re-read without a price or a
+    # word changing; keying the claim on them made fresh data cost a review round.
+    html = re.sub(r"<t[dh][^>]*>\s*(?:آخر قراءة|آخر تحقق من السعر|Last read|Price last checked)"
+                  r"[^<]*</t[dh]>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"<bdi[^>]*>[^<]*\d{4}[^<]*</bdi>", " ", html, flags=re.S | re.I)
     text = re.sub(r"<[^>]+>", " ", html)
     text = htmllib.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -143,7 +155,13 @@ def claim_hash(page):
     with no visible character changing, and that must still need a review.
     """
     html = page.decode("utf-8") if isinstance(page, bytes) else page
-    parts = [article_text(html)] + [m.strip() for m in LD.findall(html)]
+    ld = []
+    for m in LD.findall(html):
+        block = m.strip()
+        # datePublished and dateModified are stamps, not claims; every rebuild moves them.
+        block = re.sub(r'"date(?:Published|Modified)"\s*:\s*"[^"]*"', '"date":""', block)
+        ld.append(block)
+    parts = [article_text(html)] + ld
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
 
 
@@ -280,6 +298,26 @@ def main():
     base = args.base or _base_ref()
     print("comparing against %s" % (base or "origin/main"))
     manifest = load_manifest()
+    # A verdict is only a verdict if someone other than the writer gave it, and no hash can
+    # tell you who wrote a line in this repo: on 31 Dec 2026 a test that moved a price and
+    # appended a matching entry passed this gate, because the manifest sits in the same repo
+    # the writer can push to. Prevention is `review/` under CODEOWNERS so only the person who
+    # asked for the review can merge an entry. This is the detection beside it: every entry
+    # added since the base is printed, so a self-written pass is at least loud.
+    prev_manifest = _reference_blob("review/approved.json", base)
+    if prev_manifest:
+        try:
+            before = json.loads(prev_manifest.decode("utf-8")).get("pages", {})
+        except ValueError:
+            before = {}
+        added = []
+        for rel, entries in manifest.items():
+            old_keys = {(e.get("claim_sha256"), e.get("file_sha256")) for e in before.get(rel, [])}
+            for e in entries:
+                if (e.get("claim_sha256"), e.get("file_sha256")) not in old_keys:
+                    added.append((rel, e.get("reviewer", "?"), e.get("reviewed_at", "?")))
+        for rel, who, when in added:
+            print("NEW VERDICT %s by %s at %s" % (rel, who, when))
     needs, seen = [], 0
     for p in pages():
         rel = rel_path(p)

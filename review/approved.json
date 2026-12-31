@@ -5,39 +5,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T11:53:00+02:00",
-    "evidence_message_id": "agentmsg-01MAVENWSKW2KDSDGFZ3FQQSBS",
-    "file_sha256": "edc6ec16277ea9f440e9d73fdcaa4b41deeda7df41913381cf5a2273888b9b74",
-    "bytes": 29682
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "f0927bba13875bc42f51f6503bef70bdade971acd5c06c39158c40cb313ee0da",
-    "bytes": 28951
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "2dbf1bcf285f862e49a79ece8cb96b8a1ac54db4fb7da4f29d7a2c2235225ee8",
-    "content_sha256": "73c2e61a6d06a78b97275ec1430ff2164114fae3de154998b9095bfb8fec60b2",
-    "bytes": 29317
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:00:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HMA3FGGK4W5NSWMJ6S5SN",
-    "supersedes": "this reviewer's 2026-12-30 signature for the same path",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
     "file_sha256": "15966def74c22cb73532a8a6d7f3725e225e8f27b5341e1ce32e32aedcb13e62",
-    "content_sha256": "a5d3a834697580d2ac87a2537b8f1aaaa43f34d62de7911c76eec4efb59ca24a",
-    "claim_sha256": "9413e5f9b88282d1be33dccb45132072d6dcc9961ad427b4b4707cd2b49c5a12",
+    "claim_sha256": "ed5d6bdd7b3f86c4670840063930d180fd7886656c007d33e26e6d66c000d938",
     "bytes": 29317
    }
   ],
@@ -45,39 +16,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T11:53:00+02:00",
-    "evidence_message_id": "agentmsg-01MAVENWSKW2KDSDGFZ3FQQSBS",
-    "file_sha256": "b8f4dfa6a95a49a5c68c84737e789e39765ea907e004d67e36261fc7ec5faef9",
-    "bytes": 22216
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "a79aa135364aa222c76db535571a5e4b3ec3cf6333e32f98c66a432edfea1a25",
-    "bytes": 21669
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "53e4e44b2d9d4258e731da61380af3cc9566f4dfb4d4cbded9d274ad718283cf",
-    "content_sha256": "b92b86c5416bc33ffe5c63881eaa20d0e89b3323599fd735e04182eeaeb23659",
-    "bytes": 21918
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-31T10:00:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5HMA3FGGK4W5NSWMJ6S5SN",
-    "supersedes": "this reviewer's 2026-12-30 signature for the same path",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
     "file_sha256": "7c9701d4d81bab7cfd9804149d755854a1a30e5737927a6710fb7ddb4901118f",
-    "content_sha256": "e323dbbc50485bfb74b1fe59ca1fd0b2249f3462899a6ad1616142f1977f6c3b",
-    "claim_sha256": "96921851618382515cc81fbd7c3a5d23961b01428cea4b60373949eb28764c9a",
+    "claim_sha256": "fad08c68811bae2ad15669e95a4c3e17ff3ef3ac2a2e5258d24d0e57d04943f5",
     "bytes": 21918
    }
   ],
@@ -85,28 +27,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T11:57:00+02:00",
-    "evidence_message_id": "agentmsg-01MAVEXS69YCP46979PCAJAWXM",
-    "file_sha256": "7c953ef7acb06dc453f374964ba31ee5359263d317bd35a7431b92d3f42bf9cb",
-    "bytes": 33806
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "7db072f076cb79c63ff5a9a9fffafb9e05a90676706ee3efefb54d9d05b47fb9",
-    "bytes": 32982
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "e6dcfaa902a112fd0343fe899fffd437afcc9ab1c872296e7161103054941a51",
-    "content_sha256": "12298fc411bada644a44ee85766edafead588862286958ba6a60880c9c81476a",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "e786deca102cd76958eed2253917f1b424708e287140f6fdff4b1a63695ba142",
+    "claim_sha256": "3e1116877ba58ead685b626a98ff5b6ef3840633f553cf83941c3c6a2cf72072",
     "bytes": 33396
    }
   ],
@@ -114,28 +38,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T12:04:00+02:00",
-    "evidence_message_id": "agentmsg-01MAVFBDH40QR1NJDKYGPSTDNV",
-    "file_sha256": "00f450c9f8a3d02ec210a70b1e364af743471a0505edaeb13246c43e2cd9af22",
-    "bytes": 25244
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "97ad644cc06a66d34fa9032e834ba51e1bad17851ce7e74ec61642f3d72f1811",
-    "bytes": 24547
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "3e33a728e399c52f512003cd76677e189f5ec2ebbdfc11310c7e8410562cc361",
-    "content_sha256": "58811b2cfbbc166814c80b946f263da8f8d2af1133e9a8f1f66e7f6f15dbac0a",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "588c6c1000265a36a5b2815907d8d343ac2dfc9d1766e91d203ecf02a58ba7fd",
+    "claim_sha256": "23a9233daaec97abb5477246163ac16569cae2c90ff607b46d31959f9e45b761",
     "bytes": 24832
    }
   ],
@@ -143,20 +49,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "87d19c8b4fd5111256be2f92942f3be81f3312a01c3e8d6881d9e4fc0ffbd535",
-    "bytes": 29509
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "8239bdc4a8b75e7a434f9240d7cf0c7eac033d5d71661ad38e58b08c3565c853",
-    "content_sha256": "40457cf4da67466194ad1de897df6023b76465f38c2c36a4cabfdd365d1cc5bc",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "568cecc90cc83c36b2d668e4a63744700bfafbae09dac8b35a07ab0ded5f196d",
+    "claim_sha256": "8fa54f504c3af8087b10113690e2d0ac624d0d57f5f4b397584c07710729171e",
     "bytes": 30129
    }
   ],
@@ -164,20 +60,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "701218a4036b32c51d451f72022f9ce15a6600070a23665852b59106c67663b4",
-    "bytes": 22337
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "4a8a1ab234bc348ed0409735026c99cb0a20fc411786c739629d9f2ebab45725",
-    "content_sha256": "e89be926938928ac2e94dd26c036f7d854145b4f54067f42acf0b9e626a3dba7",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "4f96934e69142c7a89e41c4fc197da1f42e86511948f4ff1d50624ede43d2f56",
+    "claim_sha256": "f44e22e82a1c5c222d6e7623824a699882a3c23e40e18bcd30b5e3c4f87786ca",
     "bytes": 22732
    }
   ],
@@ -185,20 +71,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "10dfff2d6c4377690ffbfc67e5df73deba985718453e0dcb91670ceedd1d95c2",
-    "bytes": 28259
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "176c7d0456dd230a8a9bebc256930ad45c86ac1ecb56562ce182d2861ec11e59",
-    "content_sha256": "6d7437ff7779aab8c8d875ac5a3be7cbdbd708e8e49c6c4ec67a09421d141eb9",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "2228812cfe3bea29de83ba820d078fe309c94dacaddfb62a57a2facdbdfc8175",
+    "claim_sha256": "cbdd185080fc3371df5ee43acbd3e29a3b374e3d4eef337160e53bed4ef115af",
     "bytes": 28894
    }
   ],
@@ -206,20 +82,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "fab107157c9c21b320fc944838de79c204a04a6f8ee70d42f990beac94b4f7f1",
-    "bytes": 21317
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "f9cdb36f92a2f8bb66ed0311af518437d8429ffa119c7b1b3fb116fcabec4ae9",
-    "content_sha256": "b386011528c0db1706026b2e97aa0497d7b0213b7a7075053bafea0072b514ad",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "76b3436a70d0e73ef05d21793b3b806925979257af151860444e32c4bab4a753",
+    "claim_sha256": "c76672fe4cc8156fdee5c87df7cdbe3186312d3496880bc980108cec7c7fd89f",
     "bytes": 21718
    }
   ],
@@ -227,20 +93,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "34dff5d0507bb86bd6ac1f1816323fdcb3cb7de805c21a5a6f95731e014825f7",
-    "bytes": 29100
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "bf3fbb6c37f98110550a9ed3b69885212794bd43669991a7d58b1528e2b2a4f4",
-    "content_sha256": "9c4ebac32e51a057fd278051c2b5708e9a3c4e94314541a53dd4caf6faaf88d3",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "6e4c1abb9d87a531b0228428c2cc8eb248c98edc6ea51750700df88de4e0be73",
+    "claim_sha256": "1d5a48177a8a50605823f2b8e9c8973a1e386ebbb4e05fa9a5d37e93664df2d2",
     "bytes": 29735
    }
   ],
@@ -248,20 +104,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "4dd124ff9fc4c9fb196f7317ec1564acd92a290a4b5b1af742e2288ef68cc16d",
-    "bytes": 22003
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "f301f2342e91f89a5835aa4feeda97225900dd88fa79e0ac91f0484fa2539edf",
-    "content_sha256": "48585ab9c45217dd04aee92a6dd61adb7db5bda6c67f85030f29811723436389",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "9d89891ddfeca6d351e762cd865a050e5dc6b938f3074ed0015d256f5c6b9f67",
+    "claim_sha256": "09c153d4d977bb798a83a029511577adfbffc2fb8ee63370d0e33f6b1c9bbd62",
     "bytes": 22439
    }
   ],
@@ -269,20 +115,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "48603c2e67bb3be85e6966a8558d4f7b6b9e227c194555817b1e91ead1ef314d",
-    "bytes": 30434
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "122f36963ee8ed67c6e41f8a6a9c24be9d47f1d61095acdbc30774dc5e536de9",
-    "content_sha256": "b73e38412c9043520b6892d1ef47261c2c431a8f43bb015897475bc30be40a97",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "84a5acc35d1e848677fda7291aadb00e9d7df9cad3307cb8ec1373b1fd56983e",
+    "claim_sha256": "eb37cf334e7a2b4449c67cd730beb864f06488c4092ea289bd68982dfe8a42eb",
     "bytes": 30845
    }
   ],
@@ -290,20 +126,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-27T13:38:28+02:00",
-    "evidence_message_id": "agentmsg-01MAVMQ06WVT3NTA2WFSZ9RQV2",
-    "file_sha256": "d6b2d52024f55523a7b35394cd1e0236f75f3802ecf99a8d8ad3ef87c0f55709",
-    "bytes": 22854
-   },
-   {
-    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
-    "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "0a2c1fb18c691553418da249e37b33b459aa0fed20c3538daa72780684cbd4bd",
-    "content_sha256": "c60b9c8123e68a852d38f58d459aaee7605ef3bb47ba690784a696a0b9ffcbb3",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "31813d95bc2c7089625102d90781940941f2e98b60b97b6c41f3ba1189527e01",
+    "claim_sha256": "1599795f45de70464209b3aa96bc0fc8aee061ad503ea94bf61b9718ef237485",
     "bytes": 23133
    }
   ],
@@ -311,12 +137,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "7a3ddd4319451f20b18b8404ed000975720cea018359c9c9ad675a8ae1e216e1",
-    "content_sha256": "faeb97f4f811a42fd8ab5106e03c5621178d955cf2e4bdd2ef11803a51b36cc2",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "1d6391b0de6e2ed43a7788d7f02103b1c5328fdaf0db10daebea853a438db1a7",
+    "claim_sha256": "23ad195bb14c15fb3c4fdb7648f0e47efd23dbc08b5331b41810166c08e52e93",
     "bytes": 23204
    }
   ],
@@ -324,12 +148,10 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-30T12:07:00+02:00",
-    "evidence_message_id": "agentmsg-01MB32YVTJ5BZ3H1Q9GF30VM2E",
-    "supersedes": "all earlier entries by this reviewer dated 2026-12-30",
-    "repo_commit": "e1d1bcf881c3416c33379da71a6c330868dcfc35",
-    "file_sha256": "224af48b020fb4cbb3220f253b29be49898dfd37c84fc063d4410aa841e0ec1c",
-    "content_sha256": "0435f613853b758bbc7c4d8757872a3c4677fd2090569ab18cce8ab514bda90d",
+    "reviewed_at": "2026-12-31T10:10:00+02:00",
+    "evidence_message_id": "agentmsg-01MB5HPPPVW2TB7VS7XNYFK7X7",
+    "file_sha256": "4e57e8b82b90bbab50076e379face5aa51b9872013b5290a0b1be3e1456607d0",
+    "claim_sha256": "9c6f748926ef4f1f636631b37cd8e70db4e23618e9f4bf8cd0b5e6e07c25a64f",
     "bytes": 16816
    }
   ]

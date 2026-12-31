@@ -50,6 +50,20 @@ jobs:
       # a page built on the 29th with no sign that the price behind them was two days old.
       - name: price-row date self-test (10 cases, 4 must fail)
         run: python3 tests/price_row_date_cases.py
+      # review/ sits in the same repo as docs/, so the page and the verdict that approves it can
+      # be written by the same hand. One commit carrying both is the signature of that: split,
+      # the approval is a separate act a reader of the history can point at. Per commit, not per
+      # push - a push carrying a page commit and an approval commit is what the rule asks for.
+      - name: a commit may not carry a page and its approval together
+        run: python3 scripts/check_review_separate.py --base "${{ steps.base.outputs.base }}"
+
+      # The build writes all 237 pages into docs/ on every run, so this has to run after the
+      # last write and before the commit; a copy of it in the middle of a build fails on work
+      # the build is itself doing. In CI there is no build, so what it proves here is that the
+      # pushed tree carries no uncommitted data or docs state.
+      - name: nothing uncommitted under data and docs
+        run: python3 scripts/check_worktree_clean.py
+
       - name: no product-price claim publishes without an independent review
         run: python3 scripts/check_review_gate.py
         env:
