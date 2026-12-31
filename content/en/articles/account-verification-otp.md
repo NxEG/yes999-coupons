@@ -19,7 +19,7 @@ noon's page says the code verifies your mobile number and email when you log in,
 
 For signing up, the steps on the page are: open the site or app, click Sign Up, enter your email, give consent, **then the code goes to that email** and you enter it to create the account.
 
-**One more line, from [noon's create-an-account page](https://help.noon.com/portal/en/kb/articles/how-can-i-create-a-noon-account):** you can have more than one noon account, **but each one needs a different email address**.
+A note from the [**account-creation page**](https://help.noon.com/portal/en/kb/articles/how-can-i-create-a-noon-account), not the OTP page: you can create multiple noon accounts, but each must use a unique email address.
 
 ## Namshi: no verification, no confirmation
 
@@ -36,7 +36,7 @@ noon sends the code to the channel being verified: the email when you create an 
 - **Check that the number on the account is the one you will answer**, because that is the number the courier calls.
 - **Changed your number? Update it before you order** — changing it in noon needs a code, and that is the moment to do it.
 - **Adding a new address will ask for a code** in noon, so expect it.
-- **Do not pass the code to anyone**, even someone claiming to be from customer service. **This one is our rule, not a line from noon's pages:** a real support agent does not ask for the verification code, so treat any request for it as an attempt to take the account.
+- **Do not pass the code to anyone**, even someone claiming to be from customer service. **A general rule of ours, not the page's:** no support agent will ask you for the code.
 
 ## If the code does not arrive
 
