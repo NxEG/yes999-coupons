@@ -29,24 +29,24 @@ Kids clothes are bought by the piece and settled by the size: a child outgrows t
 | 98 | «band» | Nike Kids Nsw Itz French Terry Oversized Sweatshirt | [Open](https://www.namshi.com/uae-en/buy-nike-kids-nsw-itz-french-terry-oversized-sweatshirt/V57D0A17E5CA6FC0FD529V/p/) | «readat» |
 | 104 | «band» | Minoti Teen Boys 2-Pack Pull-On Denim Shorts - Blue & Light Blue | [Open](https://www.namshi.com/uae-en/buy-minoti-teen-boys-2-pack-pull-on-denim-shorts-blue-light-blue/ZA6A33785564F3EC16453Z/p/) | «readat» |
 | 123 | «band» | Puma Kids Manchester City 25/26 Away Jersey | [Open](https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/) | «readat» |
-| 156 | «band» | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [Open](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) | «readat» |
+| 153 | «band» | Jack & Jones Junior Black Youth Galaxy Puffer Jacket | [Open](https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/) | «readat» |
 
 Prices move, and the piece page is the reference at the moment you buy. This table is a snapshot from the day of the read, not a guaranteed price.
 
 ## What the numbers say
 
-- **Under 60 dirhams:** three of the eight. The socks at 18, the girls' hoodie and joggers set at 55, and the baby onesie pack at 55.
-- **Between 90 and 123:** the Al Ahly jersey at 90, the Nike kids sweatshirt at 98, the Minoti denim shorts at 104 and the Manchester City jersey at 123.
-- **Above 150:** the Jack & Jones winter puffer at 164, the only one in this band here.
+- **Under 50 dirhams:** the socks at 18, the only piece in this band.
+- **50 to 120:** five of the eight: the girls' hoodie and joggers set at 55, the baby onesie pack at 55, the Al Ahly jersey at 90, the Nike kids sweatshirt at 98 and the Minoti denim shorts at 104.
+- **Above 120:** the Manchester City jersey at 123 and the Jack & Jones winter puffer at 153, the dearest piece here.
 
-The gap between the cheapest and the dearest is 146 dirhams, eight times. The gap is not quality alone: socks are a small consumable piece, while a winter puffer is a seasonal item with an insulating layer.
+The dearest piece in the table costs about seven and a half times the cheapest (153 against 18); the gap between them is 135 dirhams. The gap is not quality alone: socks are a small consumable piece, while a winter puffer is a seasonal item with an insulating layer.
 
 ## What is worth buying in each band
 
 - **Socks and small pieces:** 18 dirhams for three pairs. The cheapest way to test a brand's sizing before a bigger buy.
 - **The full set:** 55 dirhams for a hoodie and joggers together. A set costs less than the two pieces apart, and its size decides, not its price.
 - **Sports pieces:** a team jersey at 90 to 123. The price follows the brand and the team more than the fabric.
-- **The winter jacket:** 164 dirhams. The dearest piece here, and seasonal: bought for the cold and worn for a year or two at most.
+- **The winter jacket:** 153 dirhams. The dearest piece here, and seasonal: bought for the cold and worn for a year or two at most.
 
 ## Size often matters more than price
 

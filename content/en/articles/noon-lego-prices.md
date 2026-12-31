@@ -45,9 +45,10 @@ The result is plain: the dearest set in the table is also the dearest per piece,
 
 ## What to buy in each band
 
-- **Under 50 riyals:** the backhoe loader, 104 pieces. A small gift or a first Technic build, with moving parts.
-- **Between 99 and 132 riyals:** four sets, holding the best price per piece in the read. The Classic Large box is the first choice here if the goal is free building rather than one model.
-- **Between 121 and 127:** Fortnite and the Ferrari, model kits from known brands at a fair price per piece.
+- **Under 100 riyals:** two sets: the backhoe loader at 36.50 (104 pieces) and the Classic Medium box at 99.45 (484 pieces). The box is cheaper per piece by a clear margin and holds enough for free building.
+- **100 to 250:** three sets: the Botanicals bouquet at 104.55 (373 pieces), the Fortnite Supply Llama at 136.75 (691 pieces, the cheapest price per piece in the table) and the Classic Large box at 184.10 (790 pieces).
+- **Above 250:** Technic BMW at 252.16 (747 pieces) and Marvel Avengers at 461.25 (846 pieces); this band is for the modeller, not for a small child's gift.
+- **Ferrari Speed Champions:** no price in this read, so its row says unavailable and it sits in no band.
 - **Above 250:** Technic BMW and Marvel Avengers, a band for the model maker or the enthusiast, not for a small child.
 
 ## The code in the cart: where it goes and what changes

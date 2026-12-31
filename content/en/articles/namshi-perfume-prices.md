@@ -40,7 +40,7 @@ The names are copied from the perfume pages, with the size and the gender as Nam
 
 ## What to buy in each band
 
-- **Under 100 dirhams:** the Afnan set at 43. Good for trying several scents or as a small gift, and its price is not comparable with a full bottle because the size differs.
+- **Under 100 dirhams:** the Afnan set at 45. Good for trying several scents or as a small gift, and its price is not comparable with a full bottle because the size differs.
 - **Between 344 and 435:** Chloe and Armani, 50 ml, and their price per millilitre is lower than Lancome at the same size.
 - **Between 530 and 720:** three Lancome perfumes, two at 50 ml for the same price and one at 100 ml.
 - **Above 695:** Valentino and Prada, a band about the brand and the concentration more than the size.

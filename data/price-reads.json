@@ -1113,6 +1113,17 @@
    "note": "shelf price, before-price and bank figure read from the product page's own price block on 31 Dec 2026 (848.00 with 1399.00 before and 39% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
    "date": "2026-12-31",
    "read_at": "2026-12-31T10:57:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/",
+   "article": "namshi-kids-clothing-prices",
+   "status": 200,
+   "price": "153",
+   "was": "164",
+   "bank": null,
+   "note": "shelf price 153 and before-price 164 read from the product page's own price block (153 / 164 / 7% off) and confirmed by the product's structured data (153 AED) on 31 Dec 2026; the page had 156 on 27 Dec. namshi has no 'best price with offers' element, so bank is null",
+   "date": "2026-12-31",
+   "read_at": "2026-12-31T11:23:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
