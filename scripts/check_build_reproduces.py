@@ -13,7 +13,7 @@ not come from the source, and that page will revert on the next build.
 
     python3 scripts/check_build_reproduces.py           # exit 1 and name the pages
 """
-import os, shutil, subprocess, sys, tempfile, filecmp
+import os, json, shutil, subprocess, sys, tempfile, filecmp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP = {".git", "docs", "__pycache__", "queue"}
@@ -44,7 +44,19 @@ def main():
         src = os.path.join(tmp, "src")
         os.makedirs(src)
         copy_source(src)
-        r = subprocess.run([sys.executable, "build.py"], cwd=src, capture_output=True, text=True)
+        # Replay the clock the committed build used (data/build_now.json, written by
+        # build.py). The 48-hour price warning is computed from the wall clock, so without
+        # this a rebuild hours later produces different bytes for the same source and this
+        # check fails a tree that is correct - which is what happened on 1 Jan 2027.
+        env = dict(os.environ)
+        stamp = os.path.join(ROOT, "data", "build_now.json")
+        if os.path.exists(stamp):
+            try:
+                env["BUILD_NOW"] = json.load(open(stamp, encoding="utf-8"))["now"]
+            except (ValueError, KeyError):
+                print("WARN: data/build_now.json is not readable; building with the wall clock")
+        r = subprocess.run([sys.executable, "build.py"], cwd=src, capture_output=True,
+                           text=True, env=env)
         if r.returncode != 0:
             print("FAIL: the build itself failed in the clean copy")
             print((r.stdout or "")[-800:])

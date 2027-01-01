@@ -390,6 +390,20 @@ def row_read_at(cells, lang='ar'):
         _now = _dt.datetime.fromisoformat(_forced)
         if _now.tzinfo is None:
             _now = _now.replace(tzinfo=_dt.timezone(_dt.timedelta(hours=2)))
+    # The clock is part of the input, so it is written down. Without this, the 48-hour
+    # warning made the build a function of the time of day: the rows read on 30 December
+    # crossed the threshold at 12:00 on 1 January, so the committed bytes (built at 11:38)
+    # could not be reproduced by the deploy's own rebuild at 12:35, and check_build_reproduces
+    # failed the deploy. data/build_now.json is the clock this build used; the reproduce
+    # check replays it, so the same source gives the same bytes whenever it is run.
+    if not _forced:
+        _stamp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'build_now.json')
+        try:
+            os.makedirs(os.path.dirname(_stamp), exist_ok=True)
+            with open(_stamp, 'w', encoding='utf-8') as fh:
+                fh.write(__import__('json').dumps({'now': _now.isoformat()}, indent=0) + '\n')
+        except OSError:
+            pass
     age_h = (_now - d).total_seconds() / 3600.0
     # A row with no price has no price that can go stale. "السعر ممكن يكون اتغيّر" on a row that
     # shows "— غير متاح" is a warning about a number that is not there. What the reader needs is
