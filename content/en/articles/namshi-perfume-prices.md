@@ -23,8 +23,8 @@ Perfume is one of the hardest things to buy online: you cannot smell it before p
 
 | Price (AED) | Band | The perfume as Namshi writes it | Size | Perfume page | Price per ml (AED) — ours | Last read |
 |---|---|---|---|---|---|
-| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | set | [Open](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) | «perml» | «readat» |
-| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) | «perml» | «readat» |
+| 50 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | set | [Open](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) | «perml» | «readat» |
+| 398 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) | «perml» | «readat» |
 | 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) | «perml» | «readat» |
 | 530 | «band» | Lancome Idole EDP 50ml for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) | «perml» | «readat» |
 | 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 ml | [Open](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) | «perml» | «readat» |
@@ -40,10 +40,9 @@ The names are copied from the perfume pages, with the size and the gender as Nam
 
 ## What to buy in each band
 
-- **Under 100 dirhams:** the Afnan set at 45. Good for trying several scents or as a small gift, and its price is not comparable with a full bottle because the size differs.
-- **Between 344 and 435:** Chloe and Armani, 50 ml, and their price per millilitre is lower than Lancome at the same size.
-- **Between 530 and 720:** three Lancome perfumes, two at 50 ml for the same price and one at 100 ml.
-- **Above 695:** Valentino and Prada, a band about the brand and the concentration more than the size.
+- **Under 100 dirhams:** the Afnan set at 50, the only piece in this band. Good for trying several scents or as a small gift, and its price is not comparable with a full bottle because the size differs.
+- **100 to 400:** one perfume: Chloe at 398, 50 ml, and its price per millilitre is lower than Lancome at the same size.
+- **Above 400:** six perfumes: Armani 435, Lancome Idole 50 ml 530, Lancome Idole Now 530, Valentino 695, Lancome Idole 100 ml 720 and Prada 810. This band is about the brand and the concentration more than the size.
 
 ## The perfume you cannot smell
 

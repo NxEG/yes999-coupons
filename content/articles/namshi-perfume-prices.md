@@ -20,8 +20,8 @@ crumb: أسعار العطور في نمشي
 
 | السعر (درهم) | الفئة | العطر كما تكتبه نمشي | الحجم | صفحة العطر | سعر المليلتر (درهم) — حسابنا | آخر قراءة |
 |---|---|---|---|---|---|
-| 45 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | مجموعة | [افتح](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) | «perml» | «readat» |
-| 344 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) | «perml» | «readat» |
+| 50 | «band» | Afnan AFNAN Bouquet Femme Series Discovery Set for Women | مجموعة | [افتح](https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/) | «perml» | «readat» |
+| 398 | «band» | Chloe Chloe Eau De Parfum 1.6 oz (50 ml) for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-chloe-chloe-eau-de-parfum-1-6-oz-50-ml/Z2E5E012BF1326C3B64B9Z/p/) | «perml» | «readat» |
 | 435 | «band» | Armani Power of You Eau de Parfum 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-armani-power-of-you-eau-de-parfum-50ml/ZC5E9AE1661640BDC9C61Z/p/) | «perml» | «readat» |
 | 530 | «band» | Lancome Idole EDP 50ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-edp-50ml/Z2737770A7D4F6EA326E0Z/p/) | «perml» | «readat» |
 | 530 | «band» | Lancome 50 ml Idôle Now Eau De Parfum - 50 ml for Women | 50 مل | [افتح](https://www.namshi.com/uae-en/buy-lancome-idole-now-eau-de-parfum-50-ml/Z034C471DE4D7971B8EB6Z/p/) | «perml» | «readat» |
@@ -37,10 +37,9 @@ crumb: أسعار العطور في نمشي
 
 ## ماذا تشتري في كل فئة
 
-- **تحت 100 درهم:** مجموعة أفنان بـ45. مناسبة لتجربة عدة روائح أو كهدية صغيرة، وسعرها لا يقارن بسعر قارورة كاملة لأن حجمها مختلف.
-- **بين 344 و435:** كلوي وأرماني، 50 مل، وسعر المليلتر فيهما أقل من لانكوم في الحجم نفسه.
-- **بين 530 و720:** ثلاثة عطور لانكوم، بينها قارورتان بحجم 50 مل بسعر واحد وواحدة 100 مل.
-- **فوق 695:** فالنتينو وبرادا، والفئة هنا للعلامة والتركيز لا للحجم.
+- **أقل من 100 درهم:** مجموعة أفنان بـ50، وهى القطعة الوحيدة في الفئة. مناسبة لتجربة عدة روائح أو كهدية صغيرة، وسعرها لا يقارن بسعر قارورة كاملة لأن حجمها مختلف.
+- **100 إلى 400:** عطر واحد: كلوي بـ398، 50 مل، وسعر المليلتر فيه أقل من لانكوم في الحجم نفسه.
+- **أكثر من 400:** ستة عطور: أرماني 435، ولانكوم إيدول 50 مل 530، ولانكوم إيدول ناو 530، وفالنتينو 695، ولانكوم إيدول 100 مل 720، وبرادا 810. الفئة هنا للعلامة والتركيز لا للحجم.
 
 ## العطر الذي لا تشمه
 
