@@ -93,12 +93,22 @@ def _drop_related(body):
 # before anything else looks at it.
 CODE_DATE = re.compile(r'<bdi class="ct-date"[^>]*>[^<]*</bdi>')
 
+# The 48-hour age warning in a price row ("السعر ممكن يكون اتغيّر") is computed from the clock,
+# not written by anyone: on 1 Jan 2027 the rows read on 30 December crossed the threshold at
+# 10:57 and four pages changed their bytes with no edit behind them, which check_sitemaps read
+# as "body changed but dateModified stayed". The warning tells the reader when the price was
+# last checked, which the row's own date already says; it is not part of what the page claims.
+# The review gate's claim hash never included it, so one definition of the page's content is
+# what moves here.
+AGE_WARNING = re.compile(r"\s*—\s*(?:السعر ممكن يكون اتغيّر|the price may have changed)")
+
 
 def visible_text(html):
     m = re.search(r"<main[^>]*>(.*?)</main>", html, re.S)
     body = m.group(1) if m else re.search(r"<body[^>]*>(.*?)</body>", html, re.S)
     body = body.group(1) if hasattr(body, "group") else (body or html)
     body = CODE_DATE.sub(" ", body)
+    body = AGE_WARNING.sub(" ", body)
     body = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
     body = _drop_related(body)
     text = re.sub(r"<[^>]+>", " ", body)

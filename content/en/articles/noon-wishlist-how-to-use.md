@@ -42,7 +42,9 @@ The page says a shared wishlist **is only reachable through the link, and is not
 - **You collect the alternatives:** put three options in one list and compare specs and price in one place.
 - **You separate yours from theirs:** a gifts list and a home list, so nothing gets mixed up.
 
-## What the list does not do
+## What the list does not do (our reading)
+
+**Our note, not noon's wording:** noon describes what the list does; we are saying what it does not do, so nothing surprises you at checkout.
 
 - **It does not reserve the item or the price.** An item on the list can sell out or change price, and the list is not a promise from the store.
 - **It is not the cart.** The purchase happens in the cart; the list is only storage.
