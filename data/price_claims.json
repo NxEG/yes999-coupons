@@ -1,0 +1,61 @@
+{
+ "note": "A number with a currency in an article's prose is a claim about a store's charge. Each one here was read from the store's own page on the date recorded; a number with no entry has no source and the build fails on it. Table prices are not here: they stand on data/price-reads.json, which records the product page each price came from.",
+ "claims": [
+  {
+   "value": 19,
+   "currency": "SAR",
+   "what": "noon cash-on-delivery fee in Saudi Arabia",
+   "source": "https://help.noon.com/portal/en/kb/articles/how-does-cash-on-delivery-work",
+   "read_at": "2027-01-01",
+   "quote": "Cash on delivery | KSA - 19 SAR | UAE - 13 AED"
+  },
+  {
+   "value": 13,
+   "currency": "AED",
+   "what": "noon cash-on-delivery fee in the UAE",
+   "source": "https://help.noon.com/portal/en/kb/articles/how-does-cash-on-delivery-work",
+   "read_at": "2027-01-01",
+   "quote": "Cash on delivery | KSA - 19 SAR | UAE - 13 AED"
+  },
+  {
+   "value": 6500,
+   "currency": "AED/SAR",
+   "what": "noon's ceiling on a cash-on-delivery order, UAE and Saudi Arabia",
+   "source": "https://help.noon.com/portal/en/kb/articles/how-does-cash-on-delivery-work",
+   "read_at": "2027-01-01",
+   "quote": "COD order value limits: up to AED 6,500 in the UAE, SAR 6,500 in KSA, and 25000 EGP in Egypt"
+  },
+  {
+   "value": 25000,
+   "currency": "EGP",
+   "what": "noon's ceiling on a cash-on-delivery order in Egypt",
+   "source": "https://help.noon.com/portal/en/kb/articles/how-does-cash-on-delivery-work",
+   "read_at": "2027-01-01",
+   "quote": "COD order value limits: up to AED 6,500 in the UAE, SAR 6,500 in KSA, and 25000 EGP in Egypt"
+  },
+  {
+   "value": 15,
+   "currency": "AED",
+   "what": "Namshi cash-on-delivery fee in the UAE",
+   "source": "https://help.namshi.com/portal/en/kb/articles/what-are-the-cash-on-delivery-charges",
+   "read_at": "2027-01-01",
+   "quote": "United Arab Emirates | 15 AED"
+  },
+  {
+   "value": 34,
+   "currency": "SAR",
+   "what": "Namshi cash-on-delivery fee in Saudi Arabia",
+   "source": "https://help.namshi.com/portal/en/kb/articles/what-are-the-cash-on-delivery-charges",
+   "read_at": "2027-01-01",
+   "quote": "Kingdom of Saudi Arabia | 34 SAR"
+  },
+  {
+   "value": 9,
+   "currency": "USD",
+   "what": "Namshi cash-on-delivery fee in Qatar, Oman, Bahrain and Kuwait",
+   "source": "https://help.namshi.com/portal/en/kb/articles/what-are-the-cash-on-delivery-charges",
+   "read_at": "2027-01-01",
+   "quote": "Qatar | 9 USD (and the same for Oman, Bahrain, Kuwait)"
+  }
+ ]
+}
