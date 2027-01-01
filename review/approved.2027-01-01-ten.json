@@ -1,0 +1,135 @@
+{
+ "note": "Signature 2027-01-01 10:16 Cairo on commit 2c30e51ce0dac82137548bfc1c3d4fd0f8778537. Bytes fetched from the repo at that commit with GET /contents?ref=. New today: noon-warranty-policy and noon-installation-service, AR and EN. Both were checked against the source pages themselves, fetched today: help.noon.com what-is-the-warranty-policy-for-noon-17-4-2024 and help.noon.com articles/faqs (which is the 'Installation Services Overview' article). Every claim matches its source, including the two claims that are about absence (the warranty page states no duration, no shipping payer and no exclusions) and the five installation exclusions verbatim. No price, no discount percentage and no 'verified' wording appears on the four. The three price guards report NO-TABLE on these pages (they have no table), and check_page_dates returns 0. The six price pages signed earlier have unchanged claim hashes at this commit; their file hashes here are the current bytes. review/ to be committed separately from docs/.",
+ "pages": {
+  "docs/blog/noon-warranty-policy/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "7f65ffd59a5aacbcefb634ff66d7eaabe03c80bcb036c6b766501009eb963928",
+    "content_sha256": "7f65ffd59a5aacbcefb634ff66d7eaabe03c80bcb036c6b766501009eb963928",
+    "claim_sha256": "23b9c799a73f7cafb1e622bf4922227c694a0ae57d0c634802ca97b61a2fe216",
+    "bytes": 22288
+   }
+  ],
+  "docs/en/blog/noon-warranty-policy/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "bdeb7e18ad57e257b47fb0f8924f563b08589d79efe8784c5871e46726dbaa88",
+    "content_sha256": "bdeb7e18ad57e257b47fb0f8924f563b08589d79efe8784c5871e46726dbaa88",
+    "claim_sha256": "6e5e7b1f73cafa1f083f6de2221d32e006beb2549524ed679b6e81228e2ff55a",
+    "bytes": 15945
+   }
+  ],
+  "docs/blog/noon-installation-service/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "becf7a19561af6fe40b98029fc6832f4a0e0370fabcde6a0b7712cf19637756d",
+    "content_sha256": "becf7a19561af6fe40b98029fc6832f4a0e0370fabcde6a0b7712cf19637756d",
+    "claim_sha256": "4b5b54aa5e286f2dbfdf7b162592840f2b17eb67a53e8697a349da7f209c21e6",
+    "bytes": 23006
+   }
+  ],
+  "docs/en/blog/noon-installation-service/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "9dcb30eef91bc3eb0e4c16c1d3abe54bbfaa444a43a6af05cd2d0eee69b9d97d",
+    "content_sha256": "9dcb30eef91bc3eb0e4c16c1d3abe54bbfaa444a43a6af05cd2d0eee69b9d97d",
+    "claim_sha256": "14da4b68d4365c2e78b49baf8c9cfbc6cb9aad041917c41acb1b140b6105760e",
+    "bytes": 16754
+   }
+  ],
+  "docs/blog/noon-lego-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "3f46eb8472f5f5818bfbe3a291f4c523389d8fb3de96fe44ea2e892896b4a1fc",
+    "content_sha256": "3f46eb8472f5f5818bfbe3a291f4c523389d8fb3de96fe44ea2e892896b4a1fc",
+    "claim_sha256": "c5b79f516d29052b401169095d7c64e4e6ec1a0dbbedd675a2906c8d1267a999",
+    "bytes": 30093
+   }
+  ],
+  "docs/en/blog/noon-lego-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "669842d172b50bb5240219d43740cf276135390a7750ed31268348431a1054ff",
+    "content_sha256": "669842d172b50bb5240219d43740cf276135390a7750ed31268348431a1054ff",
+    "claim_sha256": "1d989f04217f213625e4978cd3a5c8363cef8333ee7e860f91031e14eeeb0d91",
+    "bytes": 22423
+   }
+  ],
+  "docs/blog/namshi-kids-clothing-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "d8504e427bd5fcdba32b8038eb9deb93f72cbd1f26804b7088f1fad9ae824731",
+    "content_sha256": "d8504e427bd5fcdba32b8038eb9deb93f72cbd1f26804b7088f1fad9ae824731",
+    "claim_sha256": "3199a5f7932b23d47e5dc848162019fa89c10f76e285b97bbaf41d35e8ebfdad",
+    "bytes": 29882
+   }
+  ],
+  "docs/en/blog/namshi-kids-clothing-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "32f3ec85a57c5608df47db525861dcf2d0fbacc706d391d2575027206425f1aa",
+    "content_sha256": "32f3ec85a57c5608df47db525861dcf2d0fbacc706d391d2575027206425f1aa",
+    "claim_sha256": "e1a4f8ae3521eb4377324d275104db2e92d3482ff241e4583b2708ef4893e47a",
+    "bytes": 22528
+   }
+  ],
+  "docs/blog/namshi-perfume-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "e508d75f43a882c17939efb4c3ba8e659d715a7675bbc471536e098621c7821c",
+    "content_sha256": "e508d75f43a882c17939efb4c3ba8e659d715a7675bbc471536e098621c7821c",
+    "claim_sha256": "94d26f1fa8585986111bec1ebc63308cf3407ba83ef1c891d861b49492a506d8",
+    "bytes": 28891
+   }
+  ],
+  "docs/en/blog/namshi-perfume-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-01T10:16:00+02:00",
+    "evidence_message_id": "agentmsg-01MB853MRSJHT9TYVG4RT4KYX2",
+    "repo_commit": "2c30e51ce0dac82137548bfc1c3d4fd0f8778537",
+    "file_sha256": "fa6653f922499bd919dae5820f6e00dd28621292a6c5a0a54a553990bdb7acb7",
+    "content_sha256": "fa6653f922499bd919dae5820f6e00dd28621292a6c5a0a54a553990bdb7acb7",
+    "claim_sha256": "65e07b8a2d197c110237ef5775a9c003b5a046319e3d25ccaf64af74513b84e8",
+    "bytes": 21716
+   }
+  ]
+ }
+}
