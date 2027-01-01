@@ -9,7 +9,7 @@ alt: YES999 guide to LEGO prices on Noon: bricks, a price tag and a cart
 blurb: Eight sets, one read
 img: noon-lego-prices-en
 ---
-LEGO is where price is easiest to get wrong: a set costing three times another can still be the cheaper one per piece. This page is a price read, not a ranking: we opened the page of each of eight sets on Noon Saudi Arabia on «readdate», dropped one from the table because its page showed no price, and copied the price and the piece count as the page writes them, with the link.
+LEGO is where price is easiest to get wrong: a set costing three times another can still be the cheaper one per piece. This page is a price read, not a ranking: we opened the page of each of eight sets on Noon Saudi Arabia and read all seven again on 1 January 2027, dropped one from the table because its page showed no price, and copied the price and the piece count as the page writes them, with the link.
 
 ## What the number in the table measures
 
@@ -45,8 +45,8 @@ The result is plain: the dearest set in the table is also the dearest per piece,
 ## What to buy in each band
 
 - **Under 100 riyals:** two sets: the backhoe loader at 36.50 (104 pieces) and the Classic Medium box at 99.45 (484 pieces). The box is cheaper per piece by a clear margin and holds enough for free building.
-- **100 to 250:** three sets: the Botanicals bouquet at 129.20 (373 pieces), the Fortnite Supply Llama at 136.75 (691 pieces, the cheapest price per piece in the table) and the Classic Large box at 184.10 (790 pieces).
-- **Above 250:** Technic BMW at 241.75 (747 pieces) and Marvel Avengers at 461.25 (846 pieces); this band is for the modeller, not for a small child's gift.
+- **100 to 250:** four sets: the Botanicals bouquet at 129.20 (373 pieces), the Fortnite Supply Llama at 136.75 (691 pieces, the cheapest price per piece in the table), the Classic Large box at 184.10 (790 pieces) and Technic BMW at 241.75 (747 pieces).
+- **Above 250:** Marvel Avengers at 461.25 (846 pieces) alone; this band is for the modeller, not for a small child's gift.
 - **Ferrari Speed Champions:** not in the table: its page showed no price today, so it sits in no band and no count.
 - **Above 250:** Technic BMW and Marvel Avengers, a band for the model maker or the enthusiast, not for a small child.
 
