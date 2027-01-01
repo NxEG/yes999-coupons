@@ -1124,6 +1124,94 @@
    "note": "shelf price 153 and before-price 164 read from the product page's own price block (153 / 164 / 7% off) and confirmed by the product's structured data (153 AED) on 31 Dec 2026; the page had 156 on 27 Dec. namshi has no 'best price with offers' element, so bank is null",
    "date": "2026-12-31",
    "read_at": "2026-12-31T11:23:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": "36.50",
+   "was": "49.62",
+   "bank": "31.02",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 1 Jan 2027 (36.50 with 49.62 before and 26% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": "99.45",
+   "was": "156.25",
+   "bank": "84.53",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 1 Jan 2027 (99.45 with 156.25 before and 36% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": "129.20",
+   "was": "139.32",
+   "bank": "109.82",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 1 Jan 2027 (129.20 with 139.32 before and 7% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": "136.75",
+   "was": "225.00",
+   "bank": "116.24",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 1 Jan 2027 (136.75 with 225.00 before and 39% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": "184.10",
+   "was": "230.00",
+   "bank": "156.48",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 1 Jan 2027 (184.10 with 230.00 before and 19% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": "241.75",
+   "was": "404.00",
+   "bank": "205.49",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 1 Jan 2027 (241.75 with 404.00 before and 40% off, tagged Lowest price in 90 days); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": "461.25",
+   "was": "634.90",
+   "bank": "392.06",
+   "note": "shelf price, before-price and bank figure read from the product page's own price block on 1 Jan 2027 (461.25 with 634.90 before and 27% off); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure, which is not the shelf price and must never be printed as one",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/",
+   "article": "noon-lego-prices",
+   "status": 200,
+   "price": null,
+   "was": null,
+   "bank": null,
+   "note": "no shelf price on the page on 1 Jan 2027: it loads with no product offer and no structured data, so there is no number to record; the row is to be removed from the table rather than kept as 'unavailable'",
+   "date": "2027-01-01",
+   "read_at": "2027-01-01T09:24:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

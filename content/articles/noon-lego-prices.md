@@ -1,12 +1,12 @@
-title: أسعار الليغو في نون: ثمانية أطقم بأسعارها
-desc: لأسعار ثمانية أطقم ليغو على نون السعودية، مع عدد القطع وسعر الطقم واللينك، وسعر القطعة الواحدة.
+title: أسعار الليغو في نون: سبعة أطقم بأسعارها
+desc: لأسعار سبعة أطقم ليغو على نون السعودية، مع عدد القطع وسعر الطقم واللينك، وسعر القطعة الواحدة.
 date: 2026-12-21
 mod: 2026-12-30
 cluster: noon
 store: noon
 crumb: أسعار الليغو في نون
 ---
-الليغو من القطع التي يسهل فيها الخداع: طقم بثلاثة أضعاف سعر طقم آخر قد يكون أرخص فعلاً لكل قطعة. هذه الصفحة قراءة أسعار لا ترتيب: فتحنا صفحة كل طقم من الثمانية على نون السعودية في «readdate»، ونقلنا السعر وعدد القطع كما تكتبهما الصفحة، مع اللينك.
+الليغو من القطع التي يسهل فيها الخداع: طقم بثلاثة أضعاف سعر طقم آخر قد يكون أرخص فعلاً لكل قطعة. هذه الصفحة قراءة أسعار لا ترتيب: فتحنا صفحة كل طقم من الثمانية على نون السعودية في «readdate»، وشالينا طقماً واحداً من الجدول لأن صفحته مافيهاش سعر، ونقلنا السعر وعدد القطع كما تكتبهما الصفحة، مع اللينك.
 
 ## ماذا يقيس الرقم في هذا الجدول
 
@@ -21,14 +21,13 @@ crumb: أسعار الليغو في نون
 |---|---|---|---|---|---|
 | 36.50 | «band» | LEGO Technic Backhoe Loader Construction Vehicle Toy 42197 (Age 7+, 104 Pieces) | 104 | [افتح](https://www.noon.com/saudi-en/technic-backhoe-loader-construction-vehicle-toy-42197-age-7-104-pieces/Z9441B5293BE146CD2142Z/p/) | «perpiece» | «readat» |
 | 99.45 | «band» | LEGO Classic Medium Creative Brick Box 10696 (Age 4-99, 484 Pieces) | 484 | [افتح](https://www.noon.com/saudi-en/classic-medium-creative-brick-box-10696-age-4-99-484-pieces/N17894562A/p/) | «perpiece» | «readat» |
-| 104.55 | «band» | LEGO Botanicals Petite Sunny Bouquet, Toy Flowers Set 10347 (Age 9+, 373 Pieces) | 373 | [افتح](https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/) | «perpiece» | «readat» |
+| 129.20 | «band» | LEGO Botanicals Petite Sunny Bouquet, Toy Flowers Set 10347 (Age 9+, 373 Pieces) | 373 | [افتح](https://www.noon.com/saudi-en/botanicals-petite-sunny-bouquet-toy-flowers-set-10347-age-9-373-pieces/Z5F6587E74019ADE2E98BZ/p/) | «perpiece» | «readat» |
 | 136.75 | «band» | LEGO Fortnite Supply Llama Video Game Character Toy 77071 (Age 12+, 691 Pieces) | 691 | [افتح](https://www.noon.com/saudi-en/fortnite-supply-llama-video-game-character-toy-77071-age-12-691-pieces/Z3739EDE6B3E2EC973B06Z/p/) | «perpiece» | «readat» |
-| — غير متاح | «band» | LEGO Speed Champions Ferrari SF90 XX Stradale Sports Car 77254 (Age 9+, 339 Pieces) | 339 | [افتح](https://www.noon.com/saudi-en/speed-champions-ferrari-sf90-xx-stradale-sports-car-77254-age-9-339-pieces/Z8E2EF744DE6C2F85C951Z/p/) | «perpiece» | «readat» |
 | 184.10 | «band» | LEGO Classic Large Creative Brick Box Building Toy Set Holiday Gift 10698 (Age 4-99, 790 Pieces) | 790 | [افتح](https://www.noon.com/saudi-en/classic-large-creative-brick-box-building-toy-set-holiday-gift-10698-age-4-99-790-pieces/N20035870A/p/) | «perpiece» | «readat» |
-| 252.16 | «band» | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | [افتح](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) | «perpiece» | «readat» |
+| 241.75 | «band» | LEGO Technic BMW M4 GT3 EVO Race Car Toy Model Kit 42226 (Age 11+, 747 Pieces) | 747 | [افتح](https://www.noon.com/saudi-en/technic-bmw-m4-gt3-evo-race-car-toy-model-kit-42226-age-11-747-pieces/ZD987BE137244E5DBC6D8Z/p/) | «perpiece» | «readat» |
 | 461.25 | «band» | LEGO Marvel Epic Battle: Avengers: Doomsday Set Holiday Gift 76348 (Age 9+, 846 Pieces) | 846 | [افتح](https://www.noon.com/saudi-en/marvel-epic-battle-avengers-doomsday-set-holiday-gift-76348-age-9-846-pieces/Z6738DEDC6C4F5F65CD56Z/p/) | «perpiece» | «readat» |
 
-**«غير متاح» تعني أننا لم نقرأ سعرًا على صفحة هذا الطقم في قراءة اليوم، وليس أن الطقم توقف عن البيع. صفحة نون هي المرجع للرقم الحالي.**
+**شالينا طقم فيرارى من الجدول:** صفحته فتحت النهاردة من غير أى سعر معروض، فمفيش رقم نسجله. سطر «غير متاح» ماينفعش يبقى صف فى جدول أسعار، فالصف اتشال والطقم بره أى فئة وأى عدّ. صفحة نون هى المرجع لو رجعت تعرض سعر.
 
 ar
 
@@ -43,9 +42,9 @@ ar
 ## ماذا تشتري في كل فئة
 
 - **أقل من 100 ريال:** طقمان: باكهو لودر بـ36.50 (104 قطعة)، وصندوق كلاسيك المتوسط بـ99.45 (484 قطعة). الصندوق أرخص لكل قطعة بفارق واضح، وفيه ما يكفي لبناء حر.
-- **100 إلى 250:** ثلاثة أطقم: بوتانيكال باقة الزهور بـ104.55 (373 قطعة)، وفورتنايت سابلاي لاما بـ136.75 (691 قطعة، وهي أرخص سعر للقطعة في الجدول)، وصندوق كلاسيك الكبير بـ184.10 (790 قطعة).
-- **أكثر من 250:** تكنيك BMW بـ252.16 (747 قطعة) ومارفل أفنجرز بـ461.25 (846 قطعة)؛ الفئة هنا للمنمذج أو الهاوي، لا لمن يشتري لطفل صغير.
-- **فيراري سبيد شامبيونز:** لا سعر لها في هذه القراءة، فسطرها في الجدول «غير متاح» ولم ندخلها في أي فئة.
+- **100 إلى 250:** ثلاثة أطقم: بوتانيكال باقة الزهور بـ129.20 (373 قطعة)، وفورتنايت سابلاي لاما بـ136.75 (691 قطعة، وهي أرخص سعر للقطعة في الجدول)، وصندوق كلاسيك الكبير بـ184.10 (790 قطعة).
+- **أكثر من 250:** تكنيك BMW بـ241.75 (747 قطعة) ومارفل أفنجرز بـ461.25 (846 قطعة)؛ الفئة هنا للمنمذج أو الهاوي، لا لمن يشتري لطفل صغير.
+- **فيراري سبيد شامبيونز:** مش فى الجدول: صفحته النهاردة من غير سعر، فمش داخلة أى فئة ولا أى عدّ.
 
 ## الكود على السلة: أين تكتبه وماذا يتغير في الإجمالي
 
