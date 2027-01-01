@@ -48,7 +48,6 @@ The result is plain: the dearest set in the table is also the dearest per piece,
 - **100 to 250:** four sets: the Botanicals bouquet at 129.20 (373 pieces), the Fortnite Supply Llama at 136.75 (691 pieces, the cheapest price per piece in the table), the Classic Large box at 184.10 (790 pieces) and Technic BMW at 241.75 (747 pieces).
 - **Above 250:** Marvel Avengers at 461.25 (846 pieces) alone; this band is for the modeller, not for a small child's gift.
 - **Ferrari Speed Champions:** not in the table: its page showed no price today, so it sits in no band and no count.
-- **Above 250:** Technic BMW and Marvel Avengers, a band for the model maker or the enthusiast, not for a small child.
 
 ## The code in the cart: where it goes and what changes
 
