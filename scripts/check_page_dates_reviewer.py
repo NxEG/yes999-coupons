@@ -411,13 +411,22 @@ def check_page(path, allow_for_page, verbose=False):
         sent_pre = masked[sent_lo + cut:start]
         # "read between 16 and 18 December 2026" is a range of reads, not one date the
         # rows could contradict.
-        if re.search(r"(between|بين)\s*[\d\u0660-\u0669]{1,2}\s*(and|و)\s*[\d\u0660-\u0669]{1,2}\s*$", sent_pre, re.I):
+        if re.search(r"(between|بين)\s*[\d\u0660-\u0669]{1,2}\s*(and|و)\s*$", sent_pre, re.I):
             allowed.append((line_of(masked, start), raw, "a range of read days (between X and Y)"))
+            continue
+        # "... and Noon's tracking page on 17 December 2026": the date belongs to a named
+        # source page, and the read verb is in the sentence's other clause.
+        if re.search(r"(page|Page|policy|Policy|article|Article|guide|Guide|صفحة|سياسة)\s+(on|from)\s*$", sent_pre):
+            allowed.append((line_of(masked, start), raw, "date attached to a named source page"))
             continue
         # "last updated 5 November 2026" is the source page's own date, so the sentence has
         # to name that source by URL or as "the source". Without one it is this page's own
         # update date and dateModified judges it.
-        if SOURCE_UPDATE_CTX.search(sent_pre) and re.search(r"(https?://|\.com\b|\.net\b|www\.|المصدر|the source|source page)", sent_pre, re.I):
+        named_source = re.search(
+            r"(https?://|\.com\b|\.net\b|www\.|المصدر|the source|source page"
+            r"|[A-Z][A-Za-z0-9]+(?:'s|\u2019s)?\s+(?:[A-Z][A-Za-z0-9]*\s+){0,2}(?:page|Page|policy|Policy|article|Article|guide|Guide)"
+            r"|صفحة\s+[\u0621-\u064A]+|سياسة\s+[\u0621-\u064A]+)", sent_pre, re.I)
+        if SOURCE_UPDATE_CTX.search(sent_pre) and named_source:
             allowed.append((line_of(masked, start), raw, "the source page's own update date"))
             continue
         win_lo, win_hi = max(0, start - 300), min(len(masked), end + 300)

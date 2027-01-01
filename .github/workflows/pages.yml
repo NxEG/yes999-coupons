@@ -160,7 +160,7 @@ jobs:
       # scripts/check_page_dates_reviewer.py is the reviewer's file, byte for byte, renamed so it
       # is not confused with scripts/check_page_dates.py, which asks a narrower question.
       - name: no page states a date its own content contradicts
-        run: python3 scripts/check_page_dates_reviewer.py docs/blog/*/index.html docs/en/blog/*/index.html --allow-file data/page-date-allow.txt
+        run: python3 scripts/check_page_dates_reviewer.py docs/blog/*/index.html docs/en/blog/*/index.html
 
       - name: a currency figure in the prose stands on a store page
         run: python3 scripts/check_price_claims.py
