@@ -9,7 +9,7 @@ alt: YES999 guide to perfume prices on Namshi: a bottle, a price tag and a cart
 blurb: Eight bottles, one read
 img: namshi-perfume-prices-en
 ---
-Perfume is one of the hardest things to buy online: you cannot smell it before paying, and the price moves with the size and the offer. This page is a price read, not a ranking: we opened the page of each of eight perfumes on the Namshi UAE store on «readdate» and copied the price and the size as the page writes them, with the link.
+Perfume is one of the hardest things to buy online: you cannot smell it before paying, and the price moves with the size and the offer. This page is a price read, not a ranking: we opened the page of each of eight perfumes on the Namshi UAE store on 27 December 2026, and read seven of them again on 1 January 2027, copying the price and the size as the page writes them, with the link.
 
 ## What the number in the table measures
 
@@ -54,7 +54,7 @@ Buying online means relying on the description and the reviews. Before paying:
 
 ## The code in the cart: where it goes and what changes
 
-The code goes into the cart before payment, and its effect shows in the discount line and in the total. The total at checkout is not the price of the perfume: Namshi's help page on cash on delivery, read on 5 December 2026, says the amount shown includes the product price, shipping and carrier fees, and that the cash on delivery fee is 15 dirhams in the UAE and 34 riyals in Saudi Arabia. The page adds that paying by card or with a Namshi wallet balance adds no fee for choosing the payment method.
+The code goes into the cart before payment, and its effect shows in the discount line and in the total. The total at checkout is not the price of the perfume: Namshi's help page on cash on delivery, read again on 1 January 2027, says the amount shown includes the product price, shipping and carrier fees, and that the cash on delivery fee is 15 dirhams in the UAE and 34 riyals in Saudi Arabia. The page adds that paying by card or with a Namshi wallet balance adds no fee for choosing the payment method.
 
 Checking it takes half a minute:
 

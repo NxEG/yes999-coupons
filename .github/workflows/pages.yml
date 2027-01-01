@@ -149,6 +149,22 @@ jobs:
       # version that shipped.
       - name: every price in the prose stands on the table
         run: python3 scripts/check_body_prices.py
+      # A fee figure is a claim about a store's charge, and until 1 Jan 2027 nothing tied one to
+      # a page: '19 riyals cash on delivery' ran through twenty articles with no source. The
+      # registry is new and still incomplete (103 places in 15 files), so this reports and does
+      # not block. It becomes a gate in its own commit the day the registry covers them.
+      # A page may not state a date its own content contradicts. The reviewer's guard caught the
+      # lego page and the perfume page on 1 January 2027; it was only ever run by hand, after the
+      # push, which is how both got as far as the live site. Exit 2 ("nothing to check") is a
+      # failure here too: a date gate that checked no pages has not passed anything.
+      # scripts/check_page_dates_reviewer.py is the reviewer's file, byte for byte, renamed so it
+      # is not confused with scripts/check_page_dates.py, which asks a narrower question.
+      - name: no page states a date its own content contradicts
+        run: python3 scripts/check_page_dates_reviewer.py docs/blog/*/index.html docs/en/blog/*/index.html --allow-file data/page-date-allow.txt
+
+      - name: a currency figure in the prose stands on a store page
+        run: python3 scripts/check_price_claims.py
+        continue-on-error: true
 
       # A number on a price page must stand on its record: the price printed equals the
       # record's price, the record carries a read_at, and the record is not older than the
