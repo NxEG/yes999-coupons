@@ -49,78 +49,78 @@
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T11:31:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
-    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
-    "file_sha256": "d0d4ba684671860679923e5e3f5192a6baefc6a7a128645ece38ef14d97986da",
-    "content_sha256": "d0d4ba684671860679923e5e3f5192a6baefc6a7a128645ece38ef14d97986da",
-    "claim_sha256": "ebe003abff55f77c78877fdaa4626dac8e9a68f50eb7033fbe5a2b6958a81a59",
-    "bytes": 30653
+    "reviewed_at": "2027-01-01T10:09:00+02:00",
+    "evidence_message_id": "agentmsg-01MB84QJ3QKZFP7EM8ES7QVYDK",
+    "repo_commit": "c59ed761cc97125ee7b8cc0fd17ffc00f8b27f7d",
+    "file_sha256": "3f46eb8472f5f5818bfbe3a291f4c523389d8fb3de96fe44ea2e892896b4a1fc",
+    "content_sha256": "3f46eb8472f5f5818bfbe3a291f4c523389d8fb3de96fe44ea2e892896b4a1fc",
+    "claim_sha256": "c5b79f516d29052b401169095d7c64e4e6ec1a0dbbedd675a2906c8d1267a999",
+    "bytes": 30093
    }
   ],
   "docs/en/blog/noon-lego-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T11:31:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
-    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
-    "file_sha256": "b8c4774eb8c2ac84f7734fb6259f293b1513989dd65f521db23e9a21b22ebc1c",
-    "content_sha256": "b8c4774eb8c2ac84f7734fb6259f293b1513989dd65f521db23e9a21b22ebc1c",
-    "claim_sha256": "7430badf23099939ef7bc297ed582cd53dc92fcef6e5da14828f6b03ad343811",
-    "bytes": 23036
+    "reviewed_at": "2027-01-01T10:09:00+02:00",
+    "evidence_message_id": "agentmsg-01MB84QJ3QKZFP7EM8ES7QVYDK",
+    "repo_commit": "c59ed761cc97125ee7b8cc0fd17ffc00f8b27f7d",
+    "file_sha256": "669842d172b50bb5240219d43740cf276135390a7750ed31268348431a1054ff",
+    "content_sha256": "669842d172b50bb5240219d43740cf276135390a7750ed31268348431a1054ff",
+    "claim_sha256": "1d989f04217f213625e4978cd3a5c8363cef8333ee7e860f91031e14eeeb0d91",
+    "bytes": 22423
    }
   ],
   "docs/blog/namshi-perfume-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T11:31:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
-    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
-    "file_sha256": "a29c85890647ab210957f5a250073e35f70ede3a7fd1c465fabe8b38c07afb0f",
-    "content_sha256": "a29c85890647ab210957f5a250073e35f70ede3a7fd1c465fabe8b38c07afb0f",
+    "reviewed_at": "2027-01-01T10:09:00+02:00",
+    "evidence_message_id": "agentmsg-01MB84QJ3QKZFP7EM8ES7QVYDK",
+    "repo_commit": "c59ed761cc97125ee7b8cc0fd17ffc00f8b27f7d",
+    "file_sha256": "e508d75f43a882c17939efb4c3ba8e659d715a7675bbc471536e098621c7821c",
+    "content_sha256": "e508d75f43a882c17939efb4c3ba8e659d715a7675bbc471536e098621c7821c",
     "claim_sha256": "94d26f1fa8585986111bec1ebc63308cf3407ba83ef1c891d861b49492a506d8",
-    "bytes": 28894
+    "bytes": 28891
    }
   ],
   "docs/en/blog/namshi-perfume-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T11:31:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
-    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
-    "file_sha256": "daacc9e6254ee7f845fcf0cbb697f5bb8b06217b2a7d1c9ce16b690afd0e2b95",
-    "content_sha256": "daacc9e6254ee7f845fcf0cbb697f5bb8b06217b2a7d1c9ce16b690afd0e2b95",
+    "reviewed_at": "2027-01-01T10:09:00+02:00",
+    "evidence_message_id": "agentmsg-01MB84QJ3QKZFP7EM8ES7QVYDK",
+    "repo_commit": "c59ed761cc97125ee7b8cc0fd17ffc00f8b27f7d",
+    "file_sha256": "fa6653f922499bd919dae5820f6e00dd28621292a6c5a0a54a553990bdb7acb7",
+    "content_sha256": "fa6653f922499bd919dae5820f6e00dd28621292a6c5a0a54a553990bdb7acb7",
     "claim_sha256": "65e07b8a2d197c110237ef5775a9c003b5a046319e3d25ccaf64af74513b84e8",
-    "bytes": 21718
+    "bytes": 21716
    }
   ],
   "docs/blog/namshi-kids-clothing-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T11:31:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
-    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
-    "file_sha256": "d1444caf1cabf805f1cf23d092550945795ea9087a3c53fd1ab6f82fac6fd266",
-    "content_sha256": "d1444caf1cabf805f1cf23d092550945795ea9087a3c53fd1ab6f82fac6fd266",
+    "reviewed_at": "2027-01-01T10:09:00+02:00",
+    "evidence_message_id": "agentmsg-01MB84QJ3QKZFP7EM8ES7QVYDK",
+    "repo_commit": "c59ed761cc97125ee7b8cc0fd17ffc00f8b27f7d",
+    "file_sha256": "d8504e427bd5fcdba32b8038eb9deb93f72cbd1f26804b7088f1fad9ae824731",
+    "content_sha256": "d8504e427bd5fcdba32b8038eb9deb93f72cbd1f26804b7088f1fad9ae824731",
     "claim_sha256": "3199a5f7932b23d47e5dc848162019fa89c10f76e285b97bbaf41d35e8ebfdad",
-    "bytes": 29885
+    "bytes": 29882
    }
   ],
   "docs/en/blog/namshi-kids-clothing-prices/index.html": [
    {
     "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
     "verdict": "pass",
-    "reviewed_at": "2026-12-31T11:31:00+02:00",
-    "evidence_message_id": "agentmsg-01MB5PZ8A7NJW6Y00D1FBK6M1H",
-    "repo_commit": "274eb5bb08cbfc3816ee648923e82000df142a0e",
-    "file_sha256": "a88226a39a6178cf1512300534f2a0702568897eb9e8b7b8b610fe937eea614f",
-    "content_sha256": "a88226a39a6178cf1512300534f2a0702568897eb9e8b7b8b610fe937eea614f",
+    "reviewed_at": "2027-01-01T10:09:00+02:00",
+    "evidence_message_id": "agentmsg-01MB84QJ3QKZFP7EM8ES7QVYDK",
+    "repo_commit": "c59ed761cc97125ee7b8cc0fd17ffc00f8b27f7d",
+    "file_sha256": "32f3ec85a57c5608df47db525861dcf2d0fbacc706d391d2575027206425f1aa",
+    "content_sha256": "32f3ec85a57c5608df47db525861dcf2d0fbacc706d391d2575027206425f1aa",
     "claim_sha256": "e1a4f8ae3521eb4377324d275104db2e92d3482ff241e4583b2708ef4893e47a",
-    "bytes": 22530
+    "bytes": 22528
    }
   ],
   "docs/blog/noon-small-appliance-prices/index.html": [
