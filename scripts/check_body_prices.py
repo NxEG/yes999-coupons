@@ -90,14 +90,23 @@ def main():
     recs = records(root)
     bad = 0
     checked = 0
+    skipped = []
     for path in sorted(glob.glob(os.path.join(root, "content", "articles", "*.md"))) + \
                 sorted(glob.glob(os.path.join(root, "content", "en", "articles", "*.md"))):
         slug = os.path.basename(path)[:-3]
         if slug not in bands:
+            # Only an article with declared price bands is a price article. Everything else is
+            # counted and named at the end: a page this guard never reads must not look like a
+            # page it read and cleared.
+            skipped.append(os.path.relpath(path, root))
             continue
         raw = open(path, encoding="utf-8").read().translate(AR_DIGITS)
         prices = [f(c) for c in re.findall(r"^\|\s*(\d[\d,]*(?:\.\d+)?)\s*\|", raw, re.M)]
         if len(prices) < 2:
+            # Not a price article: nothing to compare against, so nothing is claimed here.
+            # Said out loud rather than passed over - "no failure" on a page this guard never
+            # read is not the same as a page it read and cleared.
+            skipped.append(os.path.relpath(path, root))
             continue
         checked += 1
         body = "\n".join(ln for ln in raw.split("\n") if not ln.lstrip().startswith("|"))
@@ -142,6 +151,11 @@ def main():
         print("%d prose price(s) do not stand on the table" % bad)
         return 1
     print("body prices ok: %d price article(s), every prose price stands on its table" % checked)
+    if skipped:
+        print("not checked (no price table, so no price claim to compare): %d article file(s)" % len(skipped))
+        if a.verbose:
+            for s2 in skipped:
+                print("  skipped %s" % s2)
     return 0
 
 
