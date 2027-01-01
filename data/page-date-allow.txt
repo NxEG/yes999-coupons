@@ -1,7 +1,0 @@
-# Dates a human has read and accepted, one per line: page | date | reason.
-# Every line here is a page whose sentence names when a SOURCE was read (or when the store last
-# updated its own policy), in wording the guard's phrase list does not recognise. They are not
-# pages that state a date their table contradicts: the perfume pages were fixed in content.
-docs/en/blog/missing-item/index.html | 17 December 2026 | the sentence names two source reads, 18 and 17 December; page date 20 December
-docs/en/blog/non-returnable-items/index.html | 5 November 2026 | the date noon puts on its own return policy, in the same sentence as the 16 December read
-docs/en/blog/yes999-saudi-vs-uae-checkout/index.html | 18 December 2026 | the end of a source-read range ("read between 16 and 18 December")
