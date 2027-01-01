@@ -542,5 +542,15 @@
   "alt": "YES999 دليل قائمة المفضلة في نون: حقيبة ونجمة وعلامة صح",
   "blurb": "أكتر من قائمة، والافتراضية، والمشاركة بالرابط",
   "card_alt": "YES999 the noon wishlist: a bag, a star and a check"
+ },
+ "noon-warranty-policy": {
+  "alt": "YES999 دليل ضمان المنتجات في نون: إيصال ولوحة وعلامة صح",
+  "blurb": "مين بيصلّح ومين بيدفع واللي مش مذكور",
+  "card_alt": "YES999 warranty guide for noon: a receipt, a clipboard and a check"
+ },
+ "noon-installation-service": {
+  "alt": "YES999 دليل خدمة التركيب في نون: غسالة وشاحنة وعلامة صح",
+  "blurb": "المؤهل، والفرق بين الإمارات والسعودية",
+  "card_alt": "YES999 installation guide for noon: a washing machine, a truck and a check"
  }
 }

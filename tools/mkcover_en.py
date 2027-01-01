@@ -5,6 +5,8 @@ import render4
 TITLES={
  'account-verification-otp':'The code is <em>the condition</em>',
  'noon-wishlist-how-to-use':'A list that <em>saves</em>',
+ 'noon-warranty-policy':'Who repairs, <em>and who pays</em>',
+ 'noon-installation-service':'<em>Installation</em>, not delivery',
  'noon-one-membership':'Is <em>noon One</em> worth it?',
  'namshi-bulk-orders-resale':'Bulk buying, <em>not here</em>',
  'noon-contactless-delivery':'Leave it at <em>the door</em>',
@@ -102,6 +104,8 @@ STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and t
 ICONS={
  'account-verification-otp':('phone','qmark','check'),
  'noon-wishlist-how-to-use':('bag','star','check'),
+ 'noon-warranty-policy':('receipt','clipboard','check'),
+ 'noon-installation-service':('washer','truck','check'),
  'noon-one-membership':('bankcard','truck','hourglass'),
  'namshi-bulk-orders-resale':('layers','cart','qmark'),
  'noon-contactless-delivery':('truck','pin','check'),

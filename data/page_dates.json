@@ -21,7 +21,7 @@
 },
 "/blog/": {
 "d": "2027-01-01",
-"h": "e57c12339e6f3f0dad4939c82c58a8879858a1a3f918c587acef8e05db4d293e"
+"h": "0390bc94990d3bef150204578d270743ad94a244e1beb0833d828248c973f33e"
 },
 "/blog/account-verification-otp/": {
 "d": "2026-12-31",
@@ -176,7 +176,7 @@
 "h": "1ae2462b72b21eefcd9aea3b7cd9760fd230d5560e35b47a2df162afc651ca69"
 },
 "/blog/namshi-shoe-prices/": {
-"d": "2026-12-31",
+"d": "2027-01-01",
 "h": "c8ee04567586e0cc552660d05dd3ae5bf8c2c1df84bfd42d75acd822b74ec0d2"
 },
 "/blog/namshi-shoes-buying-guide/": {
@@ -263,6 +263,10 @@
 "d": "2026-12-01",
 "h": "5ebc20c742397d88c11ec97bf4a7108456ab8ee6e221363100d4206f2d460505"
 },
+"/blog/noon-installation-service/": {
+"d": "2027-01-01",
+"h": "773dbee6906fa6331f03da3fc837add34238e69da5951b601f25afa84bebd6c6"
+},
 "/blog/noon-kids-toys-guide/": {
 "d": "2027-01-01",
 "h": "a11c3123b9a9121c2b35590497f1e4fac7c50349fbac73e1dbf87e2c4e07b740"
@@ -318,6 +322,10 @@
 "/blog/noon-vs-namshi/": {
 "d": "2026-12-01",
 "h": "c91330435007bc8db15fd918c873a2ecb7c7b5fa5e98081dcc06234e969b7632"
+},
+"/blog/noon-warranty-policy/": {
+"d": "2027-01-01",
+"h": "9aa497250d389af4c0a502dd9ccadc2ff1c6210dde367c06a7ecbfe5c0d100be"
 },
 "/blog/noon-white-friday-guide/": {
 "d": "2026-12-01",
@@ -421,7 +429,7 @@
 },
 "/en/blog/": {
 "d": "2027-01-01",
-"h": "20dbc8cd7cf0f9f91d8483171d9e30d409808848063c2e4a72cac0b447f844fb"
+"h": "a8c97c161531abe703c066ca949ba12350fc8954e97e6413422ef7d132cce2b7"
 },
 "/en/blog/account-verification-otp/": {
 "d": "2026-12-31",
@@ -576,7 +584,7 @@
 "h": "3ba8a730cb6d9a4ef14bf6fb41316f6c2bdb11c725fa25a01d2fb021ab4af22d"
 },
 "/en/blog/namshi-shoe-prices/": {
-"d": "2026-12-31",
+"d": "2027-01-01",
 "h": "4e638f1370df6e0e72cda95fb12d627fd7b995ef15b1ab5ed1d0160114a59291"
 },
 "/en/blog/namshi-shoes-buying-guide/": {
@@ -663,6 +671,10 @@
 "d": "2026-12-26",
 "h": "cc2d3f67c270c575b7536924dc33d7e289aa766b00b5bdb69a453f42a51edbf9"
 },
+"/en/blog/noon-installation-service/": {
+"d": "2027-01-01",
+"h": "e5fdc72377f63f837a183124cb82d304aee34379f3d6b2a053a74b64d831c093"
+},
 "/en/blog/noon-kids-toys-guide/": {
 "d": "2026-12-19",
 "h": "a6d6840f99e99e51217866678482b0ec3f4e7c34dad0e01c14dd531ef96f2279"
@@ -718,6 +730,10 @@
 "/en/blog/noon-vs-namshi/": {
 "d": "2026-12-13",
 "h": "833ed80a50d5864beb8b23288f867e38de46b14b294f67c22df59b9de6ca1727"
+},
+"/en/blog/noon-warranty-policy/": {
+"d": "2027-01-01",
+"h": "57b00c01b9728269024d75bea4a61f23c7c5fba491b727eca8314c1759105b01"
 },
 "/en/blog/noon-white-friday-guide/": {
 "d": "2026-12-13",
