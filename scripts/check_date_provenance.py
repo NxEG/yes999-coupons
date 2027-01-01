@@ -57,6 +57,12 @@ def sources_for(root, path, html=""):
             # had: the source of that change is the read record, not the article text.
             if "آخر قراءة" in html or "last read" in html.lower():
                 cands = cands + ["data/price-reads.json", "data/prices.json"]
+            # A guide article also renders a grid of other articles' cards. When another
+            # article's title changes, this page's text changes with it - the same rule the
+            # static pages already follow a few lines below. On 1 Jan 2027 four guides moved
+            # with the new lego title and the guard called that a claim nobody made.
+            if 'class="pc"' in html or 'class="pc-b"' in html:
+                cands = cands + ["content/articles", "content/en/articles"]
             return cands
     # Static and hub pages are rows in data/static.json; the home page is data/home.html.
     # build.py is the fallback only when nothing more specific exists: it is a source for
