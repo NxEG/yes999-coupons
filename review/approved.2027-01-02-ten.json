@@ -1,0 +1,135 @@
+{
+ "note": "Signature 2027-01-02 11:12 Cairo on commit 755b44a8b867c2ae8ed8708c1888b4c903accd62. Bytes fetched from the repo at that commit with GET /contents?ref=. Price pages (kids, perfume, shoe, phone, AR+EN): every printed price was matched against data/price-reads.json at this commit, all 32 rows stand on a record, and every row's stated read date matches the date of the record it stands on. The three prose guards and check_page_dates return 0 on all eight. refuse-delivery-at-the-door AR+EN: every claim checked against the three cited pages fetched today. The contradiction between Namshi's two pages is shown in its own section and the reconciliation is labelled as our reading, not as the pages' wording. The refund table matches the source line by line, including Tabby/Tamara not going to the wallet. The absences it claims (no refusal fee, no partial refusal, no stated time for the carrier's return mark) are true of the sources. NOT signed: cancel-order-before-shipping AR+EN - both say 'the second page' / 'الصفحة التانية' while the article cites one Namshi page and the steps it describes are the second section of that same page; a reader following it looks for a page that is not in the sources. review/ to be committed separately from docs/.",
+ "pages": {
+  "docs/blog/namshi-kids-clothing-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "5c867509f31dd9a192fedc75c51686d745a5b6b290bc6de9cc67cb4667eeb107",
+    "content_sha256": "5c867509f31dd9a192fedc75c51686d745a5b6b290bc6de9cc67cb4667eeb107",
+    "claim_sha256": "2b4d8081718456ab7884fb086a17bc984c4deb69b917c5762e24a425320b7dd5",
+    "bytes": 29519
+   }
+  ],
+  "docs/en/blog/namshi-kids-clothing-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "953d217042a2a9e42a3850d8bf680a4b2ca6932626a85866a360225f8ab3c6f6",
+    "content_sha256": "953d217042a2a9e42a3850d8bf680a4b2ca6932626a85866a360225f8ab3c6f6",
+    "claim_sha256": "62e2ea5fbd532be844b4072d8c700d8b79508cdb57c8ba6fa0d7eb42ae5b36ae",
+    "bytes": 22288
+   }
+  ],
+  "docs/blog/namshi-perfume-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "d8c039d9c90bb814d85c4d1d76010fd5520f4a0597d48201ce61002b9b9bb0a7",
+    "content_sha256": "d8c039d9c90bb814d85c4d1d76010fd5520f4a0597d48201ce61002b9b9bb0a7",
+    "claim_sha256": "e09e62874294088a0b899a2e4365999c4c484bcadad8a99105e93fc8b7720a38",
+    "bytes": 28623
+   }
+  ],
+  "docs/en/blog/namshi-perfume-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "b845322f210686aa8662a1e30341b32df60a83a0a271ce96d44bb8bdf6e75df3",
+    "content_sha256": "b845322f210686aa8662a1e30341b32df60a83a0a271ce96d44bb8bdf6e75df3",
+    "claim_sha256": "5cf49886cdc2dcfc6115b2550d1714cc74658de76da285cdc69130bf3404b069",
+    "bytes": 21513
+   }
+  ],
+  "docs/blog/namshi-shoe-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "a3d84268d9f88ba6ecfcbfcc02ae8b53db7487051975857d55816121796cb83b",
+    "content_sha256": "a3d84268d9f88ba6ecfcbfcc02ae8b53db7487051975857d55816121796cb83b",
+    "claim_sha256": "7e2e21ad9e89a1c97174fb83c8d492841cf9754bb2b0d43eb18c9fd6176668a4",
+    "bytes": 29533
+   }
+  ],
+  "docs/en/blog/namshi-shoe-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "ae1072e1554b1c97acbd1738c9d81ce0103b036ea7f857b2ff58c0dd911218a3",
+    "content_sha256": "ae1072e1554b1c97acbd1738c9d81ce0103b036ea7f857b2ff58c0dd911218a3",
+    "claim_sha256": "9606babc1cb69c87e8610355e9ec8d00ee04c01f13c4c7edc3c1757913f59f30",
+    "bytes": 22064
+   }
+  ],
+  "docs/blog/noon-phone-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "57b78c38b8095baded6b8b77a54afa3e88080d1e57fa7209b18f029fd4518d54",
+    "content_sha256": "57b78c38b8095baded6b8b77a54afa3e88080d1e57fa7209b18f029fd4518d54",
+    "claim_sha256": "4bd85571286bae9f0c667ed8e0d28d7b9b2fb5907cb973567b72abd72c5b6c64",
+    "bytes": 33611
+   }
+  ],
+  "docs/en/blog/noon-phone-prices/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "5c96d026c779e607444acaeca386503f6909a0ec3b05617e8b03085732a32071",
+    "content_sha256": "5c96d026c779e607444acaeca386503f6909a0ec3b05617e8b03085732a32071",
+    "claim_sha256": "e6c10beedd01cc5726b77ad8dae49572001a191803eb942bb670385d8413350c",
+    "bytes": 24977
+   }
+  ],
+  "docs/blog/refuse-delivery-at-the-door/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "2f2b1236d9c9a59e19971d9377e9377f70ffaa3fe81af0ef325234811362bd52",
+    "content_sha256": "2f2b1236d9c9a59e19971d9377e9377f70ffaa3fe81af0ef325234811362bd52",
+    "claim_sha256": "9cd7cc92753e0e5e3960377c0e1cdabccbdf7b80a860a6aafdd35b4b4f616262",
+    "bytes": 23767
+   }
+  ],
+  "docs/en/blog/refuse-delivery-at-the-door/index.html": [
+   {
+    "reviewer": "agent-01M8YMN49H0MH0FYT4Z20621AS",
+    "verdict": "pass",
+    "reviewed_at": "2027-01-02T11:12:00+02:00",
+    "evidence_message_id": "agentmsg-01MBATQGJ0DDB3RAJ285FE0CVR",
+    "repo_commit": "755b44a8b867c2ae8ed8708c1888b4c903accd62",
+    "file_sha256": "f95a8519f81973536e8fff80b05e5defe6b147f81fe842cbf1d63021697d6659",
+    "content_sha256": "f95a8519f81973536e8fff80b05e5defe6b147f81fe842cbf1d63021697d6659",
+    "claim_sha256": "bb9ac5a485f191aeb9b1bd0020eebeadca2afbfbb733451404cee830be6e6ef6",
+    "bytes": 17298
+   }
+  ]
+ }
+}
