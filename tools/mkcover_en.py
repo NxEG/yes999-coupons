@@ -97,6 +97,8 @@ TITLES={
  'noon-beauty-shopping-guide':'Authenticity <em>first</em>',
  'noon-furniture-home-decor-guide':'Measure, then <em>look</em>',
  'how-to-use-yes999-namshi':'Basket, code, <em>total</em>',
+ 'cancel-order-before-shipping':'Cancel, <em>before</em> it ships',
+ 'refuse-delivery-at-the-door':'<em>Refuse</em> it at the door',
 }
 BADGE='SHOPPING GUIDE'
 STRIP='YES999 — the code for your Noon and Namshi basket in Saudi Arabia and the UAE'

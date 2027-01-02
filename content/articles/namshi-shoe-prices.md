@@ -20,7 +20,7 @@ crumb: أسعار الأحذية في نمشي
 | السعر (درهم) | الفئة | قبل التخفيض كما تكتبه نمشي | الحذاء كما تكتبه نمشي | صفحة المنتج | آخر قراءة |
 |---|---|---|---|---|
 | 120 | «band» | 199 | Nike BLACK/WHITE-BLACK W NIKE VICTORI ONE SLIDE for Women | [افتح](https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/) | «readat» |
-| 86 | «band» | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) | «readat» |
+| 153 | «band» | 345 | Aldo Black Yesenia Single Strap Flat Sandals for Women | [افتح](https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/) | «readat» |
 | 163 | «band» | 259 | Skechers white light blue Go Walk Joy for Women | [افتح](https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/) | «readat» |
 | 168 | «band» | 259 | Adidas Galaxy 7 for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/) | «readat» |
 | 274 | «band» | 499 | Adidas Originals Handball Spezial for Men | [افتح](https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/) | «readat» |

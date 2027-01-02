@@ -9,7 +9,7 @@ alt: YES999 guide to kids clothing prices on Namshi: a kids t-shirt, a price tag
 blurb: Eight pieces, one read
 img: namshi-kids-clothing-prices-en
 ---
-Kids clothes are bought by the piece and settled by the size: a child outgrows the item faster than it wears out, so the cheap piece is no bargain if the size lasts two months. This page is a price read, not a ranking: we opened the page of each of eight pieces on the Namshi UAE store on «readdate», and read the winter puffer again on 31 December 2026, copying the price as the page writes it, with the link.
+Kids clothes are bought by the piece and settled by the size: a child outgrows the item faster than it wears out, so the cheap piece is no bargain if the size lasts two months. This page is a price read, not a ranking: we opened the page of each of eight pieces on the Namshi UAE store on «readdate», and read seven pieces again on 2 January 2027, copying the price as the page writes it, with the link.
 
 ## What the number in the table measures
 

@@ -1,9 +1,37 @@
 {
+ "account-verification-otp": {
+  "alt": "YES999 دليل كود التحقق في نون ونمشي: موبايل وعلامة سؤال وعلامة صح",
+  "blurb": "إمتى بيتبعت وليه الطلب مش بيتأكد من غيره",
+  "card_alt": "YES999 verification codes on noon and Namshi: a phone, a question mark and a check"
+ },
+ "app-or-website": {
+  "alt": "YES999 التطبيق أم الموقع: هاتف ومتصفح وبطاقة سعر",
+  "blurb": "أين يعمل الكود وأين تختلف الوسائل",
+  "card_alt": "التطبيق أم الموقع: هاتف ومتصفح",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "avoid-impulse-buying-online": {
   "alt": "YES999 دليل تجنب الشراء الاندفاعي: ساعة رملية وسلة تسوق وبطاقة سعر",
   "blurb": "قائمة الانتظار وحدود الميزانية قبل أن تضغط تأكيد الطلب",
   "card_alt": "دليل تجنب الشراء الاندفاعي: ساعة رملية وسلة تسوق وبطاقة سعر",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "buying-a-gift-without-size": {
+  "alt": "YES999 شراء هدية دون معرفة المقاس: صندوق هدية وبطاقة سعر وسهم استبدال",
+  "blurb": "قطعة قابلة للاستبدال أم بطاقة هدية؟ وكيف تحفظ حق الاستبدال",
+  "card_alt": "شراء هدية دون معرفة المقاس: صندوق هدية وسهم استبدال",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "cancel-order-before-shipping": {
+  "alt": "YES999 إلغاء الطلب قبل الشحن في نون ونمشي: لوحة طلب وسلة وساعة رملية",
+  "blurb": "الخطوات ومدة المعالجة وإمتى يبقى الإلغاء نهائي",
+  "card_alt": "YES999 cancellation guide: a clipboard, a cart and an hourglass"
+ },
+ "cancel-order-noon": {
+  "alt": "YES999 إلغاء الطلب في نون: سهم إرجاع وفاتورة وعلامة استفهام",
+  "blurb": "قبل التغليف وبعده، ولماذا لا يمكن التراجع",
+  "card_alt": "إلغاء الطلب في نون: سهم إرجاع وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "check-order-total-before-paying": {
   "alt": "YES999 أسهل طريقة لفحص إجمالي الطلب قبل الدفع في نون ونمشي: فاتورة وسلة وقسيمة",
@@ -15,6 +43,24 @@
   "alt": "YES999 أفضل طريقة لمقارنة منتجين قبل الشراء: ميزان بين جوال وحاسوب محمول",
   "blurb": "جدول بسيط للمواصفات والضمان والبائع والإجمالي",
   "card_alt": "أفضل طريقة لمقارنة منتجين قبل الشراء: ميزان بين جوال وحاسوب محمول",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "delivery-estimate-before-ordering": {
+  "alt": "YES999 موعد التوصيل قبل الدفع: تقويم وشاحنة وسلة",
+  "blurb": "كيف تقرأه في المتجرين",
+  "card_alt": "موعد التوصيل قبل الدفع: تقويم وشاحنة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "exchange-or-refund": {
+  "alt": "YES999 الاستبدال أم الاسترداد: سهمان متبادلان وفاتورة",
+  "blurb": "أيهما تطلب ولماذا، ومدد الاستبدال بحسب البلد",
+  "card_alt": "الاستبدال أم الاسترداد: سهمان متبادلان",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "free-delivery-threshold": {
+  "alt": "YES999 دليل التوصيل المجاني: شاحنة وسلة تسوق وفاتورة",
+  "blurb": "متى تكون إضافة صنف أوفر من دفع رسوم التوصيل",
+  "card_alt": "دليل التوصيل المجاني: شاحنة وسلة تسوق وفاتورة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "how-to-spot-a-real-discount": {
@@ -35,6 +81,24 @@
   "card_alt": "أسهل طريقة لتطبيق كود خصم نون من التطبيق والموقع: قسيمة وسلة وجوال",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "keep-at-my-door": {
+  "alt": "YES999 خدمة اتركه عند الباب في نمشي: باب وصورة وشاحنة",
+  "blurb": "مدفوع مقدمًا فقط، وصورة تُثبت",
+  "card_alt": "اتركه عند الباب: باب وصورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "missing-item": {
+  "alt": "YES999 طلب ناقص: صندوق مفتوح وقائمة وفاتورة",
+  "blurb": "افحص، تحقق من الشحنات، ثم اتصل",
+  "card_alt": "ناقص من الطلب: صندوق مفتوح وقائمة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "multiple-shipments": {
+  "alt": "YES999 شحنات متعددة لطلب واحد: ثلاث طرود وفاتورة",
+  "blurb": "لماذا تنقسم، ولماذا لا تتضاعف الرسوم",
+  "card_alt": "شحنات متعددة: ثلاث طرود",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "namshi-bags-accessories-guide": {
   "alt": "YES999 دليل الحقائب والإكسسوارات من نمشي: حقيبة يد وبطاقة سعر",
   "blurb": "الحجم والخامة وما يناسب استخدامك اليومي",
@@ -45,6 +109,17 @@
   "alt": "YES999 شراء العطور ومنتجات العناية من نمشي: زجاجة عطر وأحمر شفاه",
   "blurb": "كيف تقرأ الوصف والحجم قبل أن تختار عطراً",
   "card_alt": "شراء العطور ومنتجات العناية من نمشي: زجاجة عطر وأحمر شفاه",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-bulk-orders-resale": {
+  "alt": "YES999 دليل الشراء بالجملة في نمشي: طبقات وسلة وعلامة سؤال",
+  "blurb": "مفيش جملة، والسبب أوراق جمركية",
+  "card_alt": "YES999 bulk buying on Namshi: layers, a cart and a question mark"
+ },
+ "namshi-cancel-order": {
+  "alt": "YES999 إلغاء الطلب في نمشي: شحنة عائدة وفاتورة وبطاقة",
+  "blurb": "قبل الشحن وبعده، وإلى أين يعود المبلغ",
+  "card_alt": "إلغاء الطلب في نمشي: شحنة عائدة وفاتورة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "namshi-cash-on-delivery-fees": {
@@ -59,11 +134,45 @@
   "card_alt": "كيف يعمل الكاش باك في نمشي: فاتورة وتقويم وبطاقة رصيد",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "namshi-credit-after-return": {
+  "alt": "YES999 رصيد نمشي بعد الإرجاع: بطاقة رصيد وصندوق إرجاع وبطاقة بنكية",
+  "blurb": "متى يرجع كرصيد، وهل ينتهي، وكيف تطلب تحويله إلى بنكك",
+  "card_alt": "رصيد نمشي بعد الإرجاع: بطاقة رصيد وصندوق إرجاع وبطاقة بنكية",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-customer-service": {
+  "alt": "YES999 خدمة عملاء نمشي: سماعة هاتف وبريد وطلب",
+  "blurb": "الأرقام والبريد وخطوات المكالمة",
+  "card_alt": "خدمة عملاء نمشي: سماعة وبريد",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-exchange-process": {
+  "alt": "YES999 دليل الاستبدال في نمشي: قطعتان بسهم تبديل وشاحنة",
+  "blurb": "الخطوات والمدة لكل بلد وشروط القطعة",
+  "card_alt": "YES999 exchanging on Namshi: swap arrows and a van"
+ },
  "namshi-first-order-coupon-terms": {
   "alt": "YES999 شروط كوبون الطلب الأول في نمشي: قسيمة وهاتف وعلامة تحقق",
   "blurb": "ما تقوله صفحة الشروط عن التطبيق والحد الأدنى والاستخدام مرة واحدة",
   "card_alt": "شروط كوبون الطلب الأول في نمشي: قسيمة وهاتف وعلامة تحقق",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-gift-card-how-to-use": {
+  "alt": "YES999 بطاقة هدايا نمشي: بطاقة هدية ووسم سعر وسلة",
+  "blurb": "التحويل إلى رصيد، والاستخدام على أكثر من طلب",
+  "card_alt": "بطاقة هدايا نمشي: بطاقة هدية ووسم سعر وسلة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-global-shipping-fees": {
+  "alt": "YES999 الشحن الدولي في نمشي: شاحنة ووسم عالمي وفاتورة",
+  "blurb": "الرسم ومتى يصبح مجاناً، والتتبع بشريطين",
+  "card_alt": "الشحن الدولي في نمشي: شاحنة ووسم عالمي وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-id-for-customs": {
+  "alt": "YES999 دليل رقم الهوية للتخليص الجمركي في نمشي: لوح كتابة وعدسة وعلامة صح",
+  "blurb": "الاسم لازم يطابق الطلب، والطلب بيتطلب مرة واحدة",
+  "card_alt": "YES999 the ID request on Namshi: a clipboard, a magnifier and a check"
  },
  "namshi-kids-clothing-guide": {
   "alt": "YES999 ملابس الأطفال من نمشي: قميص صغير وشريط قياس لاختيار المقاس",
@@ -71,10 +180,40 @@
   "card_alt": "ملابس الأطفال من نمشي: قميص صغير وشريط قياس لاختيار المقاس",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "namshi-kids-clothing-prices": {
+  "alt": "YES999 أسعار ملابس الأطفال في نمشي: تيشيرت أطفال وبطاقة سعر وسلة",
+  "blurb": "ثماني قطع ومقاساتها",
+  "card_alt": "أسعار ملابس الأطفال في نمشي: تيشيرت وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "namshi-modest-fashion-guide": {
   "alt": "YES999 دليل الأزياء المحتشمة والعبايات من نمشي: فستان طويل على علاقة ملابس",
   "blurb": "الأقمشة والقصّات وما تفحصه قبل الدفع",
   "card_alt": "دليل الأزياء المحتشمة والعبايات من نمشي: فستان طويل على علاقة ملابس",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-order-tracking": {
+  "alt": "YES999 تتبع طلب نمشي: شريط حالات وشاحنة",
+  "blurb": "أربع حالات، وأين تتصرف",
+  "card_alt": "تتبع طلب نمشي: شريط حالات",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-payment-methods": {
+  "alt": "YES999 وسائل الدفع في نمشي: بطاقة بنكية وهاتف ودفع عند الاستلام",
+  "blurb": "الخيارات الخمسة التي تذكرها الصفحة، وشرط Apple Pay، وتعارض بين صفحتين",
+  "card_alt": "وسائل الدفع في نمشي: بطاقة بنكية وهاتف ودفع عند الاستلام",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-perfume-prices": {
+  "alt": "YES999 أسعار العطور في نمشي: زجاجة عطر وبطاقة سعر وسلة",
+  "blurb": "ثمانية عطور وسعر المليلتر",
+  "card_alt": "أسعار العطور في نمشي: زجاجة وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-priority-delivery-fees": {
+  "alt": "YES999 رسوم التوصيل السريع في نمشي: شاحنة وتقويم وفاتورة",
+  "blurb": "نفس اليوم واليوم التالي: الجدول والخطوات",
+  "card_alt": "رسوم التوصيل السريع في نمشي: شاحنة وتقويم وفاتورة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "namshi-returns-exchange-tips": {
@@ -87,6 +226,12 @@
   "alt": "YES999 مواسم التخفيضات في نمشي: بطاقة سعر وتقويم وقميص",
   "blurb": "كيف تفرق بين العرض الحقيقي والسعر المشطوب",
   "card_alt": "مواسم التخفيضات في نمشي: بطاقة سعر وتقويم وقميص",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "namshi-shoe-prices": {
+  "alt": "YES999 أسعار الأحذية في نمشي: حذاء وبطاقة سعر وسلة",
+  "blurb": "ثمانية موديلات بالدرهم ولينك كل واحد",
+  "card_alt": "أسعار الأحذية في نمشي: حذاء وبطاقة سعر",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "namshi-shoes-buying-guide": {
@@ -107,16 +252,57 @@
   "card_alt": "الملابس الرياضية من نمشي: دمبل وساعة إيقاف وقميص وحذاء",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "non-returnable-items": {
+  "alt": "YES999 دليل المنتجات غير القابلة للإرجاع: سهم إرجاع وعلامة استفهام وفاتورة",
+  "blurb": "اعرف قبل الدفع ما لا يمكن إرجاعه",
+  "card_alt": "المنتجات غير القابلة للإرجاع: سهم إرجاع وعلامة استفهام",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "noon-beauty-shopping-guide": {
   "alt": "YES999 التسوق للجمال والعناية من نون: أحمر شفاه وعلبة بودرة وزجاجة عطر",
   "blurb": "قراءة المكونات وتاريخ الإنتاج واسم البائع",
   "card_alt": "التسوق للجمال والعناية من نون: أحمر شفاه وعلبة بودرة وزجاجة عطر",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "noon-cash-on-delivery": {
+  "alt": "YES999 رسوم الدفع عند الاستلام في نون: شاحنة توصيل وفاتورة وبطاقة بنكية",
+  "blurb": "الرسوم في السعودية والإمارات، وسقف قيمة الطلب، ومتى يغيب الخيار",
+  "card_alt": "رسوم الدفع عند الاستلام في نون: شاحنة توصيل وفاتورة وبطاقة بنكية",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-collect-lockers": {
+  "alt": "YES999 خزائن نون كولكت: خزانة وكود وموقع",
+  "blurb": "كود PIN وخمسة أيام فقط",
+  "card_alt": "خزائن نون كولكت: خزانة وكود",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-contactless-delivery": {
+  "alt": "YES999 دليل التوصيل من غير استلام في نون: شاحنة ودبوس مكان وعلامة صح",
+  "blurb": "الدفع مقدّم شرط واحد، والخدمة مجانية",
+  "card_alt": "YES999 contactless delivery on noon: a van, a pin and a check"
+ },
  "noon-coupon-cashback-credits": {
   "alt": "YES999 كاش باك الكوبون في نون: بطاقة رصيد وتقويم وعلامة تحقق",
   "blurb": "أين تتابعه، ومتى يضاف، ولماذا لا يحول إلى حسابك البنكي",
   "card_alt": "كاش باك الكوبون في نون: بطاقة رصيد وتقويم وعلامة تحقق",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-credits-expiry": {
+  "alt": "YES999 أرصدة نون والانتهاء: محفظة وساعة",
+  "blurb": "أين تراها ومتى تنتهي",
+  "card_alt": "أرصدة نون: محفظة وساعة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-credits-withdrawal": {
+  "alt": "YES999 سحب أرصدة نون: محفظة وتحويل بنكي",
+  "blurb": "الخطوات والحدود",
+  "card_alt": "سحب أرصدة نون: محفظة وتحويل",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-customer-service": {
+  "alt": "YES999 خدمة عملاء نون: شاشة حساب وزر مساعدة وبريد",
+  "blurb": "كيف تصل وماذا تجهّز",
+  "card_alt": "خدمة عملاء نون: حساب وزر مساعدة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "noon-electronics-buying-guide": {
@@ -125,10 +311,22 @@
   "card_alt": "شراء الإلكترونيات من نون: حاسوب محمول وجوال وقائمة فحص",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "noon-express-delivery": {
+  "alt": "YES999 توصيل نون السريع: شاحنة وشارة سريعة وطلب",
+  "blurb": "الشارة والخيار والفرق",
+  "card_alt": "توصيل نون السريع: شاحنة وشارة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "noon-furniture-home-decor-guide": {
   "alt": "YES999 شراء الأثاث والديكور من نون: أريكة وشريط قياس وشاحنة توصيل",
   "blurb": "القياسات والتجميع وتوافق القطع مع بيتك",
   "card_alt": "شراء الأثاث والديكور من نون: أريكة وشريط قياس وشاحنة توصيل",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-gift-card-how-to-use": {
+  "alt": "YES999 استخدام بطاقة هدايا نون: بطاقة ورمز ورصيد",
+  "blurb": "الخطوات والشروط",
+  "card_alt": "بطاقة هدايا نون: بطاقة ورمز",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "noon-gift-shopping-guide": {
@@ -136,6 +334,17 @@
   "blurb": "اختيار هدية مناسبة دون إنفاق زائد",
   "card_alt": "اختيار هدية من نون: علبة هدية وبطاقة هدايا",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-global-store-import-fees": {
+  "alt": "YES999 المتجر العالمي في نون: واجهة متجر وفاتورة استيراد",
+  "blurb": "أربعة بنود في التكلفة، ورسوم استيراد، وإلغاء قبل الشحن",
+  "card_alt": "المتجر العالمي في نون: واجهة متجر وفاتورة استيراد",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-global-store-return": {
+  "alt": "YES999 دليل إرجاع المتجر العالمي في نون: متجر وشاحنة عائدة",
+  "blurb": "15 يوماً وثلاث مراحل حتى يعود المبلغ",
+  "card_alt": "YES999 returning a Global Store item: a store and a van"
  },
  "noon-grocery-saving-tips": {
   "alt": "YES999 توفير مشتريات البقالة من نون: سلة مشتريات وفاتورة",
@@ -149,10 +358,21 @@
   "card_alt": "شراء الأجهزة المنزلية من نون: غسالة وميزان مقارنة وقائمة فحص",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "noon-installation-service": {
+  "alt": "YES999 دليل خدمة التركيب في نون: غسالة وشاحنة وعلامة صح",
+  "blurb": "المؤهل، والفرق بين الإمارات والسعودية",
+  "card_alt": "YES999 installation guide for noon: a washing machine, a truck and a check"
+ },
  "noon-kids-toys-guide": {
   "alt": "YES999 اختيار ألعاب الأطفال من نون: مكعبات وقائمة فحص للعمر والسلامة",
   "blurb": "العمر المناسب وجودة اللعبة قبل الشراء",
   "card_alt": "اختيار ألعاب الأطفال من نون: مكعبات وقائمة فحص للعمر والسلامة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-lego-prices": {
+  "alt": "YES999 أسعار الليغو في نون: مكعبات وبطاقة سعر وسلة",
+  "blurb": "ثمانية أطقم وسعر القطعة",
+  "card_alt": "أسعار الليغو في نون: مكعبات وبطاقة سعر",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "noon-mobile-phones-buying-guide": {
@@ -167,10 +387,39 @@
   "card_alt": "كود خصم نون للعميل الجديد: قسيمة وعلامة استفهام عن أول طلب",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\">اختر المتجر</a>"
  },
+ "noon-one-membership": {
+  "alt": "YES999 دليل عضوية نون One: بطاقة وشاحنة وساعة رملية",
+  "blurb": "الحد الأدنى لكل خدمة، وإمتى تلغي قبل التجديد",
+  "card_alt": "YES999 noon One membership: a card, a van and an hourglass"
+ },
+ "noon-order-tracking-statuses": {
+  "alt": "YES999 تتبع الطلب في نون: شاحنة وخريطة وحالة طلب",
+  "blurb": "معنى كل حالة، ونافذة الخزانة خمسة أيام",
+  "card_alt": "تتبع الطلب في نون: شاحنة وخريطة وحالة طلب",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "noon-orders-delivery-returns-tips": {
   "alt": "YES999 متابعة طلبات نون: شاحنة توصيل وصندوق إرجاع وفاتورة",
   "blurb": "ما تتابعه بعد الضغط على تأكيد الطلب",
   "card_alt": "متابعة طلبات نون: شاحنة توصيل وصندوق إرجاع وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-payment-methods": {
+  "alt": "YES999 طرق الدفع في نون: بطاقة ومحفظة ونقد",
+  "blurb": "البطاقة والمحفظة والاستلام",
+  "card_alt": "طرق الدفع في نون: بطاقة ومحفظة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-phone-prices": {
+  "alt": "YES999 أسعار الجوالات في نون: جوال وبطاقة سعر وسلة",
+  "blurb": "ثمانية موديلات وسعر كل واحد",
+  "card_alt": "أسعار الجوالات في نون: جوال وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-refunds-where-money-goes": {
+  "alt": "YES999 استرداد المبلغ في نون: فاتورة وبطاقة بنكية وصندوق إرجاع",
+  "blurb": "إلى أين يعود المبلغ حسب طريقة الدفع، ومتى يكون جزئياً",
+  "card_alt": "استرداد المبلغ في نون: فاتورة وبطاقة بنكية وصندوق إرجاع",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
  "noon-seller-types-explained": {
@@ -179,17 +428,80 @@
   "card_alt": "أنواع البائعين في نون: واجهة متجر وبطاقة سعر وقائمة فحص",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "noon-small-appliance-prices": {
+  "alt": "YES999 أسعار الأجهزة المنزلية الصغيرة في نون: غسالة وبطاقة سعر وسلة",
+  "blurb": "ثمانية أجهزة من فيليبس",
+  "card_alt": "أسعار الأجهزة المنزلية الصغيرة في نون: غسالة وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-tamper-proof-seal": {
+  "alt": "YES999 ختم السلامة في نون: ملصق على صندوق وعلامة تحقق",
+  "blurb": "افحص الختم قبل الاستلام، ولا تكسره قبل أن تقرر",
+  "card_alt": "ختم السلامة في نون: ملصق على صندوق وعلامة تحقق",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "noon-vs-namshi": {
   "alt": "YES999 مقارنة نون ونمشي: ميزان بين سلة تسوق وقميص",
   "blurb": "أيهما أنسب لمشترياتك حسب نوع الطلب",
   "card_alt": "مقارنة نون ونمشي: ميزان بين سلة تسوق وقميص",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "noon-warranty-policy": {
+  "alt": "YES999 دليل ضمان المنتجات في نون: إيصال ولوحة وعلامة صح",
+  "blurb": "مين بيصلّح ومين بيدفع واللي مش مذكور",
+  "card_alt": "YES999 warranty guide for noon: a receipt, a clipboard and a check"
+ },
  "noon-white-friday-guide": {
   "alt": "YES999 أفضل خطة لمواسم التخفيضات والجمعة البيضاء في نون: بطاقة سعر وتقويم وسلة",
   "blurb": "كيف تستعد لموسم التخفيضات دون اندفاع",
   "card_alt": "أفضل خطة لمواسم التخفيضات والجمعة البيضاء في نون: بطاقة سعر وتقويم وسلة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "noon-wishlist-how-to-use": {
+  "alt": "YES999 دليل قائمة المفضلة في نون: حقيبة ونجمة وعلامة صح",
+  "blurb": "أكتر من قائمة، والافتراضية، والمشاركة بالرابط",
+  "card_alt": "YES999 the noon wishlist: a bag, a star and a check"
+ },
+ "offer-terms-minimum-order-max-discount": {
+  "alt": "YES999 شروط كود الخصم: لوحة شروط وبطاقة سعر وعلامة استفهام",
+  "blurb": "الحد الأدنى للطلب والسقف والاستثناءات: كيف تقرأها قبل أن تلصق الكود",
+  "card_alt": "شروط كود الخصم: لوحة شروط وبطاقة سعر وعلامة استفهام",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "order-cancelled-by-store": {
+  "alt": "YES999 المتجر ألغى طلبك: شحنة عائدة وفاتورة وعلامة سؤال",
+  "blurb": "الأسباب وأين يعود المبلغ",
+  "card_alt": "المتجر ألغى طلبك: شحنة وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "order-invoice": {
+  "alt": "YES999 فاتورة الطلب: ورقة وفاتورة رقمية وقلم",
+  "blurb": "متى تظهر، وكيف تنزّلها",
+  "card_alt": "فاتورة الطلب: ورقة رقمية",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "payment-declined-at-checkout": {
+  "alt": "YES999 البطاقة اترفضت عند الدفع: بطاقة وسلة وعلامة سؤال",
+  "blurb": "الأسباب وترتيب الخطوات",
+  "card_alt": "البطاقة اترفضت عند الدفع: بطاقة وسلة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "pickup-points": {
+  "alt": "YES999 دليل الاستلام من نقطة استلام: دبوس موقع وفاتورة وعلامة استفهام",
+  "blurb": "خمسة أيام، كود، وماذا يحدث بعدها",
+  "card_alt": "الاستلام من نقطة استلام: دبوس موقع وفاتورة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "reading-product-reviews": {
+  "alt": "YES999 دليل قراءة تقييمات المنتج: نجمة وعدسة مكبرة وعلامة استفهام",
+  "blurb": "أي جزء من التقييم يفيد وأي جزء يضللك",
+  "card_alt": "قراءة تقييمات المنتج: نجمة وعدسة مكبرة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "refuse-delivery-at-the-door": {
+  "alt": "YES999 رفض الشحنة عند الباب: شاحنة ومرتجع وبطاقة بنك",
+  "blurb": "إمتى ينفع وفلوسك ترجع فين",
+  "card_alt": "YES999 refusing delivery guide: a truck, a return box and a bank card"
  },
  "smart-shopping-checklist": {
   "alt": "YES999 قائمة التسوق الذكي قبل كل طلب من نون ونمشي: قائمة فحص وسلة وفاتورة",
@@ -209,6 +521,30 @@
   "card_alt": "كتابة كود الخصم أم لصقه: خانة إدخال بمؤشر وقسيمة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
  },
+ "unit-price-comparison": {
+  "alt": "YES999 مقارنة سعر الوحدة: ميزان وبطاقة سعر وعدسة مكبرة",
+  "blurb": "اقسم السعر على الكمية لتعرف أي عبوة أرخص فعلاً",
+  "card_alt": "مقارنة سعر الوحدة: ميزان وبطاقة سعر وعدسة مكبرة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "update-delivery-address": {
+  "alt": "YES999 تعديل عنوان التوصيل: دبوس موقع وشاحنة وعلامة صح",
+  "blurb": "متى يسمح المتجر ومتى يتأخر التسليم",
+  "card_alt": "تعديل عنوان التوصيل: دبوس موقع وشاحنة",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "warranty-and-after-sales": {
+  "alt": "YES999 دليل الضمان وخدمة ما بعد البيع: فاتورة وبطاقة سعر ولوحة تحقق",
+  "blurb": "ما تحتفظ به قبل أن تحتاجه",
+  "card_alt": "الضمان وخدمة ما بعد البيع: فاتورة ولوحة تحقق",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
+ "when-to-wait-or-buy": {
+  "alt": "YES999 متى تنتظر ومتى تشتري: ساعة رملية وبطاقة سعر وسلة",
+  "blurb": "قرار التوقيت قبل قرار الشراء",
+  "card_alt": "تنتظر أم تشتري الآن: ساعة رملية وبطاقة سعر",
+  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
+ },
  "why-discount-code-not-working": {
   "alt": "YES999 أسباب رفض كود الخصم في نون ونمشي: قسيمة بعلامة خطأ وقائمة فحص",
   "blurb": "أسباب شائعة والحل العملي لكل سبب",
@@ -226,331 +562,5 @@
   "blurb": "ما الذي يتغير بين بلد المتجر والعنوان والعملة",
   "card_alt": "الدفع في السعودية والإمارات: دبوس موقع وسهمان متبادلان وفاتورة",
   "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-cash-on-delivery": {
-  "alt": "YES999 رسوم الدفع عند الاستلام في نون: شاحنة توصيل وفاتورة وبطاقة بنكية",
-  "blurb": "الرسوم في السعودية والإمارات، وسقف قيمة الطلب، ومتى يغيب الخيار",
-  "card_alt": "رسوم الدفع عند الاستلام في نون: شاحنة توصيل وفاتورة وبطاقة بنكية",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-payment-methods": {
-  "alt": "YES999 وسائل الدفع في نمشي: بطاقة بنكية وهاتف ودفع عند الاستلام",
-  "blurb": "الخيارات الخمسة التي تذكرها الصفحة، وشرط Apple Pay، وتعارض بين صفحتين",
-  "card_alt": "وسائل الدفع في نمشي: بطاقة بنكية وهاتف ودفع عند الاستلام",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-refunds-where-money-goes": {
-  "alt": "YES999 استرداد المبلغ في نون: فاتورة وبطاقة بنكية وصندوق إرجاع",
-  "blurb": "إلى أين يعود المبلغ حسب طريقة الدفع، ومتى يكون جزئياً",
-  "card_alt": "استرداد المبلغ في نون: فاتورة وبطاقة بنكية وصندوق إرجاع",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-credit-after-return": {
-  "alt": "YES999 رصيد نمشي بعد الإرجاع: بطاقة رصيد وصندوق إرجاع وبطاقة بنكية",
-  "blurb": "متى يرجع كرصيد، وهل ينتهي، وكيف تطلب تحويله إلى بنكك",
-  "card_alt": "رصيد نمشي بعد الإرجاع: بطاقة رصيد وصندوق إرجاع وبطاقة بنكية",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-order-tracking-statuses": {
-  "alt": "YES999 تتبع الطلب في نون: شاحنة وخريطة وحالة طلب",
-  "blurb": "معنى كل حالة، ونافذة الخزانة خمسة أيام",
-  "card_alt": "تتبع الطلب في نون: شاحنة وخريطة وحالة طلب",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-priority-delivery-fees": {
-  "alt": "YES999 رسوم التوصيل السريع في نمشي: شاحنة وتقويم وفاتورة",
-  "blurb": "نفس اليوم واليوم التالي: الجدول والخطوات",
-  "card_alt": "رسوم التوصيل السريع في نمشي: شاحنة وتقويم وفاتورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-global-shipping-fees": {
-  "alt": "YES999 الشحن الدولي في نمشي: شاحنة ووسم عالمي وفاتورة",
-  "blurb": "الرسم ومتى يصبح مجاناً، والتتبع بشريطين",
-  "card_alt": "الشحن الدولي في نمشي: شاحنة ووسم عالمي وفاتورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-global-store-import-fees": {
-  "alt": "YES999 المتجر العالمي في نون: واجهة متجر وفاتورة استيراد",
-  "blurb": "أربعة بنود في التكلفة، ورسوم استيراد، وإلغاء قبل الشحن",
-  "card_alt": "المتجر العالمي في نون: واجهة متجر وفاتورة استيراد",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-gift-card-how-to-use": {
-  "alt": "YES999 بطاقة هدايا نمشي: بطاقة هدية ووسم سعر وسلة",
-  "blurb": "التحويل إلى رصيد، والاستخدام على أكثر من طلب",
-  "card_alt": "بطاقة هدايا نمشي: بطاقة هدية ووسم سعر وسلة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-tamper-proof-seal": {
-  "alt": "YES999 ختم السلامة في نون: ملصق على صندوق وعلامة تحقق",
-  "blurb": "افحص الختم قبل الاستلام، ولا تكسره قبل أن تقرر",
-  "card_alt": "ختم السلامة في نون: ملصق على صندوق وعلامة تحقق",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "offer-terms-minimum-order-max-discount": {
-  "alt": "YES999 شروط كود الخصم: لوحة شروط وبطاقة سعر وعلامة استفهام",
-  "blurb": "الحد الأدنى للطلب والسقف والاستثناءات: كيف تقرأها قبل أن تلصق الكود",
-  "card_alt": "شروط كود الخصم: لوحة شروط وبطاقة سعر وعلامة استفهام",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "unit-price-comparison": {
-  "alt": "YES999 مقارنة سعر الوحدة: ميزان وبطاقة سعر وعدسة مكبرة",
-  "blurb": "اقسم السعر على الكمية لتعرف أي عبوة أرخص فعلاً",
-  "card_alt": "مقارنة سعر الوحدة: ميزان وبطاقة سعر وعدسة مكبرة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "free-delivery-threshold": {
-  "alt": "YES999 دليل التوصيل المجاني: شاحنة وسلة تسوق وفاتورة",
-  "blurb": "متى تكون إضافة صنف أوفر من دفع رسوم التوصيل",
-  "card_alt": "دليل التوصيل المجاني: شاحنة وسلة تسوق وفاتورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "buying-a-gift-without-size": {
-  "alt": "YES999 شراء هدية دون معرفة المقاس: صندوق هدية وبطاقة سعر وسهم استبدال",
-  "blurb": "قطعة قابلة للاستبدال أم بطاقة هدية؟ وكيف تحفظ حق الاستبدال",
-  "card_alt": "شراء هدية دون معرفة المقاس: صندوق هدية وسهم استبدال",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "reading-product-reviews": {
-  "alt": "YES999 دليل قراءة تقييمات المنتج: نجمة وعدسة مكبرة وعلامة استفهام",
-  "blurb": "أي جزء من التقييم يفيد وأي جزء يضللك",
-  "card_alt": "قراءة تقييمات المنتج: نجمة وعدسة مكبرة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "when-to-wait-or-buy": {
-  "alt": "YES999 متى تنتظر ومتى تشتري: ساعة رملية وبطاقة سعر وسلة",
-  "blurb": "قرار التوقيت قبل قرار الشراء",
-  "card_alt": "تنتظر أم تشتري الآن: ساعة رملية وبطاقة سعر",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "non-returnable-items": {
-  "alt": "YES999 دليل المنتجات غير القابلة للإرجاع: سهم إرجاع وعلامة استفهام وفاتورة",
-  "blurb": "اعرف قبل الدفع ما لا يمكن إرجاعه",
-  "card_alt": "المنتجات غير القابلة للإرجاع: سهم إرجاع وعلامة استفهام",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "warranty-and-after-sales": {
-  "alt": "YES999 دليل الضمان وخدمة ما بعد البيع: فاتورة وبطاقة سعر ولوحة تحقق",
-  "blurb": "ما تحتفظ به قبل أن تحتاجه",
-  "card_alt": "الضمان وخدمة ما بعد البيع: فاتورة ولوحة تحقق",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "exchange-or-refund": {
-  "alt": "YES999 الاستبدال أم الاسترداد: سهمان متبادلان وفاتورة",
-  "blurb": "أيهما تطلب ولماذا، ومدد الاستبدال بحسب البلد",
-  "card_alt": "الاستبدال أم الاسترداد: سهمان متبادلان",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "cancel-order-noon": {
-  "alt": "YES999 إلغاء الطلب في نون: سهم إرجاع وفاتورة وعلامة استفهام",
-  "blurb": "قبل التغليف وبعده، ولماذا لا يمكن التراجع",
-  "card_alt": "إلغاء الطلب في نون: سهم إرجاع وفاتورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "pickup-points": {
-  "alt": "YES999 دليل الاستلام من نقطة استلام: دبوس موقع وفاتورة وعلامة استفهام",
-  "blurb": "خمسة أيام، كود، وماذا يحدث بعدها",
-  "card_alt": "الاستلام من نقطة استلام: دبوس موقع وفاتورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "app-or-website": {
-  "alt": "YES999 التطبيق أم الموقع: هاتف ومتصفح وبطاقة سعر",
-  "blurb": "أين يعمل الكود وأين تختلف الوسائل",
-  "card_alt": "التطبيق أم الموقع: هاتف ومتصفح",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-cancel-order": {
-  "alt": "YES999 إلغاء الطلب في نمشي: شحنة عائدة وفاتورة وبطاقة",
-  "blurb": "قبل الشحن وبعده، وإلى أين يعود المبلغ",
-  "card_alt": "إلغاء الطلب في نمشي: شحنة عائدة وفاتورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "update-delivery-address": {
-  "alt": "YES999 تعديل عنوان التوصيل: دبوس موقع وشاحنة وعلامة صح",
-  "blurb": "متى يسمح المتجر ومتى يتأخر التسليم",
-  "card_alt": "تعديل عنوان التوصيل: دبوس موقع وشاحنة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "missing-item": {
-  "alt": "YES999 طلب ناقص: صندوق مفتوح وقائمة وفاتورة",
-  "blurb": "افحص، تحقق من الشحنات، ثم اتصل",
-  "card_alt": "ناقص من الطلب: صندوق مفتوح وقائمة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "keep-at-my-door": {
-  "alt": "YES999 خدمة اتركه عند الباب في نمشي: باب وصورة وشاحنة",
-  "blurb": "مدفوع مقدمًا فقط، وصورة تُثبت",
-  "card_alt": "اتركه عند الباب: باب وصورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "multiple-shipments": {
-  "alt": "YES999 شحنات متعددة لطلب واحد: ثلاث طرود وفاتورة",
-  "blurb": "لماذا تنقسم، ولماذا لا تتضاعف الرسوم",
-  "card_alt": "شحنات متعددة: ثلاث طرود",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "order-invoice": {
-  "alt": "YES999 فاتورة الطلب: ورقة وفاتورة رقمية وقلم",
-  "blurb": "متى تظهر، وكيف تنزّلها",
-  "card_alt": "فاتورة الطلب: ورقة رقمية",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-collect-lockers": {
-  "alt": "YES999 خزائن نون كولكت: خزانة وكود وموقع",
-  "blurb": "كود PIN وخمسة أيام فقط",
-  "card_alt": "خزائن نون كولكت: خزانة وكود",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-order-tracking": {
-  "alt": "YES999 تتبع طلب نمشي: شريط حالات وشاحنة",
-  "blurb": "أربع حالات، وأين تتصرف",
-  "card_alt": "تتبع طلب نمشي: شريط حالات",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-phone-prices": {
-  "alt": "YES999 أسعار الجوالات في نون: جوال وبطاقة سعر وسلة",
-  "blurb": "ثمانية موديلات وسعر كل واحد",
-  "card_alt": "أسعار الجوالات في نون: جوال وبطاقة سعر",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-shoe-prices": {
-  "alt": "YES999 أسعار الأحذية في نمشي: حذاء وبطاقة سعر وسلة",
-  "blurb": "ثمانية موديلات بالدرهم ولينك كل واحد",
-  "card_alt": "أسعار الأحذية في نمشي: حذاء وبطاقة سعر",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-lego-prices": {
-  "alt": "YES999 أسعار الليغو في نون: مكعبات وبطاقة سعر وسلة",
-  "blurb": "ثمانية أطقم وسعر القطعة",
-  "card_alt": "أسعار الليغو في نون: مكعبات وبطاقة سعر",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-perfume-prices": {
-  "alt": "YES999 أسعار العطور في نمشي: زجاجة عطر وبطاقة سعر وسلة",
-  "blurb": "ثمانية عطور وسعر المليلتر",
-  "card_alt": "أسعار العطور في نمشي: زجاجة وبطاقة سعر",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-small-appliance-prices": {
-  "alt": "YES999 أسعار الأجهزة المنزلية الصغيرة في نون: غسالة وبطاقة سعر وسلة",
-  "blurb": "ثمانية أجهزة من فيليبس",
-  "card_alt": "أسعار الأجهزة المنزلية الصغيرة في نون: غسالة وبطاقة سعر",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-kids-clothing-prices": {
-  "alt": "YES999 أسعار ملابس الأطفال في نمشي: تيشيرت أطفال وبطاقة سعر وسلة",
-  "blurb": "ثماني قطع ومقاساتها",
-  "card_alt": "أسعار ملابس الأطفال في نمشي: تيشيرت وبطاقة سعر",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "order-cancelled-by-store": {
-  "alt": "YES999 المتجر ألغى طلبك: شحنة عائدة وفاتورة وعلامة سؤال",
-  "blurb": "الأسباب وأين يعود المبلغ",
-  "card_alt": "المتجر ألغى طلبك: شحنة وفاتورة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "payment-declined-at-checkout": {
-  "alt": "YES999 البطاقة اترفضت عند الدفع: بطاقة وسلة وعلامة سؤال",
-  "blurb": "الأسباب وترتيب الخطوات",
-  "card_alt": "البطاقة اترفضت عند الدفع: بطاقة وسلة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-customer-service": {
-  "alt": "YES999 خدمة عملاء نمشي: سماعة هاتف وبريد وطلب",
-  "blurb": "الأرقام والبريد وخطوات المكالمة",
-  "card_alt": "خدمة عملاء نمشي: سماعة وبريد",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/namshi-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-customer-service": {
-  "alt": "YES999 خدمة عملاء نون: شاشة حساب وزر مساعدة وبريد",
-  "blurb": "كيف تصل وماذا تجهّز",
-  "card_alt": "خدمة عملاء نون: حساب وزر مساعدة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-express-delivery": {
-  "alt": "YES999 توصيل نون السريع: شاحنة وشارة سريعة وطلب",
-  "blurb": "الشارة والخيار والفرق",
-  "card_alt": "توصيل نون السريع: شاحنة وشارة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "delivery-estimate-before-ordering": {
-  "alt": "YES999 موعد التوصيل قبل الدفع: تقويم وشاحنة وسلة",
-  "blurb": "كيف تقرأه في المتجرين",
-  "card_alt": "موعد التوصيل قبل الدفع: تقويم وشاحنة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/#stores\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-payment-methods": {
-  "alt": "YES999 طرق الدفع في نون: بطاقة ومحفظة ونقد",
-  "blurb": "البطاقة والمحفظة والاستلام",
-  "card_alt": "طرق الدفع في نون: بطاقة ومحفظة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-credits-withdrawal": {
-  "alt": "YES999 سحب أرصدة نون: محفظة وتحويل بنكي",
-  "blurb": "الخطوات والحدود",
-  "card_alt": "سحب أرصدة نون: محفظة وتحويل",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-gift-card-how-to-use": {
-  "alt": "YES999 استخدام بطاقة هدايا نون: بطاقة ورمز ورصيد",
-  "blurb": "الخطوات والشروط",
-  "card_alt": "بطاقة هدايا نون: بطاقة ورمز",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "noon-credits-expiry": {
-  "alt": "YES999 أرصدة نون والانتهاء: محفظة وساعة",
-  "blurb": "أين تراها ومتى تنتهي",
-  "card_alt": "أرصدة نون: محفظة وساعة",
-  "sbar": "<a class=\"btn ghost\" href=\"{{B}}/noon-sa/\" rel=\"nofollow noopener\">افتح المتجر</a>"
- },
- "namshi-exchange-process": {
-  "alt": "YES999 دليل الاستبدال في نمشي: قطعتان بسهم تبديل وشاحنة",
-  "blurb": "الخطوات والمدة لكل بلد وشروط القطعة",
-  "card_alt": "YES999 exchanging on Namshi: swap arrows and a van"
- },
- "noon-global-store-return": {
-  "alt": "YES999 دليل إرجاع المتجر العالمي في نون: متجر وشاحنة عائدة",
-  "blurb": "15 يوماً وثلاث مراحل حتى يعود المبلغ",
-  "card_alt": "YES999 returning a Global Store item: a store and a van"
- },
- "noon-contactless-delivery": {
-  "alt": "YES999 دليل التوصيل من غير استلام في نون: شاحنة ودبوس مكان وعلامة صح",
-  "blurb": "الدفع مقدّم شرط واحد، والخدمة مجانية",
-  "card_alt": "YES999 contactless delivery on noon: a van, a pin and a check"
- },
- "namshi-id-for-customs": {
-  "alt": "YES999 دليل رقم الهوية للتخليص الجمركي في نمشي: لوح كتابة وعدسة وعلامة صح",
-  "blurb": "الاسم لازم يطابق الطلب، والطلب بيتطلب مرة واحدة",
-  "card_alt": "YES999 the ID request on Namshi: a clipboard, a magnifier and a check"
- },
- "noon-one-membership": {
-  "alt": "YES999 دليل عضوية نون One: بطاقة وشاحنة وساعة رملية",
-  "blurb": "الحد الأدنى لكل خدمة، وإمتى تلغي قبل التجديد",
-  "card_alt": "YES999 noon One membership: a card, a van and an hourglass"
- },
- "namshi-bulk-orders-resale": {
-  "alt": "YES999 دليل الشراء بالجملة في نمشي: طبقات وسلة وعلامة سؤال",
-  "blurb": "مفيش جملة، والسبب أوراق جمركية",
-  "card_alt": "YES999 bulk buying on Namshi: layers, a cart and a question mark"
- },
- "account-verification-otp": {
-  "alt": "YES999 دليل كود التحقق في نون ونمشي: موبايل وعلامة سؤال وعلامة صح",
-  "blurb": "إمتى بيتبعت وليه الطلب مش بيتأكد من غيره",
-  "card_alt": "YES999 verification codes on noon and Namshi: a phone, a question mark and a check"
- },
- "noon-wishlist-how-to-use": {
-  "alt": "YES999 دليل قائمة المفضلة في نون: حقيبة ونجمة وعلامة صح",
-  "blurb": "أكتر من قائمة، والافتراضية، والمشاركة بالرابط",
-  "card_alt": "YES999 the noon wishlist: a bag, a star and a check"
- },
- "noon-warranty-policy": {
-  "alt": "YES999 دليل ضمان المنتجات في نون: إيصال ولوحة وعلامة صح",
-  "blurb": "مين بيصلّح ومين بيدفع واللي مش مذكور",
-  "card_alt": "YES999 warranty guide for noon: a receipt, a clipboard and a check"
- },
- "noon-installation-service": {
-  "alt": "YES999 دليل خدمة التركيب في نون: غسالة وشاحنة وعلامة صح",
-  "blurb": "المؤهل، والفرق بين الإمارات والسعودية",
-  "card_alt": "YES999 installation guide for noon: a washing machine, a truck and a check"
  }
 }
