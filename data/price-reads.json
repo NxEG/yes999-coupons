@@ -1289,6 +1289,85 @@
    "note": "the page's structured data gives 720 AED; no before-price shown in this pass; the shelf price is the figure the reader pays, and namshi has no 'best price with offers' element so bank is null",
    "date": "2027-01-01",
    "read_at": "2027-01-01T10:32:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-adidas-al-ahly-h-jsy-y/VCA992A026F3BF217C2D5V/p/",
+   "status": 200,
+   "price": "90",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (90 with 359 before and 75% off); the shelf price is confirmed by the product's structured data",
+   "was": "359",
+   "article": "namshi-kids-clothing-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-minoti-teen-boys-2-pack-pull-on-denim-shorts-blue-light-blue/ZA6A33785564F3EC16453Z/p/",
+   "status": 200,
+   "price": "104",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (104 with 219 before and 53% off); the shelf price is confirmed by the product's structured data",
+   "was": "219",
+   "article": "namshi-kids-clothing-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-kids-nsw-itz-french-terry-oversized-sweatshirt/V57D0A17E5CA6FC0FD529V/p/",
+   "status": 200,
+   "price": "98",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (98 with 199 before and 51% off); the shelf price is confirmed by the product's structured data",
+   "was": "199",
+   "article": "namshi-kids-clothing-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-puma-kids-3-pack-ankle-socks/V9025FD2365F474077492V/p/",
+   "status": 200,
+   "price": "18",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (18 with 49 before and 64% off); the shelf price is confirmed by the product's structured data",
+   "was": "49",
+   "article": "namshi-kids-clothing-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-puma-kids-manchester-city-25-26-away-jersey/VDA35FA909634080D919DV/p/",
+   "status": 200,
+   "price": "123",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (123 with 349 before and 65% off); the shelf price is confirmed by the product's structured data",
+   "was": "349",
+   "article": "namshi-kids-clothing-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-styli-girls-winter-dropped-shoulder-hoodie-and-joggers-set-dark-pink/Z021319F811D85050811CZ/p/",
+   "status": 200,
+   "price": "55",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (55 with 90 before and 39% off); the shelf price is confirmed by the product's structured data",
+   "was": "90",
+   "article": "namshi-kids-clothing-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-victor-and-jane-baby-girls-quilted-footed-onesies-2-piece-pack-with-bow-detail/ZCF21E43CE5533D8E16CFZ/p/",
+   "status": 200,
+   "price": "55",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (55 with 85 before and 36% off); the shelf price is confirmed by the product's structured data",
+   "was": "85",
+   "article": "namshi-kids-clothing-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-prada-paradoxe-intense-edp-90ml/Z9E1678BD97666F34633EZ/p/",
+   "status": 200,
+   "price": "810",
+   "note": "shelf price read from the product page's own price block on 2 Jan 2027 (810, no before-price shown); the shelf price is confirmed by the product's structured data",
+   "article": "namshi-perfume-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T09:50:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"
