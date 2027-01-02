@@ -1368,6 +1368,79 @@
    "article": "namshi-perfume-prices",
    "date": "2027-01-02",
    "read_at": "2027-01-02T09:50:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/",
+   "status": 200,
+   "price": "153",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (153 with 345 before and 56% off); the shelf price is confirmed by the product's structured data",
+   "was": "345",
+   "article": "namshi-shoe-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T10:56:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
+   "status": 200,
+   "price": "120",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (120 with 199 before and 40% off); the shelf price is confirmed by the product's structured data",
+   "was": "199",
+   "article": "namshi-shoe-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T10:56:00"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/",
+   "status": 200,
+   "price": "163",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (163 with 259 before and 38% off); the shelf price is confirmed by the product's structured data",
+   "was": "259",
+   "article": "namshi-shoe-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T10:56:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/edge-70-fusion-5g-dual-sim-pantone-silhouette-12gb-ram-256gb-middle-east-version/N70340056V/p/",
+   "status": 200,
+   "price": "1217.70",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (1217.70 with 1599.00 before); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure (1117.70), which is not the shelf price and must never be printed as one",
+   "was": "1599.00",
+   "bank": "1117.70",
+   "article": "noon-phone-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T10:56:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/galaxy-a36-5g-dual-sim-awesome-black-6gb-ram-128gb-middle-east-version/N70357593V/p/",
+   "status": 200,
+   "price": "929.00",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (929.00 with 1299.00 before); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure (829.00), which is not the shelf price and must never be printed as one",
+   "was": "1299.00",
+   "bank": "829.00",
+   "article": "noon-phone-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T10:56:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/honor-600-lite-dual-sim-5g-velvet-black-8gb-ram-128gb-middle-east-version/N70314489V/p/",
+   "status": 200,
+   "price": "1099.00",
+   "note": "shelf price and before-price read from the product page's own price block on 2 Jan 2027 (1099.00 with 1299.00 before); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure (999.00), which is not the shelf price and must never be printed as one",
+   "was": "1299.00",
+   "bank": "999.00",
+   "article": "noon-phone-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T10:56:00"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/",
+   "status": 200,
+   "price": "1172.00",
+   "note": "shelf price read from the product page's own price block on 2 Jan 2027 (1172.00, no before-price shown); the shelf price is confirmed by the product's structured data. bank is the 'Best Price with offers' figure (1072.00), which is not the shelf price and must never be printed as one",
+   "bank": "1072.00",
+   "article": "noon-small-appliance-prices",
+   "date": "2027-01-02",
+   "read_at": "2027-01-02T10:56:00"
   }
  ],
  "rule": "take the shelf price, never the cheapest number in the price element; log price, was and bank together so the difference is visible instead of guessed"

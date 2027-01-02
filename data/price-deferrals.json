@@ -2,42 +2,6 @@
  "rule": "a row read today, or named here with the day it will be read, and never twice in a row",
  "deferred": [
   {
-   "url": "https://www.noon.com/saudi-en/philips-5000-series-dual-basket-airfryer-9-l-2750-w-na555-00-black/N70410334V/p/",
-   "article": "noon-small-appliance-prices",
-   "deferred_on": "2027-01-01",
-   "read_on": "2027-01-02",
-   "times": 2,
-   "reason": "the day's allowance went to the lego round main ordered first; this row moves to 2 Jan",
-   "type": "voluntary"
-  },
-  {
-   "url": "https://www.namshi.com/uae-en/buy-nike-w-nike-victori-one-slide/V16810DEC2DEF238515BAV/p/",
-   "article": "namshi-shoe-prices",
-   "deferred_on": "2027-01-01",
-   "read_on": "2027-01-02",
-   "times": 2,
-   "type": "voluntary",
-   "reason": "the day's allowance went to the lego round main ordered first; this row moves to 2 Jan"
-  },
-  {
-   "url": "https://www.namshi.com/uae-en/buy-aldo-yesenia-single-strap-flat-sandals/V62FE4BD8D473E130E763V/p/",
-   "article": "namshi-shoe-prices",
-   "deferred_on": "2027-01-01",
-   "read_on": "2027-01-02",
-   "times": 2,
-   "type": "voluntary",
-   "reason": "the day's allowance went to the lego round main ordered first; this row moves to 2 Jan"
-  },
-  {
-   "url": "https://www.namshi.com/uae-en/buy-skechers-go-walk-joy/V1A755D479850D8CC079FV/p/",
-   "article": "namshi-shoe-prices",
-   "deferred_on": "2027-01-01",
-   "read_on": "2027-01-02",
-   "times": 2,
-   "type": "voluntary",
-   "reason": "the day's allowance went to the lego round main ordered first; this row moves to 2 Jan"
-  },
-  {
    "url": "https://www.namshi.com/uae-en/buy-afnan-afnan-bouquet-femme-series-discovery-set/ZAE31290E082A0D045BBAZ/p/",
    "article": "namshi-perfume-prices",
    "deferred_on": "2027-01-02",
@@ -96,6 +60,142 @@
   {
    "url": "https://www.namshi.com/uae-en/buy-jack-jones-junior-youth-galaxy-puffer-jacket/ZEA33DFB4F90CE91E6ED8Z/p/",
    "article": "namshi-kids-clothing-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/galaxy-s25-ultra-ai-dual-sim-titanium-grey-12gb-ram-256gb-5g-middle-east-version/N70140492V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/infinix-note-edge-ai-dual-sim-lunar-titanium-16gb-8-8-ram-256gb-5g-middle-east-version/N70278017V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/iphone-17-pro-max-256-gb-cosmic-orange-5g-e-sim-only-middle-east-version/N70211545V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/v80-5g-ai-dual-sim-sunrise-orange-8gb-ram-256gb-with-exclusive-gifts-vivo-tws-air-3-90w-charger-and-24-months-warranty-1-year-screen-replacement-middle-east-version/N70437742V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/x9d-5g-dual-sim-12gb-ram-256gb-midnight-black-international-version/N70261003V/p/",
+   "article": "noon-phone-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-adidas-galaxy-7/V52E91E780EC71D12342CV/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-adidas-originals-handball-spezial/V901C80CCEDC531DAC302V/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-p-6000/V7C63A7391C59B66313C8V/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-nike-air-force-1-07/VC000AFCAB848F10C799FV/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.namshi.com/uae-en/buy-under-armour-tribase-reign-6/VE87AB5FFD950124F3692V/p/",
+   "article": "namshi-shoe-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/classic-dry-iron-1000-w-hd1172-grey/N11041895A/p/",
+   "article": "noon-small-appliance-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/1000-series-2-slice-toaster-with-6-browning-settings-two-wide-slots-for-a-variety-of-different-slices-from-bread-to-bagels-650-w-hd2510-90-91-grey/N70137325V/p/",
+   "article": "noon-small-appliance-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/3000-series-blender-with-4-star-blade-mill-and-mtp-sensor-1-9-l-450-w-hr2041-10-white/N52756248A/p/",
+   "article": "noon-small-appliance-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/electric-kettle-1-7-l-2200-w-hd9350-92-grey-silver-hd9350-92/N20020209A/p/",
+   "article": "noon-small-appliance-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/philips-3000-series-hand-blender-1000-w-hr2560-00-black/N70410343V/p/",
+   "article": "noon-small-appliance-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/airfryer-l-digital-interface-13-cooking-methods-9-preset-functions-touchscreen-rapid-air-technology-4-2-l-1500-w-na229-00-black/N70131428V/p/",
+   "article": "noon-small-appliance-prices",
+   "deferred_on": "2027-01-02",
+   "read_on": "2027-01-03",
+   "times": 1,
+   "reason": "the day's allowance ran out before this row"
+  },
+  {
+   "url": "https://www.noon.com/saudi-en/all-in-1-brew-drip-coffee-maker-up-to-15-cups-with-built-in-grinder-and-duo-bean-container-1-25-l-1000-w-hd7900-50-black-silver/N70009771V/p/",
+   "article": "noon-small-appliance-prices",
    "deferred_on": "2027-01-02",
    "read_on": "2027-01-03",
    "times": 1,
