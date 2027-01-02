@@ -103,6 +103,22 @@ CODE_DATE = re.compile(r'<bdi class="ct-date"[^>]*>[^<]*</bdi>')
 AGE_WARNING = re.compile(r"\s*—\s*(?:السعر ممكن يكون اتغيّر|the price may have changed)")
 
 
+# The title and the meta description are what a search result shows, so they are part of what
+# the page claims, not chrome. Until 2 Jan 2027 this hash read only the visible body, so a
+# corrected description was a change the freshness guard could not see: the page's date moved
+# (build.py stamps from title + description + body) and check_sitemaps called it "date moved,
+# body did not". That made a correct meta fix impossible to publish, which is worse than a
+# guard with no opinion.
+HEAD_META = re.compile(r'<title[^>]*>(.*?)</title>|<meta\s+name="description"\s+content="([^"]*)"', re.S | re.I)
+
+
+def head_text(html):
+    parts = []
+    for m in HEAD_META.finditer(html):
+        parts.append(m.group(1) or m.group(2) or "")
+    return " ".join(parts)
+
+
 def visible_text(html):
     m = re.search(r"<main[^>]*>(.*?)</main>", html, re.S)
     body = m.group(1) if m else re.search(r"<body[^>]*>(.*?)</body>", html, re.S)
@@ -114,7 +130,7 @@ def visible_text(html):
     text = re.sub(r"<[^>]+>", " ", body)
     for pat in DATE_IN_TEXT:
         text = pat.sub(" ", text)
-    return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\s+", " ", head_text(html) + " " + text).strip()
 
 
 def content_text(html):
