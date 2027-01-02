@@ -6,7 +6,7 @@ cluster: guides
 store: noon
 crumb: Installation
 ---
-Installation is the step that separates a working appliance from one still in its box: a washing machine, an air conditioner or bulky furniture is not just a delivery. We read [noon's installation services page](https://help.noon.com/portal/en/kb/articles/faqs) on 1 January 2027, and it answers four things: what qualifies, who pays, when it happens, and what standard installation leaves out.
+Installation is the step that separates a working appliance from one still in its box: a washing machine, an air conditioner or bulky furniture is not just a delivery. On 1 January 2027 we read [noon's installation services page](https://help.noon.com/portal/en/kb/articles/faqs), and it answers four things: what qualifies, who pays, when it happens, and what standard installation leaves out.
 
 ## What makes a product eligible
 
