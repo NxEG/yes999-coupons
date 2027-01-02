@@ -1,5 +1,5 @@
 title: noon Credits: where to see them and expiry | YES999
-desc: Where noon Credits sit in your account, the difference between pending and expiring, what happens when a balance expires, and what the official pages do not say.
+desc: Where noon Credits sit in your account, the difference between pending and expiring, what happens when a balance expires, and what the pages omit.
 date: 2026-12-27
 mod: 2026-12-27
 cluster: guides

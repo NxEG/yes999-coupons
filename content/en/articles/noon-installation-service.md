@@ -1,4 +1,4 @@
-title: Installation on noon: when it is offered and who pays | YES999
+title: Installation on noon: offered, and who pays | YES999
 desc: noon offers installation on selected products only; availability differs between the UAE and Saudi Arabia, and it may be free or chargeable.
 date: 2027-01-01
 mod: 2027-01-01
